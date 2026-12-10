@@ -1,0 +1,120 @@
+{
+  "revision": "b954bb3",
+  "build": "next build --webpack",
+  "analyzer": "@next/bundle-analyzer 16.4.6",
+  "entry": "/.next/server/app/index.html",
+  "modernBrowserGzipBytes": 232780,
+  "scripts": [
+    {
+      "path": "static/chunks/7a136810-070e11b62e37f6de.js",
+      "modernBrowser": true,
+      "parsedBytes": 203720,
+      "gzipBytes": 63909,
+      "listedInputs": [
+        "react-dom",
+        "next/dist"
+      ]
+    },
+    {
+      "path": "static/chunks/642-3bef940db8003a4b.js",
+      "modernBrowser": true,
+      "parsedBytes": 241701,
+      "gzipBytes": 67102,
+      "listedInputs": [
+        "react-dom",
+        "next/dist"
+      ]
+    },
+    {
+      "path": "static/chunks/main-app-36657f1756949c36.js",
+      "modernBrowser": true,
+      "parsedBytes": 512,
+      "gzipBytes": 221,
+      "listedInputs": []
+    },
+    {
+      "path": "static/chunks/691-504adadcbfa02a52.js",
+      "modernBrowser": true,
+      "parsedBytes": 18254,
+      "gzipBytes": 5402,
+      "listedInputs": [
+        "lenis"
+      ]
+    },
+    {
+      "path": "static/chunks/app/layout-e74566a43afd7de3.js",
+      "modernBrowser": true,
+      "parsedBytes": 899,
+      "gzipBytes": 559,
+      "listedInputs": [
+        "SmoothScroll.tsx"
+      ]
+    },
+    {
+      "path": "static/chunks/664-b30c52f6a0f9c51f.js",
+      "modernBrowser": true,
+      "parsedBytes": 7648,
+      "gzipBytes": 3254,
+      "listedInputs": [
+        "next/dist"
+      ]
+    },
+    {
+      "path": "static/chunks/718-d8a9f8458223b1f4.js",
+      "modernBrowser": true,
+      "parsedBytes": 171143,
+      "gzipBytes": 56597,
+      "listedInputs": [
+        "framer-motion",
+        "lucide-react",
+        "motion-dom",
+        "react-activity-calendar",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "path": "static/chunks/801-e0d941d90acbc319.js",
+      "modernBrowser": true,
+      "parsedBytes": 44447,
+      "gzipBytes": 15323,
+      "listedInputs": [
+        "next/dist",
+        "lucide-react",
+        "@formspree",
+        "@stripe"
+      ]
+    },
+    {
+      "path": "static/chunks/402-12fa7e20c8c3225d.js",
+      "modernBrowser": true,
+      "parsedBytes": 10292,
+      "gzipBytes": 4038,
+      "listedInputs": [
+        "GithubSection.jsx"
+      ]
+    },
+    {
+      "path": "static/chunks/app/page-7a1ba396b49419be.js",
+      "modernBrowser": true,
+      "parsedBytes": 49633,
+      "gzipBytes": 14605,
+      "listedInputs": [
+        "page.tsx"
+      ]
+    },
+    {
+      "path": "static/chunks/polyfills-42372ed130431b0a.js",
+      "modernBrowser": false,
+      "parsedBytes": 112594,
+      "gzipBytes": 39627,
+      "listedInputs": []
+    },
+    {
+      "path": "static/chunks/webpack-6bd927e4094d0ec5.js",
+      "modernBrowser": true,
+      "parsedBytes": 3451,
+      "gzipBytes": 1770,
+      "listedInputs": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "url": "https://rajatsrivastav.dev/",
+  "capturedAt": "2026-12-10T23:50:46.469Z",
+  "lighthouseVersion": "13.8.0",
+  "chromiumVersion": "158.0.0.0",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "screenEmulation": {
+    "mobile": true,
+    "width": 412,
+    "height": 823,
+    "deviceScaleFactor": 1.75,
+    "disabled": false
+  },
+  "benchmarkIndex": 2530,
+  "scores": {
+    "performance": 98,
+    "accessibility": 97,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "fcpMs": 1444.243,
+    "lcpMs": 1444.243,
+    "tbtMs": 104.63000000000011,
+    "cls": 0,
+    "speedIndexMs": 3553.068472969314,
+    "totalByteWeight": 1389251
+  },
+  "successfulRequestTransfer": [
+    {
+      "resourceType": "total",
+      "requestCount": 31,
+      "transferSize": 1220407
+    },
+    {
+      "resourceType": "font",
+      "requestCount": 2,
+      "transferSize": 798759
+    },
+    {
+      "resourceType": "script",
+      "requestCount": 11,
+      "transferSize": 241250
+    },
+    {
+      "resourceType": "image",
+      "requestCount": 5,
+      "transferSize": 75087
+    },
+    {
+      "resourceType": "other",
+      "requestCount": 8,
+      "transferSize": 51167
+    },
+    {
+      "resourceType": "stylesheet",
+      "requestCount": 4,
+      "transferSize": 39514
+    },
+    {
+      "resourceType": "document",
+      "requestCount": 1,
+      "transferSize": 14630
+    },
+    {
+      "resourceType": "media",
+      "requestCount": 0,
+      "transferSize": 0
+    },
+    {
+      "resourceType": "third-party",
+      "requestCount": 9,
+      "transferSize": 757422
+    }
+  ],
+  "fonts": [
+    {
+      "url": "https://rajatsrivastav.dev/_next/static/media/849c382dee069680-s.p.woff2",
+      "transferSize": 98301,
+      "resourceSize": 98064
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/fonts/devicon.ttf?qd25fp",
+      "transferSize": 700458,
+      "resourceSize": 1499464
+    }
+  ],
+  "failedAccessibilityAudits": [
+    "color-contrast",
+    "label-content-name-mismatch"
+  ],
+  "unusedJavaScriptEstimatedSavings": "Est savings of 74 KiB",
+  "warnings": []
+}
