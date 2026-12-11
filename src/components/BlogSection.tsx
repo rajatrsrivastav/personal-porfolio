@@ -33,12 +33,12 @@ function DispatchCard({ dispatch, compact = false }) {
 export default function BlogSection() {
   const { posts: dispatches, loading, error } = usePosts()
   return (
-    <section id="blog" aria-labelledby="blog-title" className="dispatches-section scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28">
+    <section id="blog" tabIndex={-1} aria-labelledby="blog-title" className="dispatches-section scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28">
       <div className="dispatches-container">
         <div className="dispatches-heading-row">
           <div className="dispatches-heading">
             <h2 id="blog-title" className="font-serif">
-              Blog
+              Writing
             </h2>
           </div>
           <Link className="dispatches-archive-link" href="/blog">

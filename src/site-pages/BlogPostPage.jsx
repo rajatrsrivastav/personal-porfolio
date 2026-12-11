@@ -12,11 +12,11 @@ export default function BlogPostPage({ slug }) {
   const {posts, loading, error} = usePosts();
   const dispatch = posts.find(post => post.slug === slug);
   if (loading) return <BlogPostSkeleton />;
-  if (error) return <main className="blog-page"><div className="blog-article"><p role="status">{error}</p></div></main>;
+  if (error) return <main id="main-content" tabIndex={-1} className="blog-page"><div className="blog-article"><p role="status">{error}</p></div></main>;
 
   if (!dispatch) {
     return (
-      <main className="blog-page">
+      <main id="main-content" tabIndex={-1} className="blog-page">
         <div className="blog-shell blog-not-found">
           <span className="blog-kicker font-mono">404</span>
           <h1 className="font-serif">Post not found.</h1>
@@ -27,7 +27,7 @@ export default function BlogPostPage({ slug }) {
   }
 
   return (
-    <main className="blog-page">
+    <main id="main-content" tabIndex={-1} className="blog-page">
       <article className="blog-article" ref={articleRef}>
         <Link className="blog-back" href="/blog"><ArrowLeft size={15} /> All posts</Link>
         <header className="blog-article-header">

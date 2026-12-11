@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ActivityCalendar } from "react-activity-calendar";
 import {
@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { activeTheme, subscribeToTheme } from "../utils/theme";
+
+const systemTheme = () => null;
 
 /* ── Utility ─────────────────────────────────────────── */
 function cn(...inputs) {
@@ -138,10 +141,10 @@ function formatRelativeTime(value) {
   return formatter.format(Math.round(seconds / match[1]), match[0]);
 }
 
-/* ── Calendar theme: the violet scale shared with the Tapfolio card ── */
+/* Activity uses a scale derived from the site accent. */
 const calendarTheme = {
-  light: ["#f1f3f5", "#d9d3ff", "#a99cf7", "#5b4fc7", "#4338a8"],
-  dark: ["#1e1e20", "#2a2470", "#4338a8", "#5b4fc7", "#a99cf7"],
+  light: ["#e4e4e0", "#d5def7", "#9badf0", "#617ce3", "#3a5bdc"],
+  dark: ["#23272f", "#2b3964", "#425692", "#5e7ad2", "#7c9bff"],
 };
 
 function getContributionLevel(count) {
@@ -156,15 +159,15 @@ function getContributionLevel(count) {
 const STATUS_CONFIG = {
   [PR_STATUS.MERGED]: {
     Icon: GitMerge,
-    color: "text-[#5b4fc7]",
+    color: "text-accent",
   },
   [PR_STATUS.OPEN]: {
     Icon: GitPullRequest,
-    color: "text-[#5b4fc7]",
+    color: "text-accent",
   },
   [PR_STATUS.CLOSED]: {
     Icon: GitPullRequestClosed,
-    color: "text-neutral-400",
+    color: "text-muted",
   },
 };
 
@@ -184,7 +187,7 @@ function FilterTabs({ active, onChange, items }) {
           value={active}
           onChange={(e) => onChange(e.target.value)}
           aria-label="Filter pull requests by status"
-          className="w-full appearance-none rounded-lg border border-neutral-200/90 bg-white py-1.5 pl-3 pr-8 text-xs font-mono font-medium text-neutral-800 shadow-2xs outline-none focus:border-neutral-400 cursor-pointer"
+          className="w-full appearance-none rounded-lg border border-control bg-panel min-h-11 py-1.5 pl-3 pr-8 text-xs font-mono font-medium text-ink shadow-2xs focus:border-accent cursor-pointer"
         >
           {FILTER_TABS.map((tab) => (
             <option key={tab.key} value={tab.key}>
@@ -194,12 +197,12 @@ function FilterTabs({ active, onChange, items }) {
         </select>
         <ChevronDown
           size={14}
-          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400"
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted"
         />
       </div>
 
       {/* Desktop / Larger screens: Thin horizontal segmented bar with all options beside each other */}
-      <div className="hidden sm:inline-flex flex-nowrap items-center gap-1 p-1 rounded-full bg-neutral-100/70 border border-neutral-200/70 select-none shrink-0 whitespace-nowrap shadow-2xs">
+      <div className="hidden sm:inline-flex flex-nowrap items-center gap-1 p-1 rounded-full bg-raised border border-divider select-none shrink-0 whitespace-nowrap shadow-2xs">
         {FILTER_TABS.map((tab) => {
           const isActive = active === tab.key;
           const count = getCount(tab.key);
@@ -212,14 +215,14 @@ function FilterTabs({ active, onChange, items }) {
               className={cn(
                 "relative px-3 py-1 text-xs font-medium capitalize rounded-full transition-all duration-200 flex items-center gap-1.5 cursor-pointer bg-transparent border-0 shrink-0 whitespace-nowrap",
                 isActive
-                  ? "text-neutral-900 font-semibold"
-                  : "text-neutral-500 hover:text-neutral-800 hover:bg-neutral-200/40"
+                  ? "text-ink font-semibold"
+                  : "text-muted hover:text-ink hover:bg-raised"
               )}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeContributionTab"
-                  className="absolute inset-0 bg-white rounded-full border border-neutral-200/80 shadow-2xs"
+                  className="absolute inset-0 bg-panel rounded-full border border-divider shadow-2xs"
                   transition={{ type: "spring", stiffness: 450, damping: 35 }}
                 />
               )}
@@ -227,10 +230,10 @@ function FilterTabs({ active, onChange, items }) {
               {count > 0 && (
                 <span
                   className={cn(
-                    "relative z-10 text-[10px] font-mono px-1.5 rounded-full",
+                    "relative z-10 text-xs font-mono px-1.5 rounded-full",
                     isActive
-                      ? "bg-neutral-100 text-neutral-700 font-semibold"
-                      : "text-neutral-400"
+                      ? "bg-raised text-ink font-semibold"
+                      : "text-muted"
                   )}
                 >
                   {count}
@@ -266,15 +269,15 @@ function ContributionRow({ pr }) {
           href={pr.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm font-medium text-neutral-800 hover:text-neutral-900 transition-colors no-underline"
+          className="text-sm font-medium text-ink hover:text-ink transition-colors no-underline"
         >
           {pr.title}
         </a>
-        <p className="mt-0.5 text-xs text-neutral-400 font-mono">{pr.repo}</p>
+        <p className="mt-0.5 text-xs text-muted font-mono">{pr.repo}</p>
       </div>
 
       {/* Timestamp */}
-      <span className="shrink-0 text-xs text-neutral-400 pt-0.5 hidden sm:block">
+      <span className="shrink-0 text-xs text-muted pt-0.5 hidden sm:block">
         {pr.timestamp}
       </span>
     </motion.div>
@@ -284,6 +287,7 @@ function ContributionRow({ pr }) {
 /* ── Section ─────────────────────────────────────────── */
 
 export default function GithubSection({ fullPage = false }) {
+  const theme = useSyncExternalStore(subscribeToTheme, activeTheme, systemTheme);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [calendar, setCalendar] = useState({
@@ -383,6 +387,7 @@ export default function GithubSection({ fullPage = false }) {
   return (
     <section
       id={fullPage ? "contributions" : "activity"}
+      tabIndex={-1}
       className="mx-auto max-w-[1200px] px-6 py-16 sm:py-20 lg:py-24"
       aria-labelledby={fullPage ? "contributions-title" : "activity-title"}
     >
@@ -390,12 +395,9 @@ export default function GithubSection({ fullPage = false }) {
       <header className="mb-10 text-center sm:mb-14">
         <h2
           id={fullPage ? "contributions-title" : "activity-title"}
-          className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-neutral-900 text-center"
+          className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-ink text-center"
         >
-          {fullPage ? "All Public " : "GitHub "}
-          <span className="font-serif font-normal bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            {fullPage ? "Contributions" : "Activity"}
-          </span>
+          Open source
         </h2>
       </header>
 
@@ -413,11 +415,11 @@ export default function GithubSection({ fullPage = false }) {
                 <ActivityCalendar
                   data={calendar.data}
                   theme={calendarTheme}
-                  colorScheme="light"
+                  colorScheme={theme ?? undefined}
                   blockSize={11.5}
                   blockMargin={2.5}
                   blockRadius={2.5}
-                  fontSize={11}
+                  fontSize={12}
                   hideColorLegend={false}
                   hideMonthLabels={false}
                   hideTotalCount
@@ -428,42 +430,42 @@ export default function GithubSection({ fullPage = false }) {
                     },
                   }}
                   style={{
-                    color: "#9ca3af",
+                    color: "var(--text-muted)",
                   }}
                 />
               )}
               {calendar.loading && (
-                <p className="py-8 text-center text-sm text-neutral-400">
+                <p className="py-8 text-center text-sm text-muted">
                   Loading contribution calendar…
                 </p>
               )}
               {calendar.error && (
-                <p className="py-8 text-center text-sm text-neutral-400">
+                <p className="py-8 text-center text-sm text-muted">
                   Live contribution calendar is temporarily unavailable.
                 </p>
               )}
             </div>
             {!calendar.loading && !calendar.error && (
-              <p className="md:hidden mt-1 text-center font-mono text-[11px] text-neutral-500">
+              <p className="md:hidden mt-1 text-center font-mono text-xs text-muted">
                 ← Swipe for earlier months
               </p>
             )}
 
             {/* ── Divider ──────────────────────────────── */}
-            <div className="my-10 border-t border-neutral-200/70" />
+            <div className="my-10 border-t border-divider" />
           </>
         )}
 
         {/* ── Open Source Contributions ─────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-neutral-900">
+            <h3 className="text-lg sm:text-xl font-bold tracking-tight text-ink">
               {fullPage ? "Public Pull Requests" : "Open Source Contributions"}
             </h3>
-            <p className="text-xs font-mono text-neutral-400 mt-0.5">
+            <p className="text-xs font-mono text-muted mt-0.5">
               <a
                 href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav"
-                className="text-neutral-700 underline"
+                className="text-ink underline"
               >
                 Kuadrant MCP Gateway (CNCF) · 8 merged PRs
               </a>
@@ -477,7 +479,7 @@ export default function GithubSection({ fullPage = false }) {
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search pull requests"
                 aria-label="Search pull requests"
-                className="w-full sm:w-56 rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-800 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-400"
+                className="w-full sm:w-56 rounded-lg border border-control bg-panel min-h-11 px-3 py-2 text-sm text-ink transition-colors placeholder:text-muted focus:border-accent"
               />
             )}
             <FilterTabs active={filter} onChange={setFilter} items={pullRequests.items} />
@@ -485,7 +487,7 @@ export default function GithubSection({ fullPage = false }) {
         </div>
 
         {/* PR list clean divide-y rows */}
-        <div className="divide-y divide-neutral-200/70 border-y border-neutral-200/70">
+        <div className="divide-y divide-divider border-y border-divider">
           <AnimatePresence mode="popLayout">
             {displayedPRs.map((pr) => (
               <ContributionRow key={pr.id} pr={pr} />
@@ -493,17 +495,17 @@ export default function GithubSection({ fullPage = false }) {
           </AnimatePresence>
 
           {pullRequests.loading && (
-            <p className="py-8 text-center text-sm text-neutral-400">
+            <p className="py-8 text-center text-sm text-muted">
               Loading public pull requests…
             </p>
           )}
           {pullRequests.error && (
-            <p className="py-8 text-center text-sm text-neutral-400">
+            <p className="py-8 text-center text-sm text-muted">
               Public pull request activity is temporarily unavailable.
             </p>
           )}
           {!pullRequests.loading && !pullRequests.error && filtered.length === 0 && (
-            <p className="py-8 text-center text-sm text-neutral-400">
+            <p className="py-8 text-center text-sm text-muted">
               {pullRequests.items.length === 0
                 ? "No public pull requests found."
                 : "No pull requests in this category."}
@@ -518,9 +520,9 @@ export default function GithubSection({ fullPage = false }) {
               href="/"
               className={cn(
                 "inline-flex items-center gap-2 rounded-xl px-5 py-2.5",
-                "border border-neutral-200 text-sm font-medium text-neutral-700",
+                "border border-divider text-sm font-medium text-ink",
                 "transition-all no-underline",
-                "hover:border-neutral-300 hover:bg-neutral-50"
+                "hover:border-control hover:bg-raised"
               )}
             >
               Back to Homepage
@@ -530,12 +532,12 @@ export default function GithubSection({ fullPage = false }) {
               href="/contributions"
               className={cn(
                 "group inline-flex items-center gap-2 rounded-xl px-5 py-2.5",
-                "border border-neutral-200 bg-white text-xs sm:text-sm font-medium text-neutral-700 shadow-2xs",
-                "transition-all no-underline hover:border-neutral-300 hover:bg-neutral-50 hover:shadow-xs"
+                "border border-divider bg-panel text-xs sm:text-sm font-medium text-ink shadow-2xs",
+                "transition-all no-underline hover:border-control hover:bg-raised hover:shadow-xs"
               )}
             >
               <span>View all pull requests</span>
-              <ArrowRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5" />
             </a>
           )}
         </div>

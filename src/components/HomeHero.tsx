@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect } from "react";
+import { resumeUrl } from '../content/links';
 import { FileText, Mail } from "lucide-react";
 
 type HomeHeroProps = { onOpenContact?: () => void };
@@ -28,26 +29,26 @@ export default function HomeHero({ onOpenContact }: HomeHeroProps) {
 
 
   return (
-    <section className="home-hero relative" id="home">
+    <section className="home-hero relative" id="home" tabIndex={-1}>
       {/* Hero Content Container */}
       <div className="hero-content-wrapper">
         {/* Availability Status Badge */}
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-200/80 bg-white/70 backdrop-blur-md shadow-2xs mb-5 sm:mb-6 group cursor-default">
+        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-divider bg-panel backdrop-blur-md shadow-2xs mb-5 sm:mb-6 group cursor-default">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--success)]" />
           </span>
-          <span className="text-xs font-mono text-neutral-600">
+          <span className="text-xs font-mono text-muted">
             Open to SDE / full-stack internships
           </span>
         </div>
 
         {/* Name first, as on the Tapfolio card: who, then what */}
-        <h1 className="hero-name text-neutral-900 text-center">Rajat Srivastav</h1>
+        <h1 className="hero-name text-ink text-center">Rajat Srivastav</h1>
 
-        <p className="hero-role text-center text-neutral-800">
+        <p className="hero-role text-center text-ink">
           Full-stack developer building with{" "}
-          <span className="bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
+          <span className="text-accent">
             Next.js, Node.js and AWS
           </span>
           .
@@ -57,19 +58,15 @@ export default function HomeHero({ onOpenContact }: HomeHeroProps) {
         <div className="home-ctas">
           <button
             type="button"
-            className="home-btn primary learn-more connect-cta"
+            className="home-btn primary connect-cta"
             onClick={onOpenContact}
-            aria-label="Open contact form"
           >
-            <span className="circle" aria-hidden="true">
-              <span className="icon arrow" />
-            </span>
-            <span className="button-text">Let's Connect</span>
+            Contact me
           </button>
           {/* Phones and tablets hide the email button, so the résumé takes its place. */}
           <a
             className="home-btn secondary hero-resume-btn"
-            href="https://drive.google.com/file/d/1roOv_PUeWRXVCp8YRL5wlUpXvB294kmA/view?usp=sharing"
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
           >

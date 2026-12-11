@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --bg: light-dark(#fafaf9, #0a0b0d);
+  --surface: light-dark(#fff, #111317);
+  --surface-2: light-dark(#f3f3f1, #171a20);
+  --border: light-dark(#e4e4e0, #23272f);
+  --text: light-dark(#0f1115, #eceef2);
+  --text-muted: light-dark(#4b5160, #a3a9b5);
+  --text-faint: light-dark(#6b7280, #7b8190);
+  --accent: light-dark(#3a5bdc, #7c9bff);
+  --accent-hover: light-dark(#304fcb, #9db4ff);
+  --accent-ink: light-dark(#fff, #0a0b0d);
+  --success: #3dd68c;
+  --control-border: light-dark(#848995, #676f7e);
+  --positive-text: light-dark(#176044, #75dcb0);
+  --positive-surface: light-dark(#e9f6ef, #13271f);
+  --error-text: light-dark(#9e242d, #ffabb1);
+  --error-surface: light-dark(#fff0f1, #331b20);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --page-width: 70rem;
+  --radius-card: 0.75rem;
+  --radius-input: 0.5rem;
+  --radius-pill: 999px;
+  --target-size: 2.75rem;
+  --display-size: clamp(2.75rem, 6vw + 1rem, 5rem);
+  --heading-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --body-size: 1rem;
+  --small-size: 0.875rem;
+  --meta-size: 0.8125rem;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { color-scheme: light; }
+}
+
+@media (min-width: 64rem) {
+  :root { --body-size: 1.0625rem; }
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-panel: var(--surface);
+  --color-raised: var(--surface-2);
+  --color-divider: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-control: var(--control-border);
+  --text-display: var(--display-size);
+  --text-heading: var(--heading-size);
+  --text-meta: var(--meta-size);
+  --font-sans: var(--font-mona, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, monospace;
+}

@@ -12,13 +12,13 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section className="sk-section sk-dark" id="skills" aria-labelledby="skills-heading">
+    <section className="sk-section sk-dark" id="skills" tabIndex={-1} aria-labelledby="skills-heading">
       <div className="sk-center">
         <div className="text-center mb-10">
-          <h2 id="skills-heading" className="text-4xl sm:text-5xl font-serif font-medium tracking-tight text-neutral-900">
+          <h2 id="skills-heading" className="text-4xl sm:text-5xl font-serif font-medium tracking-tight text-ink">
             Skills
           </h2>
-          <p className="text-sm text-neutral-500 text-center mt-3 max-w-xl mx-auto">
+          <p className="text-sm text-muted text-center mt-3 max-w-xl mx-auto">
             Tools I have used in projects and internships.
           </p>
         </div>
@@ -30,7 +30,7 @@ export default function Skills() {
                 {skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-xl border border-neutral-200/90 px-3.5 py-2 font-mono text-xs sm:text-sm font-medium text-neutral-800"
+                    className="rounded-xl border border-divider px-3.5 py-2 font-mono text-xs sm:text-sm font-medium text-ink"
                   >
                     {skill}
                   </li>

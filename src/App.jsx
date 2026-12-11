@@ -44,7 +44,7 @@ function App() {
     <div>
       <FixedHangingDeadpool />
       <Navbar onOpenContact={() => setContactOpen(true)} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <HomeHero onOpenContact={() => setContactOpen(true)} />
         <AboutMe />
         <CareerSection />

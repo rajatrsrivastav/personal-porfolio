@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { resumeUrl } from '../content/links';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 
 const EMAIL = 'rajatrsrivastav810@gmail.com';
 const LINKS = [
   { label: 'GitHub', href: 'https://github.com/rajatrsrivastav', external: true },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/rajatrsrivastav/', external: true },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/1roOv_PUeWRXVCp8YRL5wlUpXvB294kmA/view?usp=sharing', external: true },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Résumé', href: resumeUrl, external: true },
+  { label: 'Writing', href: '/blog' },
 ];
 
 export default function FinalCta({ onOpenContact }) {
@@ -29,11 +30,11 @@ export default function FinalCta({ onOpenContact }) {
   };
 
   return (
-    <footer className="footer" id="contact" aria-labelledby="footer-title">
+    <footer className="footer" id="contact" tabIndex={-1} aria-labelledby="footer-title">
       <div className="footer-container">
         <div className="footer-closing">
           <h2 id="footer-title" className="footer-heading">
-            Let's get in touch
+            Contact
           </h2>
           <p className="footer-subtext">Feel free to reach out for internships, projects, or just a quick chat.</p>
           <div className="footer-actions">

@@ -2,14 +2,15 @@
 
 import React, { useState } from "react";
 import Image from 'next/image';
+import { resumeUrl } from '../content/links';
 export default function AboutMe() {
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <section className="ab-viewport w-full relative min-h-0 py-16 sm:py-20 lg:py-24 lg:flex lg:flex-col lg:justify-center scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28" id="about">
+    <section className="ab-viewport w-full relative min-h-0 py-16 sm:py-20 lg:py-24 lg:flex lg:flex-col lg:justify-center scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28" id="about" tabIndex={-1}>
       <div className="ab-section">
       <div className="ab-text">
-        <h2 className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-neutral-900 leading-tight mb-4 text-center sm:text-left">
+        <h2 className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-ink leading-tight mb-4 text-center sm:text-left">
           About
         </h2>
         <p>
@@ -19,10 +20,10 @@ export default function AboutMe() {
           I interned at Safcurl Technologies from April to August 2026. I worked on Razorpay billing webhooks, authentication and API routing, and Terraform-managed AWS EC2.
         </p>
         <section aria-labelledby="education-heading" className="mt-6">
-          <h3 id="education-heading" className="text-lg font-semibold text-neutral-900">
+          <h3 id="education-heading" className="text-lg font-semibold text-ink">
             Education
           </h3>
-          <ul className="mt-2 space-y-2 text-sm text-neutral-700">
+          <ul className="mt-2 space-y-2 text-sm text-ink">
             <li>
               <strong>B.Tech Data Science</strong>
               <div>NST Rishihood University (Newton School of Technology) · 2024–2028</div>
@@ -33,12 +34,9 @@ export default function AboutMe() {
             </li>
           </ul>
         </section>
-        <button
-          className="ab-cta"
-          onClick={() => window.open("https://drive.google.com/file/d/1roOv_PUeWRXVCp8YRL5wlUpXvB294kmA/view?usp=sharing", "_blank")}
-        >
-          Download Resume <span className="arrow">→</span>
-        </button>
+        <a className="ab-cta" href={resumeUrl}>
+          Download résumé <span className="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div className="ab-art">
@@ -64,8 +62,8 @@ export default function AboutMe() {
               }`}
             >
               {/* 1. FRONT FACE (DEFAULT): illustrated portrait */}
-              <div className="absolute inset-0 w-full h-full ab-face-3d [backface-visibility:hidden] rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-3 shadow-md flex flex-col overflow-hidden transition-shadow duration-300 group-hover:shadow-lg">
-                <div className="relative w-full flex-1 min-h-0 overflow-hidden rounded-xl sm:rounded-2xl bg-[#f1efff]">
+              <div className="absolute inset-0 w-full h-full ab-face-3d [backface-visibility:hidden] rounded-2xl sm:rounded-3xl border border-divider bg-panel p-3 shadow-md flex flex-col overflow-hidden transition-shadow duration-300 group-hover:shadow-lg">
+                <div className="relative w-full flex-1 min-h-0 overflow-hidden rounded-xl sm:rounded-2xl bg-raised">
                   <Image
                     src="/rajat-animated.png" fill sizes="(max-width: 640px) 300px, 360px"
                     alt="Illustrated portrait of Rajat Srivastav"
@@ -73,14 +71,14 @@ export default function AboutMe() {
                   />
                 </div>
                 <div className="flex items-center justify-between px-1 pt-3">
-                  <span className="text-sm font-semibold text-neutral-900">Rajat Srivastav</span>
-                  <span className="text-xs font-mono text-neutral-500">Full-stack engineer</span>
+                  <span className="text-sm font-semibold text-ink">Rajat Srivastav</span>
+                  <span className="text-xs font-mono text-muted">Full-stack engineer</span>
                 </div>
               </div>
 
               {/* 2. BACK FACE (FLIPPED): Real Photo Full Frame */}
-              <div className="absolute inset-0 w-full h-full ab-face-3d ab-face-back [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl sm:rounded-3xl border border-neutral-200/80 bg-white p-3 shadow-md flex flex-col justify-between items-center overflow-hidden transition-shadow duration-300 group-hover:shadow-lg">
-                <div className="w-full h-full overflow-hidden rounded-xl sm:rounded-2xl bg-neutral-100 relative">
+              <div className="absolute inset-0 w-full h-full ab-face-3d ab-face-back [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl sm:rounded-3xl border border-divider bg-panel p-3 shadow-md flex flex-col justify-between items-center overflow-hidden transition-shadow duration-300 group-hover:shadow-lg">
+                <div className="w-full h-full overflow-hidden rounded-xl sm:rounded-2xl bg-raised relative">
                   <Image
                     src="/rajat-photo.jpg" fill sizes="(max-width: 640px) 300px, 360px"
                     alt="Rajat Srivastav (Real)"

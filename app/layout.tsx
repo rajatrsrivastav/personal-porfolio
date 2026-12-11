@@ -1,9 +1,11 @@
-import type { Metadata } from 'next';
-import { Mona_Sans } from 'next/font/google';
-import SmoothScroll from './SmoothScroll';
+import type { Metadata, Viewport } from 'next';
+import { Geist_Mono, Mona_Sans } from 'next/font/google';
+import Navbar from '../src/components/Navbar';
+import { themeColors, themeInitScript } from '../src/utils/theme';
 import './globals.css';
 
 // The same typeface as the Tapfolio card (card.rajatsrivastav.dev).
+const mono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'swap', preload: false });
 const mona = Mona_Sans({ variable: '--font-mona', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 
 const siteUrl = process.env.SITE_URL || 'https://rajatsrivastav.dev';
@@ -14,6 +16,13 @@ const socialImage = {
   width: 1200,
   height: 630,
   alt: 'Rajat Srivastav, full-stack developer. rajatsrivastav.dev',
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: themeColors.dark },
+    { media: '(prefers-color-scheme: light)', color: themeColors.light },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -37,5 +46,17 @@ const structuredData = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={mona.variable}><head><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet" /></head><body><SmoothScroll>{children}</SmoothScroll><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /></body></html>;
+  return (
+    <html lang="en" className={`${mona.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Navbar />
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      </body>
+    </html>
+  );
 }

@@ -1,6 +1,6 @@
 .sk-section.sk-dark {
-  background: var(--portfolio-canvas);
-  color: #0b0d12;
+  background: var(--bg);
+  color: var(--text);
   padding: 120px 24px 110px;
   position: relative;
   overflow: hidden;
@@ -17,7 +17,7 @@
 .sk-kicker {
   letter-spacing: 0.2em;
   font-size: 12px;
-  color: #4b5563;
+  color: var(--text-muted);
   margin-bottom: 12px;
   text-transform: uppercase;
 }
@@ -35,7 +35,7 @@
   font-style: italic;
 }
 .sk-sub {
-  color: #4b5563;
+  color: var(--text-muted);
   line-height: 1.55;
   font-size: 16px;
   margin: 0;
@@ -58,8 +58,8 @@
 }
 .sk-group-label {
   margin: 0;
-  color: #737373;
-  font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-muted);
+  font: 500 var(--meta-size)/1.4 var(--font-geist-mono), ui-monospace, monospace;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -77,19 +77,19 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px 8px 12px;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.25px;
-  color: #1f2937;
+  color: var(--text-muted);
   transition: background 0.22s, transform 0.22s, box-shadow 0.22s,
     border-color 0.22s;
   white-space: nowrap;
 }
 .sk-badge:hover {
-  background: #ffffff;
+  background: var(--surface);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
@@ -134,6 +134,6 @@
     font-size: clamp(28px, 9vw, 42px);
   }
   .sk-badge {
-    font-size: 11px;
+    font-size: 12px;
   }
 }

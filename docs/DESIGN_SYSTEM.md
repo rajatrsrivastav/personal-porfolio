@@ -37,7 +37,7 @@ Use a 1120px maximum container and 24px gutters on mobile. Use 12 desktop column
 
 ## Components and responsive behavior
 
-- **Navigation.** A floating desktop pill and fixed mobile bar share the labels Home, About, Experience, Projects, Open source and Writing. Skills and Contact retain the same named anchors and are always reachable in the palette. Put the résumé action, theme toggle and palette launcher in the navigation chrome, using an auxiliary row where needed at narrow widths. Allow for safe-area insets and enough scroll padding that anchors and focus stay visible.
+- **Navigation.** The floating desktop pill and the mobile Sections disclosure share the labels Home, About, Experience, Projects, Open source, Writing, Skills and Contact. Keep résumé and theme controls visible at every width. The mobile bar uses a disclosure to give every section a 44px target without horizontal scrolling at 360px. Use safe-area insets and scroll padding. Add the palette launcher to the navigation when the palette ships.
 - **Hero and proof.** Place availability above the H1, then role, four concise proof chips, résumé and email actions, and social links. Use responsive wrapping with no text truncation. Display the keyboard hint on a real palette button.
 - **About and bento.** Render the real portrait first. Pair the keyboard-operable photo switch with an informative accessible name. Use four equal-height cards on desktop for Education, Currently, Recognition and Stack at a glance.
 - **Experience, projects and open source.** Use a dated timeline, case studies with browser-frame media, and a Kuadrant feature with clearly named PR states. Give activity a condensed accessible mobile disclosure and a text summary that remains readable without the graph.

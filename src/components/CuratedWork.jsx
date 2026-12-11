@@ -96,14 +96,10 @@ function ProjectPanel({ project, index }) {
 
 export default function CuratedWork() {
   return (
-    <section id="work" aria-labelledby="work-title" className="cw-section scroll-mt-24">
+    <section tabIndex={-1} id="work" aria-labelledby="work-title" className="cw-section scroll-mt-24">
       <header className="cw-header">
-        <p className="text-xs uppercase tracking-widest text-neutral-500 font-mono mb-2 text-center">Selected work</p>
-        <h2 id="work-title" className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-neutral-900 text-center">
-          From Challenge to{" "}
-          <span className="font-serif font-normal bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            Solution
-          </span>
+        <h2 id="work-title" className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-ink text-center">
+          Projects
         </h2>
       </header>
       <div className="cw-list">

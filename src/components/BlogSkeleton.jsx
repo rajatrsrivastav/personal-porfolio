@@ -26,7 +26,7 @@ export function BlogArchiveSkeleton() {
 
 export default function BlogPostSkeleton() {
   return (
-    <main className="blog-page">
+    <main id="main-content" tabIndex={-1} className="blog-page">
       <div className="blog-article">
         <Link className="blog-back" href="/blog"><ArrowLeft size={15} /> All posts</Link>
         <div role="status" aria-label="Loading article">
