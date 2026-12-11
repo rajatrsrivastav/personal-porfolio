@@ -73,7 +73,7 @@ export function ContributionCalendar({ days }: { days: GitHubActivity['days'] })
                 {date.endsWith('-01') && index < days.length - 14 &&
                   <text x={x} y={11}>{monthFormat.format(new Date(date))}</text>}
                 <rect x={x} y={y} width={10} height={10} rx={2} data-level={level}>
-                  <title>{dateFormat.format(new Date(date))} · {count} {count === 1 ? 'contribution' : 'contributions'}</title>
+                  <title>{`${dateFormat.format(new Date(date))} · ${count} ${count === 1 ? 'contribution' : 'contributions'}`}</title>
                 </rect>
               </g>
             );

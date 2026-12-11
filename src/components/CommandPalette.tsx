@@ -159,13 +159,13 @@ export default function CommandPalette({ projectLinks }: { projectLinks: Project
         className="nb-action palette-trigger"
         ref={trigger}
         onClick={event => open(event.currentTarget)}
-        aria-label="Open command palette"
         aria-haspopup="dialog"
         aria-keyshortcuts="Meta+K Control+K"
         title="Open command palette (Ctrl+K or ⌘K)"
       >
         <Search size={17} aria-hidden="true" />
-        <kbd aria-hidden="true">⌘ / Ctrl K</kbd>
+        <span className="sr-only">Open command palette</span>
+        <kbd>⌘ / Ctrl K</kbd>
       </button>
       <dialog
         ref={dialog}

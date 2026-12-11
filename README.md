@@ -12,6 +12,14 @@ Use Node.js 20.9 or newer. Set `ADMIN_PASSKEY` to a long random secret and `SITE
 - `npm run build` creates the production build.
 - `npm start` serves the production build.
 
+## Release checks
+
+Use Node.js 22.19 or newer for Lighthouse CI. Install dependencies with `npm ci` and the browser binaries with `npx playwright install --with-deps chromium firefox webkit` on Linux CI (omit `--with-deps` on macOS).
+
+- Run `npm run build`, then `npm run test:e2e` for the production smoke tests and axe scans. The HTML report includes the 390 px and 1440 px first-screen screenshots.
+- Run `npm run test:lighthouse` for mobile and `LHCI_DEVICE=desktop npm run test:lighthouse` for desktop. Set `CHROME_PATH` if Chrome is installed in a nonstandard location. Reports are saved under `lighthouse-reports/`.
+- Set `PORTFOLIO_TEST_URL` to audit a deployment. For an authenticated Playwright run, `PORTFOLIO_STORAGE_STATE` can point to a private, temporary storage state file. Keep that file outside the repository.
+
 The CMS is at `/admin`. Sessions use a signed, HttpOnly, SameSite=Strict cookie with a seven-day lifetime. The public `GET /api/posts` returns published metadata. `GET /api/posts/[id]` returns a published article, and the authenticated `?all=true` endpoints retain full records for editing. Local and standalone Node runs use the JSON file in `data/posts.json` by default. Set `POSTS_FILE` to a persistent path when the host has a durable filesystem.
 
 ## GitHub activity

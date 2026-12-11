@@ -19,7 +19,7 @@ export default function BlogPostPage({ post: dispatch }) {
             {dispatch.tags.map((tag) => <span className="dispatch-tag font-mono" key={tag}>{tag}</span>)}
           </div>
         </header>
-        <Markdown content={dispatch.content} />
+        <Markdown content={dispatch.content} article />
         <footer className="blog-article-footer">
           <p className="font-serif">More from the blog.</p>
           <Link className="blog-pill-link" href="/blog">View all posts <span aria-hidden="true">→</span></Link>

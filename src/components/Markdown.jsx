@@ -37,11 +37,27 @@ const components = {
   },
 };
 
-export default function Markdown({ content = '', linkPreviews = true }) {
+// A stored article already has a page title. Keep its authored headings below it.
+function articleHeadings() {
+  return tree => {
+    const headings = [];
+    function collect(node) {
+      if (node.type === 'heading') headings.push(node);
+      node.children?.forEach(collect);
+    }
+    collect(tree);
+    if (headings.some(node => node.depth === 1)) {
+      for (const heading of headings) heading.depth = Math.min(heading.depth + 1, 6);
+    }
+  };
+}
+
+export default function Markdown({ content = '', linkPreviews = true, article = false }) {
+  const plugins = linkPreviews ? previewPlugins : plainPlugins;
   return (
     <div className="blog-prose">
       {/* No raw HTML plugin; retain react-markdown's default safe URL transform. */}
-      <ReactMarkdown remarkPlugins={linkPreviews ? previewPlugins : plainPlugins} components={components} skipHtml>
+      <ReactMarkdown remarkPlugins={article ? [...plugins, articleHeadings] : plugins} components={components} skipHtml>
         {content}
       </ReactMarkdown>
     </div>
