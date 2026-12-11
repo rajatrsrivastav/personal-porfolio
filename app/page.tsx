@@ -1,8 +1,15 @@
+import { Demo } from "./v2/Demo";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { getTermRentVersion } from "./v2/data";
 import Activity from "./v2/Activity";
 import Link from "next/link";
-import { Clock, CopyEmail, Pipeline, Terminal } from "./v2/Islands";
+import { Clock, CopyEmail } from "./v2/Islands";
 import Ledger from "./v2/Ledger";
-export default function Page() {
+export const revalidate = 86400;
+export default async function Page() {
+  const version = await getTermRentVersion();
+  const now = await readFile(join(process.cwd(), "content/now.md"), "utf8");
   const initialTime = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     hour: "2-digit",
@@ -75,9 +82,7 @@ export default function Page() {
               <span>Now</span>
               <span>04</span>
             </div>
-            <div className="tb-val">
-              Rebuilding TripETA in public, one commit at a time
-            </div>
+            <div className="tb-val">{now.trim()}</div>
           </div>
           <div className="tb-row">
             <div className="label">
@@ -102,25 +107,41 @@ export default function Page() {
           <div className="num">
             8<sup>PRS</sup>
           </div>
-          <p>merged in Kuadrant MCP Gateway, a CNCF project</p>
+          <p>
+            <Link href="/open-source">
+              merged in Kuadrant MCP Gateway, a CNCF project
+            </Link>
+          </p>
         </div>
         <div>
           <div className="num">
             5<sup>MO</sup>
           </div>
-          <p>full-stack intern at Safcurl, Apr–Aug 2026</p>
+          <p>
+            <Link href="/resume">
+              full-stack intern at Safcurl, Apr–Aug 2026
+            </Link>
+          </p>
         </div>
         <div>
           <div className="num">
             ~13M<sup>ROWS</sup>
           </div>
-          <p>NYC taxi trips ingested by the TripETA pipeline</p>
+          <p>
+            <Link href="https://github.com/rajatrsrivastav/TripETA">
+              NYC taxi trips ingested by the TripETA pipeline
+            </Link>
+          </p>
         </div>
         <div>
           <div className="num">
             33→52<sup>MIB/S</sup>
           </div>
-          <p>TermRent JS-fallback transfer, 64 MiB benchmark</p>
+          <p>
+            <Link href="https://github.com/rajatrsrivastav/termrent#readme">
+              TermRent JS-fallback transfer, 64 MiB benchmark
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -141,7 +162,7 @@ export default function Page() {
           <div className="body">
             <h3>
               <Link href="/work/termrent">TermRent</Link>{" "}
-              <span className="tag">npm</span>
+              <span className="tag">npm{version ? ` · v${version}` : ""}</span>
             </h3>
             <p className="what">
               Encrypted file transfer between terminals and browsers on the same
@@ -171,7 +192,7 @@ export default function Page() {
             </div>
           </div>
           <div className="demo">
-            <Terminal />
+            <Demo kind="Terminal" />
           </div>
         </article>
 
@@ -211,7 +232,7 @@ export default function Page() {
             </div>
           </div>
           <div className="demo">
-            <Pipeline />
+            <Demo kind="Pipeline" />
           </div>
         </article>
 

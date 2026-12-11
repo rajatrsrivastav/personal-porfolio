@@ -23,10 +23,45 @@ const rows = [
     "fix",
   ],
 ] as const;
-export default function Ledger() {
+async function getRows() {
+  try {
+    const response = await fetch(
+      "https://api.github.com/search/issues?q=repo%3AKuadrant%2Fmcp-gateway+is%3Apr+is%3Amerged+author%3Arajatrsrivastav&per_page=100",
+      {
+        next: { revalidate: 86400 },
+        signal: AbortSignal.timeout(5000),
+        headers: process.env.GITHUB_TOKEN
+          ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+          : {},
+      },
+    );
+    if (!response.ok) return rows;
+    const data = await response.json();
+    if (!Array.isArray(data.items) || data.incomplete_results) return rows;
+    return rows.map((row) => {
+      const current = data.items.find(
+        (item) =>
+          item.number === row[1] &&
+          item.repository_url ===
+            "https://api.github.com/repos/Kuadrant/mcp-gateway",
+      );
+      if (!current || typeof current.title !== "string") return row;
+      return [
+        row[0],
+        row[1],
+        current.title.replace(/^[a-z]+(?:\([^)]*\))?:\s*/, ""),
+        row[3],
+      ] as const;
+    });
+  } catch {
+    return rows;
+  }
+}
+export default async function Ledger() {
+  const verifiedRows = await getRows();
   return (
     <div className="ledger">
-      {rows.map(([date, number, title, type], index) => (
+      {verifiedRows.map(([date, number, title, type], index) => (
         <details key={number} open={index === 0}>
           <summary className="lr">
             <time className="dt">{date}</time>

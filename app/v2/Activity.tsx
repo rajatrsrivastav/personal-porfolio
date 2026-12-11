@@ -1,5 +1,6 @@
-import snapshot from "./activity.json";
-export default function Activity() {
+import { getActivity } from "./data";
+export default async function Activity() {
+  const snapshot = await getActivity();
   const days = snapshot.days.slice(-364);
   return (
     <figure className="activity">

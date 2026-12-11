@@ -102,9 +102,9 @@ test('standalone URLs fall back to normal links and cards can be disabled', () =
 });
 
 test('editor preview and published post use the same renderer', async () => {
-  for (const file of ['AdminPage.jsx', 'BlogPostPage.jsx']) {
-    const page = await readFile(new URL(`../src/site-pages/${file}`, import.meta.url), 'utf8');
-    assert.match(page, /import Markdown from ['"]\.\.\/components\/Markdown['"]/);
+  for (const file of ['../src/site-pages/AdminPage.jsx', '../app/blog/[slug]/page.tsx']) {
+    const page = await readFile(new URL(file, import.meta.url), 'utf8');
+    assert.match(page, /import Markdown from ['"].*components\/Markdown['"]/);
     assert.match(page, /<Markdown content=/);
   }
 });

@@ -1,7 +1,7 @@
-import Link from 'next/link';
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { Tools } from "./v2/Islands";
+import { Tools } from "./v2/Tools";
 import "./globals.css";
 const geist = Geist({
   variable: "--font-geist",

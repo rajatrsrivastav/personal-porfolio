@@ -5,5 +5,5 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = process.env.SITE_URL || 'https://rajatsrivastav.dev';
   const posts = (await readPosts()).filter(isPublic);
-  return [{ url: site }, { url: `${site}/blog` }, ...posts.map(post => ({ url: `${site}/blog/${post.slug}`, lastModified: post.updatedAt || undefined }))];
+  return [{ url: site }, ...['/blog', '/open-source', '/resume', '/work/termrent', '/work/tripeta', '/work/apna-hostel'].map(path => ({ url: site + path })), ...posts.map(post => ({ url: `${site}/blog/${post.slug}`, lastModified: post.updatedAt || undefined }))];
 }
