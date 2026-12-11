@@ -2,20 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { ChevronUp, FileText } from 'lucide-react';
 import { resumeUrl } from '../content/links';
+import { sections } from '../content/navigation';
+import CommandPalette from './CommandPalette';
 import ThemeToggle from './ThemeToggle';
-
-const sections = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'work', label: 'Projects' },
-  { id: 'activity', label: 'Open source', path: '/open-source' },
-  { id: 'blog', label: 'Writing', path: '/blog' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-];
 
 function SectionLinks({ pathname, current, onNavigate }) {
   const isHome = pathname === '/';
@@ -25,15 +17,16 @@ function SectionLinks({ pathname, current, onNavigate }) {
         const isCurrent = isHome
           ? current === id
           : pathname === path || (path && pathname.startsWith(path + '/'));
+        const SectionLink = isHome ? 'a' : Link;
         return (
           <li key={id}>
-            <a
+            <SectionLink
               href={isHome ? '#' + id : path ?? '/#' + id}
               aria-current={isCurrent ? (pathname === path ? 'page' : 'location') : undefined}
               onClick={event => onNavigate(event, id)}
             >
               {label}
-            </a>
+            </SectionLink>
           </li>
         );
       })}
@@ -41,7 +34,8 @@ function SectionLinks({ pathname, current, onNavigate }) {
   );
 }
 
-export default function Navbar() {
+/** @param {{ projectLinks?: { id: string, title: string }[] }} props */
+export default function Navbar({ projectLinks }) {
   const pathname = usePathname() ?? '/';
   const [active, setActive] = useState('home');
   const disclosure = useRef(null);
@@ -111,6 +105,7 @@ export default function Navbar() {
             Résumé
           </a>
           <ThemeToggle />
+          {projectLinks && <CommandPalette projectLinks={projectLinks} />}
         </div>
       </nav>
     </header>

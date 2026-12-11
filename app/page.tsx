@@ -1,3 +1,4 @@
+import PageTransition from '../src/components/PageTransition';
 import AboutMe from '../src/components/AboutMe';
 import BlogSection from '../src/components/BlogSection';
 import CareerSection from '../src/components/CareerSection';
@@ -15,7 +16,7 @@ export default async function HomePage() {
   const [posts, activity] = await Promise.all([getWriting(), getGitHubActivity()]);
 
   return (
-    <>
+    <PageTransition>
       <main id="main-content" tabIndex={-1}>
         <HomeHero />
         <AboutMe />
@@ -26,6 +27,6 @@ export default async function HomePage() {
         <Skills />
       </main>
       <FinalCta />
-    </>
+    </PageTransition>
   );
 }

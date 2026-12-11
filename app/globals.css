@@ -1,5 +1,7 @@
 @import '../src/App.css';
 @import '../src/components/Navbar.css';
+@import '../src/components/CommandPalette.css';
+@import '../src/components/PageTransition.css';
 @import '../src/components/Portfolio.css';
 @import '../src/components/GitHubActivity.css';
 @import '../src/components/BlogSection.css';

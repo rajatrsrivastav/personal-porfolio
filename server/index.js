@@ -113,7 +113,7 @@ http.createServer(async (req, res) => {
     let data, name=path;
     try { data=await readFile(path); } catch { name=resolve(root,'index.html'); data=await readFile(name); }
     if(url.pathname.startsWith('/admin')) res.setHeader('X-Robots-Tag','noindex, nofollow');
-    res.setHeader('Content-Type', ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon'}[extname(name)] || 'application/octet-stream'));
+    res.setHeader('Content-Type', ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.webmanifest':'application/manifest+json'}[extname(name)] || 'application/octet-stream'));
     if (extname(name) === '.html') {
       let html = data.toString();
       const slug = url.pathname.match(/^\/blog\/([^/]+)$/)?.[1];
