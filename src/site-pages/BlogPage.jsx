@@ -8,12 +8,11 @@ import { BlogArchiveSkeleton } from "../components/BlogSkeleton";
 export default function BlogPage() {
   const {posts: dispatches, loading, error} = usePosts();
   return (
-    <main className="blog-page">
+    <main id="main-content" tabIndex={-1} className="blog-page">
       <div className="blog-shell">
         <Link className="blog-back" href="/"><ArrowLeft size={15} /> Back to portfolio</Link>
         <header className="blog-archive-header">
-          <span className="blog-kicker font-mono">WRITING</span>
-          <h1 className="font-serif"><span className="font-serif font-normal bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">Blog</span></h1>
+          <h1 className="font-serif">Writing</h1>
           <p>Things I've learned building, debugging, and shipping.</p>
         </header>
         {loading ? <BlogArchiveSkeleton /> : error ? <p role="status">{error}</p> : !dispatches.length ? <ComingSoon /> : <section className="blog-archive-grid" aria-label="All posts">

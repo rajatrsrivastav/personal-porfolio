@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isPublic, normalize, publicPost, readPosts, sortPosts, verifySession, writePosts, validatePost, storageErrorResponse } from '../../../lib/posts.js';
+import { isPublic, normalize, publicPostMetadata, readPosts, sortPosts, verifySession, writePosts, validatePost, storageErrorResponse } from '../../../lib/posts.js';
 import { cookies } from 'next/headers';
 
 export const runtime = 'nodejs';
@@ -20,12 +20,11 @@ function validOrigin(request) {
 }
 
 export async function GET(request) {
-  const url = new URL(request.url);
-  const admin = await isAdmin();
-  if (url.searchParams.get('all') === 'true' && !admin) return json({ error: 'Authentication required.' }, 401);
+  const all = new URL(request.url).searchParams.get('all') === 'true';
+  if (all && !await isAdmin()) return json({ error: 'Authentication required.' }, 401);
   try {
-    const all = url.searchParams.get('all') === 'true' && admin;
-    return json(sortPosts((await readPosts()).filter(post => all || isPublic(post)).map(post => all ? post : publicPost(post))));
+    const posts = sortPosts(await readPosts());
+    return json(all ? posts : posts.filter(isPublic).map(publicPostMetadata));
   }
   catch (error) { return storageErrorResponse(error); }
 }

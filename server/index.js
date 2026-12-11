@@ -1,4 +1,4 @@
-import { applyPostChanges, publicPost, validatePost } from '../lib/posts.js';
+import { applyPostChanges, publicPost, publicPostMetadata, validatePost } from '../lib/posts.js';
 import http from 'node:http';
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
@@ -62,7 +62,7 @@ http.createServer(async (req, res) => {
         if(url.searchParams.get('all') === 'true' && !admin) return send(res,401,{error:'Authentication required'});
         const full = url.searchParams.get('all') === 'true' && admin;
         const all=sortPosts((await posts()).filter(p=>full || visible(p)).map(p=>full ? p : publicPost(p)));
-        if(!id) return send(res,200,all);
+        if(!id) return send(res,200,full ? all : all.map(publicPostMetadata));
         const record=all.find(p=>p.id===id || p.slug===id);
         return send(res,record?200:404,record || {error:'Post not found'});
       }
@@ -96,11 +96,15 @@ http.createServer(async (req, res) => {
       queue=save.catch(()=>{});await save;return;
     }
     if(url.pathname.startsWith('/api/')) return send(res,404,{error:'Route not found'});
+    if (['GET', 'HEAD'].includes(req.method) && /^\/contributions\/?$/.test(url.pathname)) {
+      res.writeHead(308, { Location: '/open-source' + url.search });
+      return res.end();
+    }
     if (url.pathname === '/robots.txt') { res.setHeader('Content-Type','text/plain'); return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${origin}/sitemap.xml\n`); }
     if (url.pathname === '/sitemap.xml' || url.pathname === '/rss.xml') {
       const published=(await posts()).filter(visible);
       res.setHeader('Content-Type','application/xml');
-      if(url.pathname==='/sitemap.xml') return res.end(`<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/blog',...published.map(p=>'/blog/'+p.slug)].map(path=>`<url><loc>${xml(origin+path)}</loc></url>`).join('')}</urlset>`);
+      if(url.pathname==='/sitemap.xml') return res.end(`<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/blog','/open-source',...published.map(p=>'/blog/'+p.slug)].map(path=>`<url><loc>${xml(origin+path)}</loc></url>`).join('')}</urlset>`);
       return res.end(`<?xml version="1.0"?><rss version="2.0"><channel><title>Rajat's Field Notes</title><link>${xml(origin+'/blog')}</link><description>Engineering essays and architecture field notes</description>${published.map(p=>`<item><title>${xml(p.title)}</title><link>${xml(origin+'/blog/'+p.slug)}</link><guid>${xml(origin+'/blog/'+p.slug)}</guid><description>${xml(p.description)}</description></item>`).join('')}</channel></rss>`);
     }
     if (!['GET','HEAD'].includes(req.method)) return send(res,405,{error:'Method not allowed'});
@@ -109,12 +113,12 @@ http.createServer(async (req, res) => {
     let data, name=path;
     try { data=await readFile(path); } catch { name=resolve(root,'index.html'); data=await readFile(name); }
     if(url.pathname.startsWith('/admin')) res.setHeader('X-Robots-Tag','noindex, nofollow');
-    res.setHeader('Content-Type', ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon'}[extname(name)] || 'application/octet-stream'));
+    res.setHeader('Content-Type', ({'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.webmanifest':'application/manifest+json'}[extname(name)] || 'application/octet-stream'));
     if (extname(name) === '.html') {
       let html = data.toString();
       const slug = url.pathname.match(/^\/blog\/([^/]+)$/)?.[1];
       const article = slug ? (await posts()).find(p => p.slug === slug && visible(p)) : null;
-      const title = article ? article.title + ' — Rajat Srivastav' : url.pathname === '/blog' ? 'Field Notes — Rajat Srivastav' : 'Rajat Srivastav — Full-Stack Engineer & Systems Builder';
+      const title = article ? article.title + ' — Rajat Srivastav' : url.pathname === '/blog' ? 'Field Notes — Rajat Srivastav' : 'Rajat Srivastav · Full-Stack Developer (Next.js, Node, AWS)';
       const description = article?.description;
       html = html.replace(/<title>.*?<\/title>/, `<title>${xml(title)}</title>`)
         .replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*/, `$1${xml(title)}`)

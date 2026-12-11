@@ -1,100 +1,105 @@
-/* Exactly one backdrop surface: the outer pill. */
 .nb-wrap {
   position: fixed;
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100vw - 24px);
-  z-index: 50;
-  pointer-events: none;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 80;
+  padding: var(--space-2) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
-.nb-nav { display: flex; justify-content: center; pointer-events: auto; }
-.nb-pill.glass-surface {
-  width: auto;
-  max-width: fit-content;
-  margin-inline: auto;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  border: 1px solid rgba(229,229,229,.7);
-  box-shadow: 0 2px 6px rgba(23,23,23,.05);
+
+.nb-nav, .nb-actions, .nb-links {
+  display: flex;
+  align-items: center;
 }
-/* GlassSurface alone owns the backdrop filter; its content stays clear. */
-.nb-pill > .glass-surface__content {
-  width: auto;
-  height: auto;
+
+.nb-nav { justify-content: center; gap: var(--space-2); }
+.nb-actions { gap: var(--space-2); }
+
+.nb-links {
+  list-style: none;
   padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  margin: 0;
 }
-.nb-nav, .nb-pill-inner {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.nb-pill-inner { display: flex; align-items: center; gap: 4px; }
-.nb-link {
+
+.nb-action, .nb-links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  padding: 4px 10px;
+  gap: var(--space-2);
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  padding-inline: var(--space-2);
   border: 0;
-  border-radius: 9999px;
+  border-radius: var(--radius-input);
   background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  color: #525252;
-  text-decoration: none;
-  font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: -.025em;
+  color: var(--text-muted);
+  font: 600 var(--meta-size)/1.4 var(--font-mona, system-ui), sans-serif, sans-serif;
   white-space: nowrap;
-  transition: background-color .2s ease, color .2s ease;
+  text-decoration: none;
 }
-.nb-link:hover { color: #171717; }
-.nb-link.active { color: #171717; font-weight: 500; background: rgba(245,245,245,.9); }
-.nb-link:focus-visible { outline: 2px solid #737373; outline-offset: 2px; }
-.nb-icon-wrap { display: inline-flex; flex-shrink: 0; }
-.nb-icon { width: 14px; height: 14px; stroke-width: 1.8; }
-.nb-label { overflow: hidden; transition: max-width .28s ease, opacity .2s ease, margin-left .28s ease; }
-.nb-label.is-visible { max-width: 95px; opacity: 1; margin-left: 4px; }
-.nb-label.is-hidden { max-width: 0; opacity: 0; margin-left: 0; }
-@media (min-width: 640px) {
-  .nb-wrap { top: 20px; }
-  .nb-pill.glass-surface { padding-inline: 16px; }
-  .nb-pill-inner { gap: 6px; }
-  .nb-link { font-size: 12px; }
-  .nb-label.is-visible { margin-left: 6px; }
+
+.nb-action:hover, .nb-links a:hover, .nb-action[aria-pressed="true"],
+.nb-mobile[open] > summary {
+  background: var(--surface-2);
+  color: var(--text);
 }
-.nb-short { display: none; }
-@media (max-width: 767px) {
-  .nb-wrap { top: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .nb-pill.glass-surface { padding: 4px 6px; }
-  .nb-pill-inner { gap: 0; }
-  /* Icon over a short caption, so every button says where it goes. */
-  .nb-link { width: 46px; height: 48px; padding: 0; flex-direction: column; gap: 3px; border-radius: 16px; }
-  .nb-label.is-visible, .nb-label.is-hidden { display: none; }
-  .nb-short { display: block; font-size: 9.5px; line-height: 1; letter-spacing: -.02em; }
-  .nb-icon { width: 16px; height: 16px; }
+
+.nb-links [aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-@media (max-width: 359px) {
-  .nb-link { width: 40px; }
-  .nb-short { font-size: 8.5px; }
+
+.nb-action:disabled { cursor: default; }
+.nb-action svg { flex-shrink: 0; }
+.nb-desktop { display: none; }
+
+.nb-mobile summary { list-style: none; }
+.nb-mobile summary::-webkit-details-marker { display: none; }
+.nb-mobile[open] summary svg { transform: rotate(180deg); }
+
+.nb-mobile .nb-links {
+  position: absolute;
+  inset-inline: var(--space-3);
+  bottom: calc(100% + var(--space-2));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
 }
-[data-theme="dark"] .nb-pill.glass-surface { color-scheme: dark; border-color: rgba(255,255,255,.16); }
-[data-theme="dark"] .nb-link { color: #d4d4d4; }
-[data-theme="dark"] .nb-link:hover { color: #fff; }
-[data-theme="dark"] .nb-link.active { color: #fff; background: rgba(64,64,64,.9); }
-@media (prefers-reduced-motion: reduce) {
-  .nb-link, .nb-label { transition: none; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .nb-pill.glass-surface { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  [data-theme="dark"] .nb-pill.glass-surface { background: #1c1c1c; }
+
+.nb-mobile .nb-links a { display: flex; }
+
+@media (min-width: 60rem) {
+  .nb-wrap {
+    top: var(--space-4);
+    bottom: auto;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .nb-nav {
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    pointer-events: auto;
+  }
+
+  .nb-actions { padding-inline-start: var(--space-2); border-inline-start: 1px solid var(--border); }
+  .nb-action, .nb-links a { border-radius: var(--radius-pill); }
+  .nb-desktop { display: block; }
+  .nb-mobile { display: none; }
 }

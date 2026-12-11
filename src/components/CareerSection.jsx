@@ -1,126 +1,41 @@
-'use client';
-
-import Image from 'next/image';
-
-
-const experiences = [
-  {
-    id: "safcurl",
-    company: "Safcurl Technologies",
-    role: "Full Stack Engineer",
-    type: "Internship",
-    location: "Remote",
-    dateRange: "Apr 2026 – Aug 2026",
-    dateStart: "2026-04",
-    logo: "/safcurl-logo.png",
-    logoAlt: "Safcurl Technologies",
-    description:
-      "Engineered cloud-native infrastructure and backend microservices end-to-end. Provisioned secure AWS EC2 environments using Terraform (IaC) with OIDC session access, designed an Nginx API Gateway to enforce strict multi-tenancy across microservices, and built dynamic Razorpay webhook listeners for billing loops with automated Resend notifications.",
-    techStack: [
-      "AWS",
-      "Terraform",
-      "Docker",
-      "Kubernetes",
-      "Node.js",
-      "React",
-      "Nginx",
-      "Razorpay",
-    ],
-  },
-];
-
-function ExperienceItem({ exp, isFirst }) {
-  return (
-    <div>
-      {!isFirst && <div className="my-8 border-t border-neutral-200/70" />}
-      <article className="group">
-        {/* Top row: Company name & Date range */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-0">
-          <div className="flex items-center gap-3">
-            {exp.logo && (
-              <Image
-                src={exp.logo} width={28} height={28}
-                alt={exp.logoAlt}
-                className="w-7 h-7 rounded-lg object-contain border border-neutral-200/80 p-0.5 bg-white shrink-0"
-              />
-            )}
-            <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 tracking-tight">
-              {exp.company}
-            </h3>
-          </div>
-          <time
-            dateTime={exp.dateStart}
-            className="text-xs sm:text-sm font-mono text-neutral-500 shrink-0"
-          >
-            {exp.dateRange}
-          </time>
-        </div>
-
-        {/* Role and work location */}
-        <div className="mt-1.5 flex items-center flex-wrap gap-x-2.5 gap-y-1.5 text-xs sm:text-sm text-neutral-500 font-medium">
-          <span>{exp.role}</span>
-          <span className="text-neutral-300">·</span>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-[#5b4fc7]/10 text-[#4338a8] border border-[#5b4fc7]/25">
-            {exp.type}
-          </span>
-          {exp.location && (
-            <span className="text-neutral-400">({exp.location})</span>
-          )}
-
-        </div>
-
-              {/* Description */}
-              <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-neutral-600">
-                {exp.description}
-              </p>
-
-              {/* Tech Stack Pills */}
-              {exp.techStack && exp.techStack.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {exp.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="inline-block rounded-md border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-0.5 text-xs font-mono text-neutral-600"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              )}
-      </article>
-    </div>
-  );
-}
+import { ArrowUpRight } from 'lucide-react';
+import { experience } from '../content/portfolio';
 
 export default function CareerSection() {
   return (
-    <section
-      id="experience"
-      className="w-full relative min-h-0 py-16 sm:py-20 lg:py-24 lg:flex lg:flex-col lg:justify-center items-center scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28"
-      aria-labelledby="career-title"
-    >
-      <div className="w-full max-w-5xl mx-auto px-6">
-      <div className="text-center mb-12 sm:mb-14">
-        <p className="text-xs uppercase tracking-widest text-neutral-500 font-mono mb-2 text-center">
-          EXPERIENCE
-        </p>
-        <h2
-          id="career-title"
-          className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-neutral-900 text-center"
-        >
-          Career{" "}
-          <span className="font-serif font-normal bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            Evolution
-          </span>
-        </h2>
-      </div>
-
-      <div className="max-w-3xl mx-auto">
-        {experiences.map((exp, index) => (
-          <ExperienceItem key={exp.id} exp={exp} isFirst={index === 0} />
+    <section className="portfolio-section portfolio-container" id="experience" tabIndex={-1} aria-labelledby="career-title">
+      <h2 id="career-title" className="portfolio-heading">Experience</h2>
+      <ol className="experience-timeline">
+        {experience.map(item => (
+          <li key={item.id}>
+            <article className="experience-item" id={item.id} tabIndex={-1} aria-labelledby={`${item.id}-title`}>
+              <div className="experience-date font-mono">
+                <time dateTime={item.start.value}>{item.start.label}</time>
+                {' – '}
+                {item.end ? <time dateTime={item.end.value}>{item.end.label}</time> : 'Present'}
+              </div>
+              <div>
+                <h3 id={`${item.id}-title`}>{item.role}</h3>
+                <p className="experience-organization">{item.organization}</p>
+                <p className="experience-kind">{item.kind}</p>
+                <ul className="experience-details">
+                  {item.details.map(detail => <li key={detail}>{detail}</li>)}
+                </ul>
+                {item.skills && (
+                  <ul className="portfolio-chips" aria-label="Tools">
+                    {item.skills.map(skill => <li key={skill}>{skill}</li>)}
+                  </ul>
+                )}
+                {item.link && (
+                  <a className="portfolio-link" href={item.link.href}>
+                    {item.link.label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </article>
+          </li>
         ))}
-      </div>
-      </div>
+      </ol>
     </section>
   );
 }

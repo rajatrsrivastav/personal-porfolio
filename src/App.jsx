@@ -1,60 +1,69 @@
-import React, { useState } from 'react'
+import React from 'react'
 import CuratedWork from './components/CuratedWork'
 import Skills from './components/Skills'
 import AboutMe from './components/AboutMe'
 import CareerSection from './components/CareerSection'
-import GithubSection from './components/GithubSection'
+import OpenSource from './components/OpenSource'
 import FinalCta from './components/FinalCta'
 import HomeHero from './components/HomeHero'
 import Navbar from './components/Navbar'
-import ContactModal from './components/ContactModal'
-import ContributionsPage from './site-pages/ContributionsPage'
-import FixedHangingDeadpool from './components/FixedHangingDeadpool'
+import OpenSourcePage from './site-pages/OpenSourcePage'
+import snapshot from './content/github-snapshot.json'
 import BlogSection from './components/BlogSection.tsx'
+import usePosts from './hooks/usePosts'
+import './components/Portfolio.css'
+import './components/GitHubActivity.css'
 import AdminPage from './site-pages/AdminPage'
 import BlogPage from './site-pages/BlogPage'
 import BlogPostPage from './site-pages/BlogPostPage'
+import BlogPostSkeleton from './components/BlogSkeleton'
+
+const activity = { pulls: snapshot.pulls, days: snapshot.days, snapshotOn: snapshot.capturedOn }
+
+function LegacyArticle({ slug }) {
+  const { posts, loading, error } = usePosts(slug)
+  if (loading) return <BlogPostSkeleton />
+  if (!posts.length) return <main id="main-content" className="blog-page">{error || 'Post not found.'}</main>
+  return <BlogPostPage post={posts[0]} />
+}
+
+function LegacyWriting() {
+  const { posts } = usePosts()
+  return <BlogSection posts={posts} />
+}
 
 function App() {
-  const [contactOpen, setContactOpen] = useState(false)
-  const isContributionsPage = window.location.pathname.replace(/\/+$/, '') === '/contributions'
   const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/'
   const isBlogPage = normalizedPath === '/blog'
   const blogPostMatch = normalizedPath.match(/^\/blog\/([^/]+)$/)
 
   if (normalizedPath === "/admin") return <AdminPage />
 
-  if (isContributionsPage) {
-    return (
-      <>
-        <ContributionsPage />
-      </>
-    )
+  if (normalizedPath === '/open-source' || normalizedPath === '/contributions') {
+    return <><Navbar /><OpenSourcePage activity={activity} /></>
   }
 
   if (isBlogPage || blogPostMatch) {
     return (
       <>
-        {isBlogPage ? <BlogPage /> : <BlogPostPage slug={decodeURIComponent(blogPostMatch[1])} />}
+        {isBlogPage ? <BlogPage /> : <LegacyArticle slug={decodeURIComponent(blogPostMatch[1])} />}
       </>
     )
   }
 
   return (
     <div>
-      <FixedHangingDeadpool />
-      <Navbar onOpenContact={() => setContactOpen(true)} />
-      <main>
-        <HomeHero onOpenContact={() => setContactOpen(true)} />
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <HomeHero />
         <AboutMe />
         <CareerSection />
         <CuratedWork />
-        <BlogSection />
-        <GithubSection />
+        <OpenSource activity={activity} />
+        <LegacyWriting />
         <Skills />
       </main>
-      <FinalCta onOpenContact={() => setContactOpen(true)} />
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      <FinalCta />
     </div>
   )
 }

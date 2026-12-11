@@ -13,5 +13,5 @@ export default defineConfig([
       '@next/next/no-page-custom-font': 'off',
     },
   },
-  globalIgnores(['.next/**', 'dist/**', 'node_modules/**', 'next-env.d.ts']),
+  globalIgnores(['.next/**', 'dist/**', 'node_modules/**', 'next-env.d.ts', 'playwright-report/**', 'test-results/**', '.lighthouseci/**', 'lighthouse-reports/**']),
 ]);

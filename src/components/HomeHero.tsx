@@ -1,100 +1,38 @@
-'use client';
+import { ArrowDown, ArrowUpRight, FileText, Mail } from 'lucide-react';
+import { availability, name, proof } from '../content/portfolio';
+import { email, githubUrl, linkedinUrl, resumeUrl } from '../content/links';
 
-import React, { useState, useCallback, useRef, useEffect } from "react";
-import { FileText, Mail } from "lucide-react";
-
-type HomeHeroProps = { onOpenContact?: () => void };
-
-export default function HomeHero({ onOpenContact }: HomeHeroProps) {
-  const email = "rajatrsrivastav810@gmail.com";
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-
-  const copyTimer = useRef(null);
-
-  useEffect(() => () => clearTimeout(copyTimer.current), []);
-
-  const handleCopy = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setCopyError(false);
-      clearTimeout(copyTimer.current);
-      copyTimer.current = setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopyError(true);
-    }
-  }, [email]);
-
-
+export default function HomeHero() {
   return (
-    <section className="home-hero relative" id="home">
-      {/* Hero Content Container */}
-      <div className="hero-content-wrapper">
-        {/* Availability Status Badge */}
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-neutral-200/80 bg-white/70 backdrop-blur-md shadow-2xs mb-5 sm:mb-6 group cursor-default">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span className="text-xs font-mono text-neutral-600">
-            Open to platform, backend and Web3 roles
-          </span>
-        </div>
-
-        {/* Name first, as on the Tapfolio card: who, then what */}
-        <h1 className="hero-name text-neutral-900 text-center">Rajat Srivastav</h1>
-
-        <p className="hero-role text-center text-neutral-800">
-          Full-stack engineer building{" "}
-          <span className="bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            cloud-native infrastructure
-          </span>
-          .
-        </p>
-
-        {/* Dual-action Call to Actions */}
-        <div className="home-ctas">
-          <button
-            type="button"
-            className="home-btn primary learn-more connect-cta"
-            onClick={onOpenContact}
-            aria-label="Open contact form"
-          >
-            <span className="circle" aria-hidden="true">
-              <span className="icon arrow" />
-            </span>
-            <span className="button-text">Let's Connect</span>
-          </button>
-          {/* Phones and tablets hide the email button, so the résumé takes its place. */}
-          <a
-            className="home-btn secondary hero-resume-btn"
-            href="https://drive.google.com/file/d/1roOv_PUeWRXVCp8YRL5wlUpXvB294kmA/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FileText size={18} aria-hidden />
-            <span>Résumé</span>
+    <section className="home-hero portfolio-container" id="home" tabIndex={-1} aria-labelledby="hero-title">
+      <div className="hero-intro">
+        <p className="hero-availability"><span aria-hidden="true" />{availability}</p>
+        <h1 id="hero-title">{name}</h1>
+        <p className="hero-role">Full-stack developer. I build with Next.js, Node.js, and <span>AWS</span>.</p>
+        <div className="hero-actions">
+          <a href={resumeUrl} className="portfolio-button portfolio-primary">
+            <FileText size={17} aria-hidden="true" /> Download résumé
           </a>
-          <button
-            type="button"
-            className={`home-btn secondary email-copy-btn ${copied ? 'is-copied' : ''}`}
-            onClick={handleCopy}
-            aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-          >
-            <Mail size={18} aria-hidden />
-            <span className="email-text">{email}</span>
-            <span className="copy-status" aria-live="polite">{copied ? 'Copied!' : ''}</span>
-          </button>
+          <a href={`mailto:${email}`} className="portfolio-button">
+            <Mail size={17} aria-hidden="true" /> Email me
+          </a>
         </div>
-
-        {copyError && (
-          <p className="home-copy-error" role="status">
-            Couldn't copy automatically. <a href={`mailto:${email}`}>Send me an email</a> or select the address above.
-          </p>
-        )}
+        <div className="hero-social">
+          <a className="portfolio-link" href={githubUrl}>GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="portfolio-link" href={linkedinUrl}>LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
       </div>
-
+      <ul className="hero-proof" aria-label="Experience and education">
+        {proof.map(item => (
+          <li key={item.title}>
+            <a href={item.href}>
+              <strong>{item.title}</strong>
+              <span>{item.detail}</span>
+              <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -1,0 +1,45 @@
+{
+  "total_count": 8,
+  "items": [
+    {
+      "number": 1478,
+      "title": "fix(controller): decouple config sync from extension readiness",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1478"
+    },
+    {
+      "number": 1433,
+      "title": "feat(observability): add protocol.version span attribute to router an…",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1433"
+    },
+    {
+      "number": 1420,
+      "title": "docs: add rate limiting guide for MCP traffic",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1420"
+    },
+    {
+      "number": 1415,
+      "title": "feat: report build version in MCP serverInfo instead of hardcoded value",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1415"
+    },
+    {
+      "number": 1405,
+      "title": "chore: harden final Alpine Dockerfile stages to run as non-root",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1405"
+    },
+    {
+      "number": 1381,
+      "title": "chore: stop serving v1alpha1 APIs",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1381"
+    },
+    {
+      "number": 1380,
+      "title": "chore: bump Go toolchain from 1.26.0 to 1.26.5",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/1380"
+    },
+    {
+      "number": 938,
+      "title": "fix(charts): support advanced MCPGatewayExtension configuration",
+      "html_url": "https://github.com/Kuadrant/mcp-gateway/pull/938"
+    }
+  ]
+}

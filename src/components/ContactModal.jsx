@@ -139,7 +139,7 @@ export default function ContactModal({ open, onClose }) {
           <div className="modal-header">
             <h2 id="contact-title" className="modal-title font-serif">
               Let's{" "}
-              <span className="font-serif font-normal bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
+              <span className="font-serif font-normal text-ink">
                 connect
               </span>
             </h2>
@@ -290,7 +290,7 @@ export default function ContactModal({ open, onClose }) {
               <div className="sidebar-section">
                 <h4>Location</h4>
                 <div className="location-info">
-                  <MapPin size={13} className="text-neutral-400 shrink-0" />
+                  <MapPin size={13} className="text-muted shrink-0" />
                   <span>Mumbai, India</span>
                 </div>
               </div>

@@ -1,60 +1,44 @@
-'use client';
+import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import type { WritingItem } from '../../lib/writing';
 
-import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
-import usePosts from '../hooks/usePosts'
-import ComingSoon from './ComingSoon'
-function DispatchCard({ dispatch, compact = false }) {
+const formatDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+
+export function WritingList({ posts }: { posts: WritingItem[] | null }) {
+  if (!posts) return <p>Writing is temporarily unavailable.</p>;
+  if (!posts.length) return <p>No articles published yet.</p>;
+
   return (
-    <Link
-      href={`/blog/${dispatch.slug}`}
-      className={`dispatch-card ${compact ? 'dispatch-card-compact' : 'dispatch-card-featured'}`}
-      aria-label={`Read ${dispatch.title}`}
-    >
-      <div className="dispatch-card-topline">
-        <span className="dispatch-topic font-mono">{dispatch.topic}</span>
-        <ArrowUpRight className="dispatch-arrow" aria-hidden="true" />
-      </div>
-      <div className="dispatch-card-copy">
-        <h3 className="font-serif">{dispatch.title}</h3>
-        <p className="dispatch-description">{dispatch.description}</p>
-      </div>
-      <div className="dispatch-tags" aria-label="Topics">
-        {dispatch.tags.map((tag) => (
-          <span key={tag} className="dispatch-tag font-mono">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </Link>
-  )
+    <ul className="writing-list">
+      {posts.map(post => (
+        <li key={post.slug}>
+          <Link href={`/blog/${post.slug}`} className="writing-row">
+            <div>
+              <strong>{post.title}</strong>
+              <div className="writing-meta">
+                <span>{post.topic === 'AWS' ? 'AirWatch · AWS Builder Center' : post.topic}</span>
+                <span>{post.readTime}</span>
+                {post.publishedAt && <time dateTime={post.publishedAt}>{formatDate.format(new Date(post.publishedAt))}</time>}
+              </div>
+            </div>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-export default function BlogSection() {
-  const { posts: dispatches, loading, error } = usePosts()
+export default function BlogSection({ posts }: { posts: WritingItem[] | null }) {
   return (
-    <section id="blog" aria-labelledby="blog-title" className="dispatches-section scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28">
-      <div className="dispatches-container">
-        <div className="dispatches-heading-row">
-          <div className="dispatches-heading">
-            <h2 id="blog-title" className="font-serif">
-              Blog
-            </h2>
-          </div>
-          <Link className="dispatches-archive-link" href="/blog">
-            <span>All posts</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
-        {loading ? <p role="status">Loading notes…</p> : error ? <p role="status">{error}</p> : !dispatches.length ? <ComingSoon /> : <div className="dispatches-grid">
-          <DispatchCard dispatch={dispatches[0]} />
-          <div className="dispatches-stack">
-            {dispatches.slice(1).map((dispatch) => (
-              <DispatchCard key={dispatch.slug} dispatch={dispatch} compact />
-            ))}
-          </div>
-        </div>}
+    <section className="portfolio-section portfolio-container" id="blog" tabIndex={-1} aria-labelledby="blog-title">
+      <div className="writing-header">
+        <h2 className="portfolio-heading" id="blog-title">Writing</h2>
+        <Link className="portfolio-link" href="/blog">All posts <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>
+      <WritingList posts={posts} />
     </section>
-  )
+  );
 }
