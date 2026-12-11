@@ -7,7 +7,8 @@ import { themeColors, themeInitScript } from '../src/utils/theme';
 import './globals.css';
 
 // The same typeface as the Tapfolio card (card.rajatsrivastav.dev).
-const mono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'swap', preload: false });
+// Preload the shortcut and proof-strip font without swapping after first paint.
+const mono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'], display: 'optional' });
 const mona = Mona_Sans({ variable: '--font-mona', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 
 const siteUrl = process.env.SITE_URL || 'https://rajatsrivastav.dev';
