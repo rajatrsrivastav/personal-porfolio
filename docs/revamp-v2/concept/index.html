@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Rajat Srivastav — concept v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF9F6; --paper-2:#F3F1EC; --ink:#1A1917; --ink-2:#55524C; --ink-3:#8C887F;
+  --rule:#E4E1DA; --rule-strong:#CFCBC2; --hatch:rgba(26,25,23,.075);
+  --signal:#E5452B; --signal-ink:#B8321C; --ok:#2F7D4F;
+  --term-bg:#161513; --term-fg:#ECE9E2; --term-dim:#8E8A81;
+  --frame:1056px; --pad:48px;
+  --sans:'Geist',ui-sans-serif,system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace; --serif:'Instrument Serif',Georgia,serif;
+}
+[data-theme=dark]{
+  --paper:#0C0C0B; --paper-2:#141412; --ink:#EDEAE3; --ink-2:#A29E95; --ink-3:#6E6A62;
+  --rule:#24231F; --rule-strong:#34322D; --hatch:rgba(237,234,227,.06);
+  --signal:#FF5A3C; --signal-ink:#FF7A61; --term-bg:#050505; 
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+body{min-height:100vh;position:relative;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-feature-settings:"tnum","zero"}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+/* ---- architectural frame ---- */
+.frame{width:var(--frame);margin:0 auto;position:relative;border-left:1px solid var(--rule-strong);border-right:1px solid var(--rule-strong)}
+.gutters::before,.gutters::after{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 7px)}
+.gutters::before{left:calc(50% - var(--frame)/2 - 28px);border-left:1px solid var(--rule)}
+.gutters::after{left:calc(50% + var(--frame)/2);border-right:1px solid var(--rule)}
+.band{position:relative;border-top:1px solid var(--rule-strong)}
+.band::before,.band::after{content:"+";position:absolute;top:-12px;font:300 18px/1 var(--mono);color:var(--ink-3);width:24px;text-align:center}
+.band::before{left:-12px}.band::after{right:-12px}
+.full-rule{position:absolute;left:calc((100vw - var(--frame))/-2);right:calc((100vw - var(--frame))/-2);top:-1px;border-top:1px solid var(--rule);pointer-events:none}
+.inner{padding:0 var(--pad)}
+.label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+/* ---- top bar ---- */
+.top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);border-bottom:1px solid var(--rule-strong)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;font-size:15px;letter-spacing:-.01em}
+.mark{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--ink);font:500 11px var(--mono);letter-spacing:-.02em;position:relative}
+.mark::after{content:"";position:absolute;right:-4px;bottom:-4px;width:6px;height:6px;background:var(--signal)}
+.nav{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.nav .cur{color:var(--ink)}
+.tools{display:flex;gap:6px;align-items:center;margin-left:8px}
+.kbd{font:500 11px/1 var(--mono);border:1px solid var(--rule-strong);border-bottom-width:2px;padding:4px 6px;border-radius:4px;color:var(--ink-2);background:var(--paper)}
+.icon-btn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--rule-strong);border-radius:6px;color:var(--ink-2)}
+/* ---- hero ---- */
+.hero{display:grid;grid-template-columns:1fr 312px;gap:0}
+.hero-main{padding:72px var(--pad) 56px;border-right:1px solid var(--rule)}
+.eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:34px}
+.eyebrow .dash{width:28px;height:1px;background:var(--ink-3)}
+h1{font-weight:500;font-size:68px;line-height:1.0;letter-spacing:-.045em;max-width:640px}
+h1 .serif{font-size:1.1em;letter-spacing:-.025em;line-height:.9}
+h1 .sig{color:var(--signal)}
+.lede{margin-top:28px;font-size:17px;line-height:1.6;color:var(--ink-2);max-width:560px;letter-spacing:-.005em}
+.lede b{color:var(--ink);font-weight:500}
+.cta{margin-top:36px;display:flex;gap:12px;align-items:center}
+.btn{height:42px;padding:0 18px;display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;border-radius:7px}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.ghost{border:1px solid var(--rule-strong);color:var(--ink)}
+.btn .kbd{background:transparent;color:inherit;opacity:.7;border-color:currentColor;border-bottom-width:1px;padding:3px 5px}
+.btn.solid .kbd{border-color:color-mix(in srgb,var(--paper) 40%,transparent)}
+.titleblock{display:flex;flex-direction:column}
+.tb-row{padding:15px 22px;border-bottom:1px solid var(--rule)}
+.tb-row:last-child{border-bottom:0}
+.tb-row .label{margin-bottom:8px;display:flex;justify-content:space-between}
+.tb-val{font-size:14px;line-height:1.45;color:var(--ink)}
+.tb-val .mono{font-size:13px}
+.clock{font:500 26px/1 var(--mono);letter-spacing:-.02em}
+.clock small{font-size:12px;color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.seek{display:flex;gap:10px;align-items:baseline}
+.seek i{display:inline-block;width:7px;height:7px;background:var(--signal);transform:translateY(-1px)}
+.tb-photo{height:132px;background:
+  radial-gradient(circle at 1px 1px,var(--ink-3) .7px,transparent 1px) 0 0/8px 8px;opacity:.55;position:relative}
+/* ---- proof row ---- */
+.proof{display:grid;grid-template-columns:repeat(4,1fr)}
+.proof > div{padding:26px 24px 24px;border-right:1px solid var(--rule)}
+.proof > div:first-child{padding-left:var(--pad)}
+.proof > div:last-child{border-right:0}
+.num{font:400 46px/1 var(--serif);letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+.num sup{font:500 11px var(--mono);color:var(--ink-3);letter-spacing:.04em;vertical-align:top}
+.proof p{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+/* ---- section head ---- */
+.shead{display:grid;grid-template-columns:136px 1fr auto;align-items:end;padding:56px var(--pad) 28px}
+.shead h2{font-weight:500;font-size:34px;letter-spacing:-.035em;line-height:1}
+.shead h2 .serif{font-size:1.12em}
+.shead .aside{font-size:13px;color:var(--ink-3)}
+/* ---- project ---- */
+.proj{display:grid;grid-template-columns:136px 1fr 1.08fr;border-top:1px solid var(--rule)}
+.proj .idx{padding:28px 0 28px var(--pad)}
+.proj .idx .n{font:400 40px/1 var(--serif);color:var(--ink-3)}
+.proj .body{padding:28px 32px 32px 0}
+.proj h3{font-size:22px;font-weight:500;letter-spacing:-.025em;display:flex;align-items:center;gap:12px}
+.tag{font:500 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border:1px solid var(--rule-strong);color:var(--ink-2);border-radius:3px}
+.tag.prog{border-color:var(--signal);color:var(--signal-ink)}
+.proj .what{margin-top:12px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.facts{margin-top:18px;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:84px 1fr;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
+.facts dt{font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.links{margin-top:18px;display:flex;gap:18px;font-size:13.5px}
+.links a{border-bottom:1px solid var(--rule-strong);padding-bottom:2px}
+.links a::after{content:" ↗";color:var(--ink-3)}
+.demo{padding:28px var(--pad) 32px 0}
+/* terminal */
+.term{background:var(--term-bg);color:var(--term-fg);border-radius:10px;overflow:hidden;font:400 12.5px/1.7 var(--mono);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(26,25,23,.45)}
+.term-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--term-dim);font-size:11px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#3a3834}
+.cmds{display:flex;gap:4px;padding:10px 12px 0}
+.cmd{padding:5px 9px;border-radius:5px;color:var(--term-dim);font-size:11.5px;border:1px solid rgba(255,255,255,.08)}
+.cmd.on{color:var(--term-fg);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05)}
+.term pre{padding:12px 16px 16px;white-space:pre;font:inherit}
+.p{color:var(--signal)} .d{color:var(--term-dim)} .g{color:#8FD19E} .y{color:#E9C46A}
+.caret{display:inline-block;width:7px;height:14px;background:var(--term-fg);vertical-align:-2px}
+.replay{margin-top:10px;font:500 11px var(--mono);color:var(--ink-3);display:flex;justify-content:space-between}
+/* pipeline */
+.pipe{border:1px solid var(--rule-strong);border-radius:10px;background:var(--paper)}
+.pipe-head{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);padding:22px 14px 18px;position:relative}
+.stages::before{content:"";position:absolute;left:44px;right:44px;top:41px;border-top:1px dashed var(--rule-strong)}
+.st{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;text-align:center}
+.st .node{width:38px;height:38px;border:1px solid var(--rule-strong);background:var(--paper);display:grid;place-items:center;font:500 11px var(--mono);color:var(--ink-2);border-radius:50%}
+.st.on .node{border-color:var(--ink);background:var(--ink);color:var(--paper);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--signal)}
+.st.done .node{border-color:var(--ink)}
+.st span{font-size:12px;line-height:1.3;color:var(--ink-2)}
+.st.on span{color:var(--ink);font-weight:500}
+.st em{font:500 10px var(--mono);color:var(--ink-3);font-style:normal;letter-spacing:.04em}
+.pipe-note{border-top:1px solid var(--rule);padding:14px 16px;display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13px;line-height:1.5}
+.pipe-note dt{font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.pipe-note dd{color:var(--ink-2)}
+.pipe-note dd b{color:var(--ink);font-weight:500}
+/* index rows */
+.rowlist{border-top:1px solid var(--rule)}
+.r{display:grid;grid-template-columns:136px 1fr 190px 110px;padding:16px var(--pad);border-bottom:1px solid var(--rule);align-items:baseline;font-size:15px}
+.r .k{font:500 11px var(--mono);letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.r .t{font-weight:500;letter-spacing:-.015em}
+.r .t small{font-weight:400;color:var(--ink-2);margin-left:10px;font-size:14px}
+.r .m{font:400 12.5px var(--mono);color:var(--ink-3)}
+.r .a{text-align:right;font-size:13px;color:var(--ink-2)}
+/* PR ledger */
+.ledger{font-family:var(--mono);font-size:13px;border-top:1px solid var(--rule)}
+.lr{display:grid;grid-template-columns:136px 76px 1fr 90px 28px;padding:12px var(--pad);border-bottom:1px solid var(--rule);align-items:center;font-feature-settings:"tnum"}
+.lr .no{color:var(--ink)}
+.type{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:3px;padding:3px 6px;justify-self:start}
+.type.fix{color:var(--signal-ink);border-color:color-mix(in srgb,var(--signal) 45%,transparent)}
+.lr .ti{font-family:var(--sans);font-size:14px;color:var(--ink)}
+.lr .dt{color:var(--ink-3);font-size:12px}
+.lr .ch{color:var(--ink-3);text-align:right}
+.lr.open{background:var(--paper-2)}
+.lr-detail{display:grid;grid-template-columns:212px 1fr;padding:2px var(--pad) 18px;background:var(--paper-2);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--ink-2)}
+.lr-detail div{max-width:640px}
+.lr-detail a{font:500 12px var(--mono);color:var(--ink);border-bottom:1px solid var(--rule-strong)}
+.ledger-foot{display:flex;justify-content:space-between;padding:14px var(--pad);font:500 12px var(--mono);color:var(--ink-3)}
+/* skills index */
+.sk{display:grid;grid-template-columns:136px 1fr;padding:15px var(--pad);border-bottom:1px solid var(--rule);font-size:15px;line-height:1.55}
+.sk .k{font:500 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sk .v{color:var(--ink)}
+.sk .v span{color:var(--rule-strong);margin:0 8px}
+/* footer */
+.foot{display:grid;grid-template-columns:1fr auto;padding:44px var(--pad) 36px;align-items:end}
+.foot .big{font:400 54px/1 var(--serif);font-style:italic;letter-spacing:-.02em}
+.foot .big a{border-bottom:1px solid var(--rule-strong)}
+.foot .meta{font:500 12px/1.9 var(--mono);color:var(--ink-3);text-align:right}
+.heat{display:grid;gap:3px;padding:0 var(--pad) 28px;grid-auto-columns:10px;justify-content:start}
+.heat i{width:10px;height:10px;border-radius:1.5px;background:var(--rule)}
+.heat i.l1{background:color-mix(in srgb,var(--ink) 18%,var(--paper))}
+.heat i.l2{background:color-mix(in srgb,var(--ink) 38%,var(--paper))}
+.heat i.l3{background:color-mix(in srgb,var(--ink) 70%,var(--paper))}
+.heat i.l4{background:var(--ink)}.heat i.today{background:var(--signal)}
+.colophon{display:flex;justify-content:space-between;padding:14px var(--pad);border-top:1px solid var(--rule);font:500 11px var(--mono);color:var(--ink-3);letter-spacing:.04em}
+</style>
+</head>
+<body class="gutters">
+<div class="frame">
+
+  <header class="top">
+    <a class="brand" href="#"><span class="mark">RS</span>Rajat Srivastav</a>
+    <nav class="nav">
+      <a class="cur" href="#">Work</a><a href="#">Open source</a><a href="#">Writing</a><a href="#">Résumé</a>
+      <span class="tools">
+        <span class="icon-btn" title="Theme (T)"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></span>
+        <span class="kbd">⌘K</span>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow"><span class="label">Index · 2026</span><span class="dash"></span><span class="label">Software engineer · India</span></div>
+      <h1>Full-stack engineer who ships <span class="serif">to production</span> and <span class="serif">upstream<span class="sig">.</span></span></h1>
+      <p class="lede">I build payment flows, CLIs and data pipelines. Studying at <b>Newton School of Technology, Rishihood University</b> and <b>IIT Guwahati</b>. Previously full-stack intern at <b>Safcurl</b>; 8 merged PRs in <b>Kuadrant MCP Gateway</b> (CNCF); founder of <b>OSS Grid</b>.</p>
+      <div class="cta">
+        <a class="btn solid" href="#">Read résumé <span class="kbd">R</span></a>
+        <a class="btn ghost" href="#">Copy email <span class="kbd">C</span></a>
+      </div>
+    </div>
+    <aside class="titleblock">
+      <div class="tb-row"><div class="label"><span>Status</span><span>01</span></div>
+        <div class="tb-val seek"><i></i><span>Looking for SDE / full-stack internships, 2027</span></div></div>
+      <div class="tb-row"><div class="label"><span>Local time</span><span>02</span></div>
+        <div class="clock" id="clk">19:04<small>IST · UTC+5:30</small></div></div>
+      <div class="tb-row"><div class="label"><span>Education</span><span>03</span></div>
+        <div class="tb-val">B.Tech Data Science, NST Rishihood<br>BS AI &amp; ML, IIT Guwahati <span class="mono" style="color:var(--ink-3)">’24–’28</span></div></div>
+      <div class="tb-row"><div class="label"><span>Now</span><span>04</span></div>
+        <div class="tb-val">Rebuilding TripETA in public, one commit at a time</div></div>
+      <div class="tb-row"><div class="label"><span>Stack</span><span>05</span></div>
+        <div class="tb-val mono" style="font-size:12.5px;color:var(--ink-2)">TypeScript · Next.js · Node<br>PostgreSQL · Docker · Terraform</div></div>
+    </aside>
+  </section>
+
+  <section class="band proof"><span class="full-rule"></span>
+    <div><div class="num">8<sup>PRS</sup></div><p>merged in Kuadrant MCP Gateway, a CNCF project</p></div>
+    <div><div class="num">5<sup>MO</sup></div><p>full-stack intern at Safcurl, Apr–Aug 2026</p></div>
+    <div><div class="num">~13M<sup>ROWS</sup></div><p>NYC taxi trips ingested by the TripETA pipeline</p></div>
+    <div><div class="num">33→52<sup>MIB/S</sup></div><p>TermRent JS-fallback transfer, 64 MiB benchmark</p></div>
+  </section>
+
+  <section class="band"><span class="full-rule"></span>
+    <div class="shead"><span class="label">§ 01</span><h2>Selected <span class="serif">work</span></h2><span class="aside">3 projects · click a command or a stage</span></div>
+
+    <article class="proj">
+      <div class="idx"><div class="n">01</div></div>
+      <div class="body">
+        <h3>TermRent <span class="tag">npm · v1.1.0</span></h3>
+        <p class="what">Encrypted file transfer between terminals and browsers on the same network. Start a room, join from another terminal or scan the QR code with a phone.</p>
+        <dl class="facts">
+          <div><dt>Crypto</dt><dd>AES-GCM per 256 KiB chunk, key stays in the URL fragment</dd></div>
+          <div><dt>Resume</dt><dd>Reload a phone mid-transfer; it rejoins and continues</dd></div>
+          <div><dt>Tests</dt><dd>Playwright E2E on Chromium, Firefox, WebKit in CI</dd></div>
+        </dl>
+        <div class="links"><a href="#">GitHub</a><a href="#">npm</a><a href="#">Case study</a></div>
+      </div>
+      <div class="demo">
+        <div class="term">
+          <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>~/projects — termrent</span><span>zsh</span></div>
+          <div class="cmds"><span class="cmd">npx termrent</span><span class="cmd on">--join</span><span class="cmd">--send ./archive.tar</span></div>
+<pre><span class="p">$</span> termrent --join 'http://192.168.1.7:8080/r/<span class="y">myfiles</span>#key=••••'
+<span class="d">›</span> joined room <span class="y">myfiles</span> <span class="d">· 2 peers</span>
+<span class="d">›</span> offer  archive.tar  <span class="d">64.0 MiB</span>
+<span class="d">›</span> chunks 256 <span class="d">× 256 KiB · AES-GCM</span>
+<span class="d">›</span> <span class="g">████████████████████</span><span class="d">░░░░░░</span>  77%  <span class="d">52 MiB/s</span>
+<span class="g">✓</span> verified  sha-256 <span class="d">9f2c…e41a</span>
+<span class="p">$</span> <span class="caret"></span></pre>
+        </div>
+        <div class="replay"><span>Recorded replay, not a live relay</span><span>↻ replay</span></div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="idx"><div class="n">02</div></div>
+      <div class="body">
+        <h3>TripETA <span class="tag prog">In progress</span></h3>
+        <p class="what">An MLOps pipeline that predicts NYC taxi trip duration. The point is the release process: a model only ships when it beats the current one on accuracy and latency.</p>
+        <dl class="facts">
+          <div><dt>Gate</dt><dd>Promote only if MAE improves ≥0.25 min and p95 &lt; 10 ms</dd></div>
+          <div><dt>Deploy</dt><dd>Approval-gated blue-green via GitHub Actions</dd></div>
+          <div><dt>Log</dt><dd>Decision records committed with the code</dd></div>
+        </dl>
+        <div class="links"><a href="#">GitHub</a><a href="#">Decisions</a></div>
+      </div>
+      <div class="demo">
+        <div class="pipe">
+          <div class="pipe-head"><span class="label">Pipeline topology</span><span class="label">Click a stage</span></div>
+          <div class="stages">
+            <div class="st"><span class="node">01</span><span>Dagster<br>ingest</span><em>~13M</em></div>
+            <div class="st"><span class="node">02</span><span>Schema<br>gate</span><em>CONTRACT</em></div>
+            <div class="st on"><span class="node">03</span><span>LightGBM<br>train</span><em>MAE</em></div>
+            <div class="st"><span class="node">04</span><span>MLflow<br>gate</span><em>CHAMP/CHAL</em></div>
+            <div class="st"><span class="node">05</span><span>Blue-green<br>deploy</span><em>ROLLBACK</em></div>
+          </div>
+          <dl class="pipe-note">
+            <dt>Stage 03</dt><dd><b>LightGBM regressor</b> trained on the cleaned trips. MAE is the number the MLflow gate compares.</dd>
+            <dt>Why this</dt><dd>Fast to train and serve, which keeps the p95 &lt; 10 ms gate realistic.</dd>
+            <dt>Status</dt><dd>Being rebuilt in public. Notes link to the commit.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <div class="rowlist">
+      <div class="r"><span class="k">03</span><span class="t">Apna Hostel<small>Fee portal with Cashfree and idempotent webhooks</small></span><span class="m">Next.js · Drizzle · Neon</span><span class="a">Live ↗</span></div>
+      <div class="r"><span class="k">04</span><span class="t">OSS Grid<small>Directory of GSoC and LFX orgs, synced by CI</small></span><span class="m">Founder · 2026–</span><span class="a">ossgrid.tech ↗</span></div>
+    </div>
+  </section>
+
+  <section class="band"><span class="full-rule"></span>
+    <div class="shead"><span class="label">§ 02</span><h2>Kuadrant <span class="serif">ledger</span></h2><span class="aside mono">Kuadrant/mcp-gateway · CNCF</span></div>
+    <div class="ledger">
+      <div class="lr open"><span class="dt">2026-09-07</span><span class="no">#1478</span><span class="ti">Decouple config sync from extension readiness</span><span class="type fix">fix</span><span class="ch">−</span></div>
+      <div class="lr-detail"><span></span><div>Config sync no longer waits on extension readiness, which removed a cross-namespace reconciliation deadlock in the controller. <a href="#">github.com/Kuadrant/mcp-gateway/pull/1478 ↗</a></div></div>
+      <div class="lr"><span class="dt">2026-09-04</span><span class="no">#1433</span><span class="ti">Add protocol.version span attribute to router and broker</span><span class="type">feat</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-08-31</span><span class="no">#1420</span><span class="ti">Add rate limiting guide for MCP traffic</span><span class="type">docs</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-08-25</span><span class="no">#1415</span><span class="ti">Report build version in MCP serverInfo</span><span class="type">feat</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-08-24</span><span class="no">#1405</span><span class="ti">Run final Alpine Dockerfile stages as non-root</span><span class="type">chore</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-06-24</span><span class="no">#938</span><span class="ti">Support advanced MCPGatewayExtension Helm configuration</span><span class="type fix">fix</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-08-20</span><span class="no">#1381</span><span class="ti">Stop serving v1alpha1 APIs</span><span class="type">chore</span><span class="ch">+</span></div>
+      <div class="lr"><span class="dt">2026-08-18</span><span class="no">#1380</span><span class="ti">Bump Go toolchain to 1.26.5</span><span class="type">chore</span><span class="ch">+</span></div>
+      <div class="ledger-foot"><span>8 merged · 0 open · Jun–Sep 2026</span><span>All on GitHub ↗</span></div>
+    </div>
+  </section>
+
+  <section class="band"><span class="full-rule"></span>
+    <div class="shead"><span class="label">§ 03</span><h2>Skills <span class="serif">&amp; record</span></h2><span class="aside">Only what I have shipped with</span></div>
+    <div class="rowlist" style="border-top:1px solid var(--rule)">
+      <div class="sk"><span class="k">Languages</span><span class="v">TypeScript<span>/</span>JavaScript<span>/</span>Python<span>/</span>SQL<span>/</span>Bash</span></div>
+      <div class="sk"><span class="k">Product</span><span class="v">React<span>/</span>Next.js<span>/</span>Node.js<span>/</span>Express<span>/</span>Tailwind<span>/</span>Zustand</span></div>
+      <div class="sk"><span class="k">Data</span><span class="v">PostgreSQL<span>/</span>MongoDB<span>/</span>Prisma<span>/</span>Drizzle<span>/</span>MLflow<span>/</span>LightGBM</span></div>
+      <div class="sk"><span class="k">Infra</span><span class="v">Docker<span>/</span>GitHub Actions<span>/</span>Terraform<span>/</span>AWS EC2<span>/</span>Playwright</span></div>
+      <div class="r"><span class="k">Record</span><span class="t">WorldQuant BRAIN<small>Research Consultant, quantitative alpha research</small></span><span class="m">2026</span><span class="a"></span></div>
+      <div class="r"><span class="k">Grant</span><span class="t">NST Excellence Grant<small>to attend ETHGlobal Mumbai and Devcon 8</small></span><span class="m">2026</span><span class="a"></span></div>
+      <div class="r"><span class="k">Hackathons</span><span class="t">Clutch<small>ETHGlobal Mumbai</small> &nbsp;·&nbsp; EduNerve<small>NST</small> &nbsp;·&nbsp; Munimji<small>Mumbai Hacks</small></span><span class="m">+ MLH Hack Weeks</span><span class="a"></span></div>
+    </div>
+  </section>
+
+  <footer class="band"><span class="full-rule"></span>
+    <div class="foot">
+      <div><div class="label" style="margin-bottom:16px">§ 04 — Contact</div><div class="big"><a href="#">Say hello</a> — it’s <span id="clk2">7:04 pm</span> here, IST.</div></div>
+      <div class="meta">GitHub ↗<br>LinkedIn ↗<br>X ↗</div>
+    </div>
+    <div style="display:flex;align-items:end;gap:24px;padding:0 var(--pad) 28px"><div class="heat" id="heat" style="padding:0"></div><div class="label" style="line-height:1.8">GitHub · last 12 months<br><span style="color:var(--signal)">■</span> today</div></div>
+    <div class="colophon"><span>⌘K command · T theme · R résumé</span><span>Set in Geist &amp; Instrument Serif · Built with Next.js</span></div>
+  </footer>
+</div>
+<script>
+const h=document.getElementById('heat');let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+for(let i=0;i<52*7;i++){const e=document.createElement('i');const w=Math.floor(i/7);const r=rnd()*(w>20&&w<40?1.25:0.85);
+ e.className=i===52*7-3?'today':r>1.05?'l4':r>.8?'l3':r>.55?'l2':r>.32?'l1':'';h.appendChild(e)}
+h.style.gridAutoFlow='column';h.style.gridTemplateRows='repeat(7,1fr)';
+if(location.hash==='#dark')document.documentElement.dataset.theme='dark';
+</script>
+</body></html>
