@@ -1,21 +1,32 @@
 import { getActivity } from "./data";
+const colors = [
+  "var(--rule)",
+  "var(--ink-3)",
+  "var(--ink-2)",
+  "var(--ink)",
+  "var(--ink)",
+];
 export default async function Activity() {
-  const snapshot = await getActivity();
-  const days = snapshot.days.slice(-364);
+  const { days } = await getActivity();
+  const cells = days.slice(-364);
   return (
     <figure className="activity">
-      <div className="heat" aria-hidden="true">
-        {days.map(([date, count, level]) => (
-          <i
+      <svg viewBox="0 0 676 91" aria-hidden="true">
+        {cells.map(([date, count, level], index) => (
+          <rect
             key={date}
-            className={"l" + level}
-            title={`${date}: ${count} contributions`}
-          />
+            x={Math.floor(index / 7) * 13}
+            y={(index % 7) * 13}
+            width="10"
+            height="10"
+            fill={colors[Number(level)] ?? colors[0]}
+          >
+            <title>{`${date}: ${count} contributions`}</title>
+          </rect>
         ))}
-      </div>
+      </svg>
       <figcaption className="label">
-        GitHub activity · snapshot {snapshot.capturedOn} ·{" "}
-        <a href="https://github.com/rajatrsrivastav">View profile</a>
+        <a href="https://github.com/rajatrsrivastav">GitHub · last 12 months</a>
       </figcaption>
     </figure>
   );

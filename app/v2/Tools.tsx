@@ -1,8 +1,9 @@
 "use client";
+import { email } from "../../content/site";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
-const email = "rajatrsrivastav810@gmail.com";
+
 export function Tools() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -103,8 +104,8 @@ export function Tools() {
     ["Selected work", "/#work"],
     ["Open source", "/open-source"],
     ["Skills", "/#skills"],
-    ["Writing", "/blog"],
-    ["Résumé", "/resume"],
+    ["Writing", "/writing"],
+    ["Resume", "/resume"],
     ["TermRent", "/work/termrent"],
     ["TripETA", "/work/tripeta"],
     ["Apna Hostel", "/work/apna-hostel"],

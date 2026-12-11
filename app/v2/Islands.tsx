@@ -1,4 +1,5 @@
 "use client";
+import { email } from "../../content/site";
 import { useEffect, useState } from "react";
 
 export function Clock({
@@ -23,13 +24,13 @@ export function Clock({
     return () => clearInterval(timer);
   }, []);
   return (
-    <span className={compact ? "mono" : "clock"}>
+    <time className={compact ? "mono contact-clock" : "clock"} dateTime={time}>
       {time}
       {!compact && <small>IST · UTC+5:30</small>}
-    </span>
+    </time>
   );
 }
-const email = "rajatrsrivastav810@gmail.com";
+
 export function CopyEmail() {
   const [message, setMessage] = useState("Copy email");
   useEffect(() => {
@@ -51,6 +52,18 @@ export function CopyEmail() {
     >
       <span aria-live="polite">{message}</span>
       <span className="kbd">C</span>
+    </button>
+  );
+}
+
+export function PrintButton() {
+  return (
+    <button
+      type="button"
+      className="btn print-button"
+      onClick={() => window.print()}
+    >
+      Print
     </button>
   );
 }

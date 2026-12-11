@@ -1,1 +1,1 @@
-Rebuilding TripETA in public, one commit at a time.
+Building TripETA, an MLOps pipeline, one commit at a time

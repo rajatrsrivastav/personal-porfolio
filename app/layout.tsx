@@ -1,3 +1,5 @@
+import { MotionProvider } from "../components/motion/Reveal";
+import ScrollRail from "../components/motion/ScrollRail";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
@@ -7,7 +9,7 @@ const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
   weight: ["400", "500"],
-  display: "swap",
+  display: "optional",
 });
 const mono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -21,14 +23,13 @@ const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-  display: "swap",
-  preload: false,
+  display: "optional",
 });
 export const metadata: Metadata = {
   metadataBase: new URL("https://rajatsrivastav.dev"),
-  title: "Rajat Srivastav · Full-stack engineer",
+  title: "Rajat Srivastav · AI Engineer · Full-Stack SDE · DevOps",
   description:
-    "Payment flows, CLIs and data pipelines. Full-stack engineer and student at NST Rishihood and IIT Guwahati.",
+    "AI engineering, full-stack software and DevOps. ML pipelines, payment flows and command-line tools.",
 };
 const themeScript =
   "try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-v2-theme')==='dark'?'dark':'light'}catch{}";
@@ -44,25 +45,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="gutters">
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <div className="frame">
-          <header className="top">
-            <Link className="brand" href="/">
-              <span className="mark">RS</span>
-              <span className="brand-name">Rajat Srivastav</span>
-            </Link>
-            <nav className="nav" aria-label="Main navigation">
-              <Link href="/#work">Work</Link>
-              <Link href="/open-source">Open source</Link>
-              <Link href="/blog">Writing</Link>
-              <Link href="/resume">Résumé</Link>
-              <Tools />
-            </nav>
-          </header>
-          {children}
-        </div>
+        <MotionProvider>
+          <ScrollRail />
+          <a className="skip-link" href="#main-content">
+            Skip to content
+          </a>
+          <div className="frame">
+            <header className="top">
+              <Link className="brand" href="/">
+                <span className="mark">RS</span>
+                <span className="brand-name">Rajat Srivastav</span>
+              </Link>
+              <nav className="nav" aria-label="Main navigation">
+                <Link href="/#work">Work</Link>
+                <Link href="/open-source">Open source</Link>
+                <Link href="/writing">Writing</Link>
+                <Link href="/resume">Resume</Link>
+                <Tools />
+              </nav>
+            </header>
+            {children}
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

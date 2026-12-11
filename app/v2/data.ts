@@ -1,8 +1,8 @@
 import "server-only";
-import snapshot from "./activity.json";
+import fallbackActivity from "./activity.json";
 
 export async function getActivity() {
-  if (!process.env.GITHUB_TOKEN) return snapshot;
+  if (!process.env.GITHUB_TOKEN) return fallbackActivity;
   try {
     const response = await fetch("https://api.github.com/graphql", {
       method: "POST",
@@ -17,11 +17,11 @@ export async function getActivity() {
       next: { revalidate: 86400 },
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return snapshot;
+    if (!response.ok) return fallbackActivity;
     const result = await response.json();
     const weeks =
       result.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
-    if (!Array.isArray(weeks)) return snapshot;
+    if (!Array.isArray(weeks)) return fallbackActivity;
     const levels = [
       "NONE",
       "FIRST_QUARTILE",
@@ -38,9 +38,9 @@ export async function getActivity() {
     );
     return days.length
       ? { capturedOn: new Date().toISOString().slice(0, 10), days }
-      : snapshot;
+      : fallbackActivity;
   } catch {
-    return snapshot;
+    return fallbackActivity;
   }
 }
 export async function getTermRentVersion() {

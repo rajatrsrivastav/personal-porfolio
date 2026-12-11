@@ -4,22 +4,18 @@ import { termrentCommands } from "../../content/termrent-replay";
 export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
   const terminal = (
     <div className="term">
-      <div className="term-bar">~/projects — termrent</div>
+      <div className="term-bar">Interactive CLI preview</div>
       <div className="cmds">
-        {termrentCommands.map(({ command }) => (
+        {termrentCommands.map(({ command, label }) => (
           <span className="cmd" key={command}>
-            {command.replace("npx termrent ", "")}
+            {label}
           </span>
         ))}
       </div>
-      <pre>
-        $ npx termrent
-        <br />
-        <br />
-        Recorded CLI output pending.
-        <br />
-        Select a command to inspect its syntax.
-      </pre>
+      <pre>{"$ npx termrent\n\n" + termrentCommands[0].output.join("\n")}</pre>
+      <p className="terminal-caption">
+        Scripted from the README · local relay walkthrough
+      </p>
     </div>
   );
   const pipeline = (
@@ -28,7 +24,7 @@ export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
         <span className="label">Pipeline topology</span>
       </div>
       <div className="stages">
-        {stages.map(([name], index) => (
+        {stages.map(({ name }, index) => (
           <div className={"st " + (index === 0 ? "on" : "")} key={name}>
             <span className="node">0{index + 1}</span>
             <span>{name}</span>
@@ -37,9 +33,9 @@ export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
       </div>
       <dl className="pipe-note">
         <dt>Stage 01</dt>
-        <dd>{stages[0][1]}</dd>
+        <dd>{stages[0].description}</dd>
         <dt>Status</dt>
-        <dd>Evidence and implementation status awaiting confirmation.</dd>
+        <dd>Planned</dd>
       </dl>
     </div>
   );

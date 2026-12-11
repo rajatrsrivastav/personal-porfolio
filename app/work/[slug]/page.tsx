@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 import { notFound } from "next/navigation";
 const projects = {
   termrent: {
@@ -26,7 +26,7 @@ const projects = {
     problem: "Help hostel residents view and pay their fees.",
     decisions:
       "Better Auth, Drizzle and Neon Postgres. Cashfree payments use server-side verification and idempotent webhooks.",
-    numbers: "Measured usage figures are pending.",
+    numbers: null,
     url: "https://github.com/rajatrsrivastav/apna-hostel",
   },
 };
@@ -49,8 +49,12 @@ export default async function Page({
       <p>{project.problem}</p>
       <h2>Decisions</h2>
       <p>{project.decisions}</p>
-      <h2>Numbers</h2>
-      <p>{project.numbers}</p>
+      {project.numbers && (
+        <>
+          <h2>Numbers</h2>
+          <p>{project.numbers}</p>
+        </>
+      )}
       <a href={project.url}>Source and implementation details</a>
     </main>
   );

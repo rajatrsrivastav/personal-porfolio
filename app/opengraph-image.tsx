@@ -43,9 +43,9 @@ export default async function Image() {
           marginTop: 32,
         }}
       >
-        <span>Full-stack engineer who ships</span>
+        <span>AI, full-stack & DevOps engineer</span>
         <span style={{ fontStyle: "italic", fontFamily: "Instrument Serif" }}>
-          to production and upstream.
+          Shipping to production and upstream.
         </span>
       </div>
       <div

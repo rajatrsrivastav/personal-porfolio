@@ -1,38 +1,96 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { stages } from "../../content/tripeta-stages";
 import { termrentCommands } from "../../content/termrent-replay";
 export function Terminal() {
-  const [command, setCommand] = useState("npx termrent");
-  // TODO(rajat): supply recorded CLI output before enabling a timed replay.
+  const [selected, setSelected] = useState(0);
+  const [frame, setFrame] = useState<number | null>(null);
+  const [run, setRun] = useState(0);
+  const reduced = useReducedMotion();
+  const { command, output } = termrentCommands[selected];
+  useEffect(() => {
+    if (!run || reduced) return;
+    let position = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    function tick() {
+      setFrame(++position);
+      if (position < command.length + output.length)
+        timer = setTimeout(tick, position < command.length ? 28 : 60);
+    }
+    setFrame(0);
+    timer = setTimeout(tick, 28);
+    return () => clearTimeout(timer);
+  }, [run, command, output, reduced]);
+  function play(index: number) {
+    setSelected(index);
+    setFrame(reduced ? null : 0);
+    setRun((value) => value + 1);
+  }
   return (
-    <div className="term">
-      <div className="term-bar">~/projects — termrent</div>
+    <div
+      className="term"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          setRun(0);
+          setFrame(null);
+        }
+      }}
+    >
+      <div className="term-bar">
+        <span>Interactive CLI preview</span>
+        <button className="cmd" onClick={() => play(selected)}>
+          ↻ Replay
+        </button>
+      </div>
       <div className="cmds">
-        {termrentCommands.map(({ command: item }) => (
+        {termrentCommands.map(({ label }, index) => (
           <button
-            key={item}
-            className={"cmd " + (command === item ? "on" : "")}
-            aria-pressed={command === item}
-            onClick={() => setCommand(item)}
+            className={selected === index ? "cmd on" : "cmd"}
+            key={label}
+            aria-pressed={selected === index}
+            onClick={() => play(index)}
           >
-            {item.replace("npx termrent ", "")}
+            {label}
           </button>
         ))}
       </div>
-      <pre aria-live="polite">
-        $ {command}
-        <br />
-        <br />
-        Recorded CLI output pending.
-        <br />
-        Select a command to inspect its syntax.
-      </pre>
+      <AnimatePresence mode="wait" initial={false}>
+        <m.pre
+          key={selected}
+          aria-hidden="true"
+          initial={reduced ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduced ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.18 }}
+        >
+          {"$ " + (frame === null ? command : command.slice(0, frame))}
+          {"\n\n"}
+          {output
+            .slice(
+              0,
+              frame === null
+                ? output.length
+                : Math.max(0, frame - command.length),
+            )
+            .join("\n")}
+        </m.pre>
+      </AnimatePresence>
+      <span className="visually-hidden" aria-live="polite">
+        {frame === null || frame >= command.length + output.length
+          ? output.join(". ")
+          : ""}
+      </span>
+      <p className="terminal-caption">
+        Scripted from the README · local relay walkthrough
+      </p>
     </div>
   );
 }
 export function Pipeline() {
   const [selected, setSelected] = useState(0);
+  const reduced = useReducedMotion();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   // TODO(rajat): supply each stage status and evidence commit URL.
   return (
@@ -41,7 +99,7 @@ export function Pipeline() {
         <span className="label">Pipeline topology</span>
       </div>
       <div className="stages" role="tablist" aria-label="TripETA stages">
-        {stages.map(([name], index) => (
+        {stages.map(({ name }, index) => (
           <button
             ref={(node) => {
               tabs.current[index] = node;
@@ -79,12 +137,28 @@ export function Pipeline() {
         aria-labelledby={"stage-" + selected}
         tabIndex={0}
       >
-        <dl className="pipe-note">
-          <dt>Stage 0{selected + 1}</dt>
-          <dd>{stages[selected][1]}</dd>
-          <dt>Status</dt>
-          <dd>Evidence and implementation status awaiting confirmation.</dd>
-        </dl>
+        <AnimatePresence mode="wait" initial={false}>
+          <m.dl
+            key={selected}
+            className="pipe-note"
+            initial={reduced ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <dt>Stage</dt>
+            <dd>{stages[selected].name}</dd>
+            <dt>What it does</dt>
+            <dd>{stages[selected].description}</dd>
+            <dt>Status</dt>
+            <dd>
+              {stages[selected].status}{" "}
+              {stages[selected].commit && (
+                <a href={stages[selected].commit}>Commit ↗</a>
+              )}
+            </dd>
+          </m.dl>
+        </AnimatePresence>
       </div>
     </div>
   );

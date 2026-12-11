@@ -1212,3 +1212,330 @@ details[open] .lr {
     animation: hero-enter 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
+.hero h1 {
+  animation: none;
+}
+.cta,
+.contact-actions {
+  flex-wrap: wrap;
+}
+.hero-social {
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.record-row {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  padding: 18px var(--pad);
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.5;
+}
+.record-row h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.record-row ul,
+.resume-page ul {
+  padding-left: 19px;
+}
+.record-subhead {
+  margin: 22px var(--pad);
+}
+.skill-item {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 7px;
+}
+.skill-item > span {
+  color: var(--ink-3);
+}
+.foot .big {
+  font: 400 clamp(20px, 3vw, 34px)/1.4 var(--sans);
+}
+.foot .big > a {
+  font: italic 400 clamp(38px, 5vw, 54px)/1 var(--serif);
+}
+.contact-clock {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.contact-actions > a {
+  overflow-wrap: anywhere;
+}
+.activity {
+  margin: 0 var(--pad) 28px;
+}
+.activity svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 676px;
+  margin-bottom: 10px;
+}
+.scroll-rail {
+  display: none;
+}
+.rule-draw {
+  transform-origin: left;
+}
+@media (min-width: 1024px) {
+  .scroll-rail {
+    display: block;
+    position: fixed;
+    z-index: 25;
+    top: 0;
+    bottom: 0;
+    left: max(16px, calc(50% - 528px));
+    width: 1px;
+    background: var(--signal);
+    transform-origin: top;
+    pointer-events: none;
+  }
+}
+@media (max-width: 640px) {
+  .record-row,
+  .skill-index .sk {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .cta {
+    column-gap: 8px;
+  }
+  .hero-main {
+    padding-top: 32px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 9vw, 44px);
+  }
+  .hero .lede {
+    margin-top: 20px;
+  }
+  .hero .cta {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .rule-draw {
+    transform: none !important;
+  }
+  .scroll-rail {
+    display: none;
+  }
+}
+.lr .ti {
+  min-width: 0;
+  white-space: normal;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.term-bar {
+  justify-content: space-between;
+}
+.term pre {
+  min-height: 128px;
+}
+.terminal-caption {
+  padding: 0 16px 14px;
+  color: var(--term-fg);
+  font: 11px/1.5 var(--mono);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .lr {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .lr .type {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .st {
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.2s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    interpolate-size: allow-keywords;
+  }
+}
+.resume-actions {
+  position: sticky;
+  top: 60px;
+  z-index: 5;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.resume-contact {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.resume-section {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  padding: 22px var(--pad);
+  gap: 12px;
+  line-height: 1.45;
+}
+.resume-section > h2 {
+  padding-top: 5px;
+}
+.resume-section article {
+  margin-bottom: 10px;
+}
+.resume-section h3 {
+  font-size: 16px;
+}
+.resume-section .record-row,
+.resume-section .sk {
+  padding: 8px 0;
+}
+.resume-section a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.print-button {
+  text-decoration: underline;
+  border: 0;
+}
+.writing-page {
+  min-height: 70vh;
+}
+.writing-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  gap: 16px;
+  padding: 24px var(--pad);
+  margin-inline: var(--pad);
+  line-height: 1.55;
+}
+.writing-row .full-rule {
+  inset-inline: 0;
+}
+.writing-row h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+.writing-row p {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.writing-row .mono {
+  font-size: 12px;
+}
+.writing-row:hover {
+  border-top-color: var(--signal);
+}
+@media (max-width: 640px) {
+  .resume-section {
+    grid-template-columns: 1fr;
+  }
+  .writing-row {
+    margin-inline: 0;
+  }
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .top,
+  .resume-actions,
+  .gutters::before,
+  .gutters::after,
+  .skip-link,
+  .scroll-rail,
+  .full-rule,
+  .band::before,
+  .band::after {
+    display: none !important;
+  }
+  .frame {
+    border: 0;
+    width: auto;
+    max-width: none;
+  }
+  .resume-page {
+    font-size: 9pt;
+    line-height: 1.25;
+    color: #000;
+  }
+  .resume-page .document {
+    padding: 0 0 6px;
+  }
+  .resume-page .document h1 {
+    font-size: 23pt;
+    margin: 0;
+  }
+  .resume-page .document p {
+    margin: 5px 0;
+  }
+  .resume-page .label,
+  .resume-page .mono {
+    color: #000;
+  }
+  .resume-section {
+    padding: 6px 0;
+    grid-template-columns: 105px 1fr;
+    gap: 8px;
+    break-inside: avoid;
+  }
+  .resume-section .record-row,
+  .resume-section .sk {
+    padding: 3px 0;
+    border: 0;
+    grid-template-columns: 96px 1fr;
+  }
+  .resume-section h3 {
+    font-size: 10pt;
+  }
+  .resume-section article {
+    margin-bottom: 3px;
+  }
+}
+@media print {
+  .resume-page{font-size:8.5pt}
+  .resume-section{display:grid;grid-template-columns:90px minmax(0,1fr);padding:3px 0;line-height:1.22}
+  .resume-section .record-row,.resume-section .sk{grid-template-columns:85px minmax(0,1fr);padding:2px 0}
+  .resume-section .record-row{margin-bottom:0}
+  .resume-section h3{font-size:9pt}
+  .resume-page .document h1{font-size:20pt}
+  .resume-page .document p{margin:3px 0}
+  .resume-page .resume-contact{gap:6px}
+}

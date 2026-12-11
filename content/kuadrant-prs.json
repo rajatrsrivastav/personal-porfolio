@@ -1,0 +1,30 @@
+[
+  ["2026-09-07", 1478, "decouple config sync from extension readiness", "fix"],
+  [
+    "2026-09-04",
+    1433,
+    "add protocol.version span attribute to router and broker",
+    "feat"
+  ],
+  ["2026-08-31", 1420, "add rate limiting guide for MCP traffic", "docs"],
+  [
+    "2026-08-25",
+    1415,
+    "report build version in MCP serverInfo instead of a hardcoded value",
+    "feat"
+  ],
+  [
+    "2026-08-24",
+    1405,
+    "harden final Alpine Dockerfile stages to run as non-root",
+    "chore"
+  ],
+  ["2026-08-20", 1381, "stop serving v1alpha1 APIs", "chore"],
+  ["2026-08-18", 1380, "bump Go toolchain from 1.26.0 to 1.26.5", "chore"],
+  [
+    "2026-06-24",
+    938,
+    "support advanced MCPGatewayExtension configuration",
+    "fix"
+  ]
+]
