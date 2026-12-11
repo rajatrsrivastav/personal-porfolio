@@ -1,0 +1,21 @@
+Placeholder scan excluding TODO comments
+Credit, clutter and accent scan
+Strict banned-term scan, excluding font licenses
+lib/posts.js:7:const redisKey = process.env.POSTS_REDIS_KEY || 'portfolio:posts';
+lib/posts.js:32:function getRedisConfig() {
+lib/posts.js:33:  const url = process.env.UPSTASH_REDIS_REST_URL
+lib/posts.js:37:  const token = process.env.UPSTASH_REDIS_REST_TOKEN
+lib/posts.js:45:  const redis = getRedisConfig();
+lib/posts.js:46:  if (redis) {
+lib/posts.js:47:    const response = await fetch(redis.url, {
+lib/posts.js:49:      headers: { Authorization: `Bearer ${redis.token}`, 'Content-Type': 'application/json' },
+lib/posts.js:50:      body: JSON.stringify(['GET', redisKey]),
+lib/posts.js:73:  const redis = getRedisConfig();
+lib/posts.js:74:  if (redis) {
+lib/posts.js:75:    const response = await fetch(redis.url, {
+lib/posts.js:77:      headers: { Authorization: `Bearer ${redis.token}`, 'Content-Type': 'application/json' },
+lib/posts.js:78:      body: JSON.stringify(['SET', redisKey, JSON.stringify(posts)]),
+lib/posts.js:87:    const error = new Error('Configure Upstash Redis for durable CMS storage on Vercel.');
+Hero education scan
+Ledger truncation scan
+Built clock-spacing scan

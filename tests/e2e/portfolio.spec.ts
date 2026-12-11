@@ -16,6 +16,7 @@ for (const theme of ["light", "dark"]) {
       "/work/apna-hostel",
       "/open-source",
       "/blog",
+      "/writing",
     ]) {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
@@ -68,4 +69,46 @@ test("command palette, shortcuts, ledger and pipeline", async ({ page }) => {
     "aria-selected",
     "true",
   );
+});
+
+test("V3 positioning, portfolio evidence and editorial pages", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "AI, full-stack & DevOps engineer",
+  );
+  await expect(
+    page.locator(".hero").getByRole("link", { name: /^Resume/ }),
+  ).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: /Copy email/ }).first(),
+  ).toBeInViewport();
+  await expect(
+    page.getByRole("heading", { name: "Experience & Education" }),
+  ).not.toBeInViewport();
+  await info.attach("v3-first-viewport", {
+    body: await page.screenshot(),
+    contentType: "image/png",
+  });
+  await page.locator(".term").scrollIntoViewIfNeeded();
+  for (const label of ["npx termrent", "--join", "--send ./archive.tar"]) {
+    const chip = page.getByRole("button", { name: label, exact: true });
+    await chip.press("Enter");
+    await expect(chip).toHaveAttribute("aria-pressed", "true");
+  }
+  await expect(page.locator(".term pre")).toContainText("Send archive.tar");
+  await page.locator(".pipe").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("tab")).toHaveCount(5);
+  await expect(page.getByRole("tabpanel")).toContainText("Planned");
+  await expect(
+    page.locator(".ledger summary").filter({ hasText: "#1433" }),
+  ).toContainText("add protocol.version span attribute to router and broker");
+  await expect(page.locator(".foot .big")).toHaveText(
+    /Say hello — it’s \d\d:\d\d IST\./,
+  );
+  await page.goto("/resume");
+  await expect(page.locator(".resume-section")).toHaveCount(6);
+  await page.goto("/writing");
+  await expect(page.locator(".writing-row")).toHaveCount(1);
 });
