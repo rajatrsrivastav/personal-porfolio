@@ -17,34 +17,10 @@ const projects = [
       "Hostel residents need to see dues, pay monthly rent in parts and get receipts, while the office needs collections it can trust.",
     contribution:
       "Built it end to end: Google sign-in with admin approval, automated monthly rent, partial payments, printable receipts, and Cashfree payments verified through signed, idempotent webhooks.",
-    technologies: ["Next.js 16", "TypeScript", "Better Auth", "Drizzle ORM", "Neon PostgreSQL", "Cashfree"],
+    technologies: ["Next.js", "TypeScript", "Better Auth", "Drizzle ORM", "Neon PostgreSQL", "Cashfree"],
   },
   {
-    title: "Smart Parking System",
-    category: "Parking operations",
-    image: "/smartParking.png",
-    url: "https://smart-parking-system-sigma.vercel.app",
-    githubUrl: "https://github.com/rajatrsrivastav/smart-parking-system",
-    summary: "Park and retrieve vehicles through slot-based entry with real-time session tracking.",
-    problem: "A parking lot has to track slots, sessions and payments without ever booking the same space twice.",
-    contribution:
-      "Built the slot-based parking and retrieval flows with real-time session tracking, and a PostgreSQL schema on Supabase for slots, sessions and payments that prevents double occupancy.",
-    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Express.js", "TanStack Query"],
-  },
-  {
-    title: "PeerBot",
-    category: "AI chatbot builder",
-    image: "/chatBot.png",
-    url: "https://peerbot-ai.vercel.app",
-    githubUrl: "https://github.com/rajatrsrivastav/Peer_Bot",
-    summary: "Create focused AI chatbots from your own instructions and context.",
-    problem: "Teams want an assistant that answers only from their own material, without building a chatbot each time.",
-    contribution:
-      "Built the full-stack app: email and Google sign-in, chatbot create, update and delete flows, a public gallery, and Gemini-powered conversations.",
-    technologies: ["Next.js", "MongoDB", "NextAuth", "Gemini API"],
-  },
-  {
-    title: "OSSGrid",
+    title: "OSS Grid",
     category: "Open-source mentorship index",
     image: "/ossgrid.png",
     url: "https://www.ossgrid.tech",
@@ -54,7 +30,7 @@ const projects = [
     problem:
       "Students preparing for mentorship programs piece together past projects and mentors from dozens of repos, spreadsheets and blog posts.",
     contribution:
-      "Author and maintainer. Built a static-first pipeline: scheduled GitHub Actions fetch official program data, audit it, and open a pull request when it changes, so every data update is reviewed like code.",
+      "Founded OSS Grid and built a static-first pipeline: scheduled GitHub Actions fetch official program data, audit it, and open a pull request when it changes, so every data update is reviewed like code.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Fuse.js", "GitHub Actions"],
   },
 ];

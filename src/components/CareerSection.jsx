@@ -7,25 +7,19 @@ const experiences = [
   {
     id: "safcurl",
     company: "Safcurl Technologies",
-    role: "Full Stack Engineer",
+    role: "Full Stack Engineer Intern",
     type: "Internship",
     location: "Remote",
-    dateRange: "Apr 2026 – Aug 2026",
-    dateStart: "2026-04",
+    start: { label: "Apr 2026", date: "2026-04" },
+    end: { label: "Aug 2026", date: "2026-08" },
     logo: "/safcurl-logo.png",
     logoAlt: "Safcurl Technologies",
-    description:
-      "Engineered cloud-native infrastructure and backend microservices end-to-end. Provisioned secure AWS EC2 environments using Terraform (IaC) with OIDC session access, designed an Nginx API Gateway to enforce strict multi-tenancy across microservices, and built dynamic Razorpay webhook listeners for billing loops with automated Resend notifications.",
-    techStack: [
-      "AWS",
-      "Terraform",
-      "Docker",
-      "Kubernetes",
-      "Node.js",
-      "React",
-      "Nginx",
-      "Razorpay",
+    responsibilities: [
+      "Built Razorpay webhook handlers for billing flows with Resend email notifications.",
+      "Worked on authentication and API routing.",
+      "Provisioned AWS EC2 with Terraform and OIDC-based access.",
     ],
+    techStack: ["AWS", "Terraform", "Node.js", "React", "Razorpay", "Resend"],
   },
 ];
 
@@ -48,12 +42,11 @@ function ExperienceItem({ exp, isFirst }) {
               {exp.company}
             </h3>
           </div>
-          <time
-            dateTime={exp.dateStart}
-            className="text-xs sm:text-sm font-mono text-neutral-500 shrink-0"
-          >
-            {exp.dateRange}
-          </time>
+          <div className="text-xs sm:text-sm font-mono text-neutral-500 shrink-0">
+            <time dateTime={exp.start.date}>{exp.start.label}</time>
+            {" – "}
+            <time dateTime={exp.end.date}>{exp.end.label}</time>
+          </div>
         </div>
 
         {/* Role and work location */}
@@ -70,9 +63,11 @@ function ExperienceItem({ exp, isFirst }) {
         </div>
 
               {/* Description */}
-              <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-neutral-600">
-                {exp.description}
-              </p>
+              <ul className="mt-3.5 list-disc space-y-1 pl-5 text-sm sm:text-base leading-relaxed text-neutral-600">
+                {exp.responsibilities.map((responsibility) => (
+                  <li key={responsibility}>{responsibility}</li>
+                ))}
+              </ul>
 
               {/* Tech Stack Pills */}
               {exp.techStack && exp.techStack.length > 0 && (

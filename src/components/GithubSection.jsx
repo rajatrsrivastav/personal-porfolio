@@ -79,10 +79,7 @@ async function fetchAllSearchResults(query, signal, perPage, includeAll) {
       )
     )
   );
-  return {
-    items: [firstPage, ...remainingPages].flatMap((page) => page.items || []),
-    totalCount: firstPage.total_count || 0,
-  };
+  return [firstPage, ...remainingPages].flatMap((page) => page.items || []);
 }
 
 async function fetchPullRequests(signal, includeAll = false) {
@@ -102,10 +99,10 @@ async function fetchPullRequests(signal, includeAll = false) {
     ),
   ]);
   const mergedUrls = new Set(
-    mergedResults.items.map((item) => item.html_url)
+    mergedResults.map((item) => item.html_url)
   );
 
-  const items = allResults.items.map((item) => {
+  return allResults.map((item) => {
     const repo = item.repository_url?.replace(`${GITHUB_API}/repos/`, "") || "";
     const status =
       item.state === "open"
@@ -123,8 +120,6 @@ async function fetchPullRequests(signal, includeAll = false) {
       timestamp: formatRelativeTime(item.updated_at || item.created_at),
     };
   });
-
-  return { items, totalCount: allResults.totalCount };
 }
 
 function formatRelativeTime(value) {
@@ -299,7 +294,6 @@ export default function GithubSection({ fullPage = false }) {
   });
   const [pullRequests, setPullRequests] = useState({
     items: [],
-    totalCount: 0,
     loading: true,
     error: false,
   });
@@ -361,12 +355,12 @@ export default function GithubSection({ fullPage = false }) {
     }
 
     fetchPullRequests(controller.signal, fullPage)
-      .then(({ items, totalCount }) => {
-        setPullRequests({ items, totalCount, loading: false, error: false });
+      .then((items) => {
+        setPullRequests({ items, loading: false, error: false });
       })
       .catch((error) => {
         if (error.name !== "AbortError") {
-          setPullRequests({ items: [], totalCount: 0, loading: false, error: true });
+          setPullRequests({ items: [], loading: false, error: true });
         }
       });
 
@@ -408,20 +402,6 @@ export default function GithubSection({ fullPage = false }) {
       <div className="max-w-3xl mx-auto">
         {!fullPage && (
           <>
-            {/* ── Activity summary ──────────────────── */}
-            {/* <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium px-3 py-1 rounded-full bg-[#5b4fc7]/10 border border-[#5b4fc7]/25">
-                10+ merged PRs across CNCF ecosystem
-              </span>
-              <span className="text-xs font-mono text-neutral-500 bg-neutral-100/80 border border-neutral-200/60 px-3 py-1 rounded-full">
-                {calendar.loading
-                  ? "Loading GitHub activity"
-                  : calendar.error
-                    ? "Contribution data unavailable"
-                    : `${calendar.total.toLocaleString()} contributions in the last year`}
-              </span>
-            </div> */}
-
             {/* ── Contribution Graph (on canvas, no card) ── */}
             {/* Phones: the calendar opens on the latest months; the faded
                 left edge and the hint show that earlier months scroll in. */}
@@ -481,7 +461,12 @@ export default function GithubSection({ fullPage = false }) {
               {fullPage ? "Public Pull Requests" : "Open Source Contributions"}
             </h3>
             <p className="text-xs font-mono text-neutral-400 mt-0.5">
-              Verified upstream pull requests across public ecosystems
+              <a
+                href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav"
+                className="text-neutral-700 underline"
+              >
+                Kuadrant MCP Gateway (CNCF) · 8 merged PRs
+              </a>
             </p>
           </div>
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
@@ -549,13 +534,7 @@ export default function GithubSection({ fullPage = false }) {
                 "transition-all no-underline hover:border-neutral-300 hover:bg-neutral-50 hover:shadow-xs"
               )}
             >
-              <span>
-                View All Contributions (
-                {pullRequests.loading
-                  ? "…"
-                  : pullRequests.totalCount.toLocaleString()}
-                )
-              </span>
+              <span>View all pull requests</span>
               <ArrowRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5" />
             </a>
           )}

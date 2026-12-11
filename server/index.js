@@ -114,7 +114,7 @@ http.createServer(async (req, res) => {
       let html = data.toString();
       const slug = url.pathname.match(/^\/blog\/([^/]+)$/)?.[1];
       const article = slug ? (await posts()).find(p => p.slug === slug && visible(p)) : null;
-      const title = article ? article.title + ' — Rajat Srivastav' : url.pathname === '/blog' ? 'Field Notes — Rajat Srivastav' : 'Rajat Srivastav — Full-Stack Engineer & Systems Builder';
+      const title = article ? article.title + ' — Rajat Srivastav' : url.pathname === '/blog' ? 'Field Notes — Rajat Srivastav' : 'Rajat Srivastav · Full-Stack Developer (Next.js, Node, AWS)';
       const description = article?.description;
       html = html.replace(/<title>.*?<\/title>/, `<title>${xml(title)}</title>`)
         .replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]*/, `$1${xml(title)}`)

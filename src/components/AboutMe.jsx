@@ -4,44 +4,35 @@ import React, { useState } from "react";
 import Image from 'next/image';
 export default function AboutMe() {
   const [isFlipped, setIsFlipped] = useState(false);
-  // Phones show the first paragraph and keep the rest behind "Read more".
-  const [moreOpen, setMoreOpen] = useState(false);
 
   return (
     <section className="ab-viewport w-full relative min-h-0 py-16 sm:py-20 lg:py-24 lg:flex lg:flex-col lg:justify-center scroll-mt-20 sm:scroll-mt-24 lg:scroll-mt-28" id="about">
       <div className="ab-section">
       <div className="ab-text">
-        <p className="text-xs uppercase tracking-widest text-neutral-500 font-mono mb-2 text-center sm:text-left">
-          KNOW ABOUT ME
-        </p>
         <h2 className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-neutral-900 leading-tight mb-4 text-center sm:text-left">
-          Full-Stack Developer and <br className="hidden sm:inline" /> a little bit of{" "}
-          <em className="font-serif font-normal not-italic bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            everything
-          </em>
+          About
         </h2>
         <p>
-          I'm Rajat Srivastav, a B.Tech CSE (AI & DS) student and a full-stack engineer currently working at Safcurl Technologies, where I build scalable cloud-native systems end-to-end.
-          I enjoy solving complex problems through clean, efficient, and modern code.
+          I'm a Data Science student at NST Rishihood University, also studying AI &amp; ML at IIT Guwahati. I like building complete features, from the UI and API to the database and deployment.
         </p>
-        <div id="about-more" className={`ab-more ${moreOpen ? "is-open" : ""}`}>
-          <p>
-            My technical toolkit spans Go, TypeScript, and JavaScript across the full stack from React and Next.js on the frontend to Node.js, Express, and Gin (Go) on the backend with production experience in Kubernetes, Docker, Terraform, and AWS for cloud infrastructure.
-          </p>
-          <p>
-            Alongside building systems, I'm passionate about problem solving and AI/ML, applying data structures, algorithms, and structured AI workflows using LangChain and LangGraph to design efficient, reliable solutions for real-world use cases.
-          </p>
-          <p>I believe in waking up each day eager to make a difference!</p>
-        </div>
-        <button
-          type="button"
-          className="ab-more-toggle"
-          aria-expanded={moreOpen}
-          aria-controls="about-more"
-          onClick={() => setMoreOpen((open) => !open)}
-        >
-          {moreOpen ? "Show less" : "Read more"}
-        </button>
+        <p>
+          I interned at Safcurl Technologies from April to August 2026. I worked on Razorpay billing webhooks, authentication and API routing, and Terraform-managed AWS EC2.
+        </p>
+        <section aria-labelledby="education-heading" className="mt-6">
+          <h3 id="education-heading" className="text-lg font-semibold text-neutral-900">
+            Education
+          </h3>
+          <ul className="mt-2 space-y-2 text-sm text-neutral-700">
+            <li>
+              <strong>B.Tech Data Science</strong>
+              <div>NST Rishihood University (Newton School of Technology) · 2024–2028</div>
+            </li>
+            <li>
+              <strong>BSc (Hons) in AI &amp; ML</strong>
+              <div>IIT Guwahati · In parallel</div>
+            </li>
+          </ul>
+        </section>
         <button
           className="ab-cta"
           onClick={() => window.open("https://drive.google.com/file/d/1roOv_PUeWRXVCp8YRL5wlUpXvB294kmA/view?usp=sharing", "_blank")}

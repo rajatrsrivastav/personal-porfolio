@@ -38,7 +38,7 @@ export default function HomeHero({ onOpenContact }: HomeHeroProps) {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
           <span className="text-xs font-mono text-neutral-600">
-            Open to platform, backend and Web3 roles
+            Open to SDE / full-stack internships
           </span>
         </div>
 
@@ -46,9 +46,9 @@ export default function HomeHero({ onOpenContact }: HomeHeroProps) {
         <h1 className="hero-name text-neutral-900 text-center">Rajat Srivastav</h1>
 
         <p className="hero-role text-center text-neutral-800">
-          Full-stack engineer building{" "}
+          Full-stack developer building with{" "}
           <span className="bg-gradient-to-r from-[#7c6cf0] via-[#5b4fc7] to-[#4338a8] bg-clip-text text-transparent">
-            cloud-native infrastructure
+            Next.js, Node.js and AWS
           </span>
           .
         </p>
