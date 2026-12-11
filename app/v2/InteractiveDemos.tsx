@@ -127,7 +127,7 @@ export function Pipeline() {
             }}
           >
             <span className="node">0{index + 1}</span>
-            <span>{name}</span>
+            <span className="stage-label">{name}</span>
           </button>
         ))}
       </div>

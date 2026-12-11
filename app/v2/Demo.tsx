@@ -27,7 +27,7 @@ export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
         {stages.map(({ name }, index) => (
           <div className={"st " + (index === 0 ? "on" : "")} key={name}>
             <span className="node">0{index + 1}</span>
-            <span>{name}</span>
+            <span className="stage-label">{name}</span>
           </div>
         ))}
       </div>
