@@ -1,0 +1,71 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+for (const theme of ["light", "dark"]) {
+  test(`${theme} public routes and accessible layout`, async ({
+    page,
+  }, info) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem("portfolio-v2-theme", value),
+      theme,
+    );
+    for (const path of [
+      "/",
+      "/resume",
+      "/work/termrent",
+      "/work/tripeta",
+      "/work/apna-hostel",
+      "/open-source",
+      "/blog",
+    ]) {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await page.evaluate(() => document.fonts.ready);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(
+        results.violations.map((v) => ({
+          id: v.id,
+          nodes: v.nodes.map((n) => n.target),
+        })),
+      ).toEqual([]);
+      if (path === "/")
+        await info.attach(`home-${theme}`, {
+          body: await page.screenshot(),
+          contentType: "image/png",
+        });
+    }
+  });
+}
+test("command palette, shortcuts, ledger and pipeline", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open command palette/ }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole("combobox");
+  await input.fill("TripETA");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/work\/tripeta/);
+  await page.goto("/");
+  await page.keyboard.press("g");
+  await page.keyboard.press("s");
+  await expect(page).toHaveURL(/#skills/);
+  await page.keyboard.press("t");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".ledger details")).toHaveCount(8);
+  await page.locator(".pipe").scrollIntoViewIfNeeded();
+  const tab = page.getByRole("tab").first();
+  await tab.focus();
+  await tab.press("ArrowRight");
+  await expect(page.getByRole("tab").nth(1)).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+});

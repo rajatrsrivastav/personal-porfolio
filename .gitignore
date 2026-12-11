@@ -30,3 +30,8 @@ data/*.tmp
 .next/
 out/
 *.tsbuildinfo
+
+playwright-report/
+test-results/
+.lighthouseci/
+lighthouse-reports/

@@ -1,0 +1,72 @@
+name: Portfolio verification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run test:blog
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-report
+          path: playwright-report/
+  lighthouse:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:lighthouse
+        env:
+          LHCI_DEVICE: ${{ matrix.device }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.device }}
+          path: lighthouse-reports/
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: |
+          npm start -- --hostname 127.0.0.1 --port 3000 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000 > /dev/null; then break; fi
+            sleep 1
+          done
+          mkdir -p link-pages
+          for route in '' resume open-source work/termrent work/tripeta work/apna-hostel blog; do
+            curl -fsS "http://127.0.0.1:3000/$route" > "link-pages/${route//\//-}page.html"
+          done
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --base-url http://127.0.0.1:3000 --timeout 30 --max-retries 2 --exclude '^https://www\.linkedin\.com/in/rajatrsrivastav/?$' link-pages/*.html
+          fail: true

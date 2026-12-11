@@ -23,3 +23,13 @@ The editor saves writing after an 800 ms pause, including incomplete drafts. It 
 Vercel's function filesystem is ephemeral. For durable CMS data, configure an Upstash Redis database and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as server-only environment variables. The adapter stores the post collection under `portfolio:posts`; set `POSTS_REDIS_KEY` to customize it. A Vercel deployment without Redis remains buildable, but CMS reads are empty and writes return a setup error instead of silently storing data that may disappear.
 
 The app serves dynamic `/robots.txt`, `/sitemap.xml`, and `/rss.xml` routes. Markdown content is rendered as escaped text.
+
+## V2 verification
+
+Use Node.js 22.19 or newer for the release tools. After `npm ci` and `npm run build`, run `npm run test:blog`, `npm run typecheck`, and `npm run lint`.
+
+Install Chromium with `npx playwright install chromium`, then run `npm run test:e2e`. The report includes light and dark screenshots at 390 px and 1440 px. Run `npm run test:lighthouse` and `LHCI_DEVICE=desktop npm run test:lighthouse` for the two performance profiles. Set `CHROME_PATH` if Chrome is outside its standard installation directory.
+
+The GitHub workflow also checks rendered links with lychee. The precise LinkedIn profile URL is excluded because it returns HTTP 999 to automated requests. All other links remain checked.
+
+`GITHUB_TOKEN` enables the server-only contribution-calendar refresh. Missing credentials and upstream errors use the committed activity snapshot. The merged Kuadrant ledger and npm package version refresh daily with safe fallbacks. `content/now.md` controls the current-work line. Recorded terminal output and TripETA evidence still need Rajat's input.

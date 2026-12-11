@@ -1,0 +1,99 @@
+{
+  "initialScriptGzipBytes": 156094,
+  "lighthouse": {
+    "mobile": [
+      {
+        "scores": {
+          "performance": 96.0,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 906.9567999999999,
+          "largest-contentful-paint": 2721.9568,
+          "total-blocking-time": 50.021600000000035,
+          "cumulative-layout-shift": 0
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 904.531,
+          "largest-contentful-paint": 904.531,
+          "total-blocking-time": 63,
+          "cumulative-layout-shift": 0
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 904.4867999999999,
+          "largest-contentful-paint": 904.4867999999999,
+          "total-blocking-time": 49,
+          "cumulative-layout-shift": 0
+        }
+      }
+    ],
+    "desktop": [
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 252.21050000000002,
+          "largest-contentful-paint": 252.21050000000002,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0174020646178093
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 244.42149999999998,
+          "largest-contentful-paint": 244.42149999999998,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0174020646178093
+        }
+      },
+      {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 247.7457,
+          "largest-contentful-paint": 247.7457,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.0174020646178093
+        }
+      }
+    ]
+  }
+}
