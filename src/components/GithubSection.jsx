@@ -286,7 +286,7 @@ function ContributionRow({ pr }) {
 
 /* ── Section ─────────────────────────────────────────── */
 
-export default function GithubSection({ fullPage = false }) {
+export default function GithubSection({ fullPage = false, embedded = false }) {
   const theme = useSyncExternalStore(subscribeToTheme, activeTheme, systemTheme);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
@@ -386,20 +386,21 @@ export default function GithubSection({ fullPage = false }) {
 
   return (
     <section
-      id={fullPage ? "contributions" : "activity"}
+      id={embedded ? undefined : fullPage ? "contributions" : "activity"}
       tabIndex={-1}
-      className="mx-auto max-w-[1200px] px-6 py-16 sm:py-20 lg:py-24"
-      aria-labelledby={fullPage ? "contributions-title" : "activity-title"}
+      className={embedded ? "pt-5 pb-3" : "mx-auto max-w-[1200px] px-6 py-16 sm:py-20 lg:py-24"}
+      aria-label={embedded ? "GitHub activity" : undefined}
+      aria-labelledby={embedded ? undefined : fullPage ? "contributions-title" : "activity-title"}
     >
       {/* ── Unified Section Header ─────────────────── */}
-      <header className="mb-10 text-center sm:mb-14">
+      {!embedded && <header className="mb-10 text-center sm:mb-14">
         <h2
           id={fullPage ? "contributions-title" : "activity-title"}
           className="text-3xl md:text-4xl font-serif font-medium tracking-tight text-ink text-center"
         >
           Open source
         </h2>
-      </header>
+      </header>}
 
       <div className="max-w-3xl mx-auto">
         {!fullPage && (
@@ -462,14 +463,14 @@ export default function GithubSection({ fullPage = false }) {
             <h3 className="text-lg sm:text-xl font-bold tracking-tight text-ink">
               {fullPage ? "Public Pull Requests" : "Open Source Contributions"}
             </h3>
-            <p className="text-xs font-mono text-muted mt-0.5">
+            {!embedded && <p className="text-xs font-mono text-muted mt-0.5">
               <a
                 href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav"
                 className="text-ink underline"
               >
                 Kuadrant MCP Gateway (CNCF) · 8 merged PRs
               </a>
-            </p>
+            </p>}
           </div>
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
             {fullPage && (

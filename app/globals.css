@@ -1,14 +1,7 @@
 @import '../src/App.css';
-@import '../src/components/HomeHero.css';
 @import '../src/components/Navbar.css';
-@import '../src/components/AboutMe.css';
-@import '../src/components/CareerSection.css';
-@import '../src/components/CuratedWork.css';
+@import '../src/components/Portfolio.css';
 @import '../src/components/BlogSection.css';
-@import '../src/components/Skills.css';
-@import '../src/components/FinalCta.css';
-@import '../src/components/ContactModal.css';
-@import '../src/components/FixedHangingDeadpool.css';
 @import '../src/site-pages/BlogPages.css';
 @import '../src/site-pages/AdminPage.css';
 

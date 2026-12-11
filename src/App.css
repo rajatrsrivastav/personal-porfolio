@@ -54,8 +54,3 @@ section[id], main[id], footer[id] { scroll-margin-block-start: var(--space-4); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-
-#about, #experience, #blog, #activity { min-height: 0; padding-block: 64px; }
-@media (min-width: 640px) { #about, #experience, #blog, #activity { padding-block: 80px; } }
-@media (min-width: 1024px) { #about, #experience, #blog, #activity { padding-block: 96px; } }
-#about .ab-section, #experience > div, #activity { max-width: 1024px; }

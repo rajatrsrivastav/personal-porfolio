@@ -65,7 +65,7 @@ Lead with “Kuadrant MCP Gateway (CNCF) · 8 merged PRs · Jun to Sep 2026.” 
 | A Complaint Was Marked Resolved. The Dust Was Still There. | 11 Oct 2026 | AirWatch / AWS Builder Center |
 | Kubernetes Can Run Your App But Who Teaches It How to Release One? | 7 Oct 2026 | Learning notes |
 
-Retain existing slugs and article bodies from the public store. Derive reading times from actual article text. The [live post list](baseline/live-posts.json) confirms both public slugs. Verify the learning-notes article in a checked, recoverable source before using it as a fallback seed.
+Retain existing slugs and article bodies from the public store. Derive reading times from actual article text. The [live post list](baseline/live-posts.json) confirms both public slugs. The bundled fallback preserves both published articles and their slugs. The configured store remains authoritative.
 
 ## Skills
 
