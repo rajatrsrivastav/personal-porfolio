@@ -1,4 +1,4 @@
-import { applyPostChanges, publicPost, validatePost } from '../lib/posts.js';
+import { applyPostChanges, publicPost, publicPostMetadata, validatePost } from '../lib/posts.js';
 import http from 'node:http';
 import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
@@ -62,7 +62,7 @@ http.createServer(async (req, res) => {
         if(url.searchParams.get('all') === 'true' && !admin) return send(res,401,{error:'Authentication required'});
         const full = url.searchParams.get('all') === 'true' && admin;
         const all=sortPosts((await posts()).filter(p=>full || visible(p)).map(p=>full ? p : publicPost(p)));
-        if(!id) return send(res,200,all);
+        if(!id) return send(res,200,full ? all : all.map(publicPostMetadata));
         const record=all.find(p=>p.id===id || p.slug===id);
         return send(res,record?200:404,record || {error:'Post not found'});
       }
@@ -96,11 +96,15 @@ http.createServer(async (req, res) => {
       queue=save.catch(()=>{});await save;return;
     }
     if(url.pathname.startsWith('/api/')) return send(res,404,{error:'Route not found'});
+    if (['GET', 'HEAD'].includes(req.method) && /^\/contributions\/?$/.test(url.pathname)) {
+      res.writeHead(308, { Location: '/open-source' + url.search });
+      return res.end();
+    }
     if (url.pathname === '/robots.txt') { res.setHeader('Content-Type','text/plain'); return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${origin}/sitemap.xml\n`); }
     if (url.pathname === '/sitemap.xml' || url.pathname === '/rss.xml') {
       const published=(await posts()).filter(visible);
       res.setHeader('Content-Type','application/xml');
-      if(url.pathname==='/sitemap.xml') return res.end(`<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/blog',...published.map(p=>'/blog/'+p.slug)].map(path=>`<url><loc>${xml(origin+path)}</loc></url>`).join('')}</urlset>`);
+      if(url.pathname==='/sitemap.xml') return res.end(`<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/','/blog','/open-source',...published.map(p=>'/blog/'+p.slug)].map(path=>`<url><loc>${xml(origin+path)}</loc></url>`).join('')}</urlset>`);
       return res.end(`<?xml version="1.0"?><rss version="2.0"><channel><title>Rajat's Field Notes</title><link>${xml(origin+'/blog')}</link><description>Engineering essays and architecture field notes</description>${published.map(p=>`<item><title>${xml(p.title)}</title><link>${xml(origin+'/blog/'+p.slug)}</link><guid>${xml(origin+'/blog/'+p.slug)}</guid><description>${xml(p.description)}</description></item>`).join('')}</channel></rss>`);
     }
     if (!['GET','HEAD'].includes(req.method)) return send(res,405,{error:'Method not allowed'});

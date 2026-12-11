@@ -1,0 +1,74 @@
+.oss-page { padding-block-start: clamp(3rem, 10vw, 8rem); }
+.oss-page > header,
+.oss-page > .oss-feature,
+.oss-page > .oss-calendar { margin-block-end: var(--space-8); }
+
+.oss-meta { display: block; }
+.oss-feature h2 { font-size: 1.375rem; }
+.oss-overview { margin-block: var(--space-6); }
+.oss-overview h3,
+.oss-pull-group h3 { font-size: 1.25rem; }
+.oss-overview h4 { margin-block-start: var(--space-3); }
+
+.oss-feature .oss-pulls a,
+.oss-overview .oss-pulls a,
+.oss-filter .oss-pulls a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  overflow-wrap: anywhere;
+}
+.oss-pulls .oss-number { grid-column: 1 / -1; }
+.oss-pulls a > svg { margin-inline-start: 0; }
+.oss-empty { color: var(--text-muted); margin-block: var(--space-3); }
+
+.oss-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+.oss-filter-controls legend { margin-block-end: var(--space-2); color: var(--text-muted); }
+.oss-filter-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+}
+.oss-filter-controls label:has(:checked) { border-color: var(--accent); }
+.oss-filter-controls input { accent-color: var(--accent); }
+.oss-filter-controls span { color: var(--text-muted); font-family: var(--font-geist-mono, monospace); }
+.oss-pull-group { margin-block-end: var(--space-6); }
+.oss-filter:has(#pull-filter-merged:checked) .oss-pull-group:not(.oss-pull-group-merged),
+.oss-filter:has(#pull-filter-open:checked) .oss-pull-group:not(.oss-pull-group-open),
+.oss-filter:has(#pull-filter-closed:checked) .oss-pull-group:not(.oss-pull-group-closed) {
+  display: none;
+}
+
+.oss-calendar figure { margin: var(--space-2) 0 var(--space-3); }
+.oss-calendar figcaption { color: var(--text-muted); margin-block-end: var(--space-2); }
+.oss-calendar svg { display: block; width: 100%; max-width: 50rem; }
+.oss-calendar svg text { fill: var(--text-muted); font: 12px var(--font-geist-mono, monospace); }
+.oss-calendar svg [data-level] { fill: var(--calendar-color); }
+.oss-calendar [data-level="0"] { --calendar-color: var(--surface-2); }
+.oss-calendar [data-level="1"] { --calendar-color: color-mix(in srgb, var(--accent) 32%, var(--surface-2)); }
+.oss-calendar [data-level="2"] { --calendar-color: color-mix(in srgb, var(--accent) 54%, var(--surface-2)); }
+.oss-calendar [data-level="3"] { --calendar-color: color-mix(in srgb, var(--accent) 77%, var(--surface-2)); }
+.oss-calendar [data-level="4"] { --calendar-color: var(--accent); }
+.oss-calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--meta-size);
+}
+.oss-calendar-legend span { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--calendar-color); }
+
+@media (max-width: 42rem) {
+  .oss-calendar svg text { display: none; }
+}

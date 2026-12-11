@@ -12,7 +12,11 @@ Use Node.js 20.9 or newer. Set `ADMIN_PASSKEY` to a long random secret and `SITE
 - `npm run build` creates the production build.
 - `npm start` serves the production build.
 
-The CMS is at `/admin`. Sessions use a signed, HttpOnly, SameSite=Strict cookie with a seven-day lifetime. CRUD routes live under `/api/posts`; public responses contain published posts only. Local and standalone Node runs use the JSON file in `data/posts.json` by default. Set `POSTS_FILE` to a persistent path when the host has a durable filesystem.
+The CMS is at `/admin`. Sessions use a signed, HttpOnly, SameSite=Strict cookie with a seven-day lifetime. The public `GET /api/posts` returns published metadata. `GET /api/posts/[id]` returns a published article, and the authenticated `?all=true` endpoints retain full records for editing. Local and standalone Node runs use the JSON file in `data/posts.json` by default. Set `POSTS_FILE` to a persistent path when the host has a durable filesystem.
+
+## GitHub activity
+
+`/open-source` lists public pull requests and the contribution calendar. `/contributions` redirects there. Set a server-only `GITHUB_TOKEN` with public read access to refresh activity hourly. When the token is absent or GitHub is unavailable, the page uses the dated snapshot in `src/content/github-snapshot.json`.
 
 ## Draft autosave
 

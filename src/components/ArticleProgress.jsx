@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function ArticleProgress({ articleRef, content }) {
+export default function ArticleProgress({ articleId }) {
   const [progress, setProgress] = useState(0);
   const markerRef = useRef(null);
 
   useEffect(() => {
-    const article = articleRef.current;
+    const article = document.getElementById(articleId);
     if (!article) return;
     let frame;
     const update = () => {
@@ -32,10 +32,10 @@ export default function ArticleProgress({ articleRef, content }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [articleRef, content]);
+  }, [articleId]);
 
   const navigate = (step) => {
-    const article = articleRef.current;
+    const article = document.getElementById(articleId);
     if (!article) return;
     const top = article.getBoundingClientRect().top + window.scrollY;
     const distance = Math.max(0, article.offsetHeight - window.innerHeight);

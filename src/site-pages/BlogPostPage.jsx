@@ -1,34 +1,14 @@
-'use client';
-
-import { ArrowLeft } from "lucide-react";
-import { useRef } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import usePosts from "../hooks/usePosts";
 import Markdown from "../components/Markdown";
-import BlogPostSkeleton from "../components/BlogSkeleton";
 import ArticleProgress from '../components/ArticleProgress';
-export default function BlogPostPage({ slug }) {
-  const articleRef = useRef(null);
-  const {posts, loading, error} = usePosts();
-  const dispatch = posts.find(post => post.slug === slug);
-  if (loading) return <BlogPostSkeleton />;
-  if (error) return <main id="main-content" tabIndex={-1} className="blog-page"><div className="blog-article"><p role="status">{error}</p></div></main>;
 
-  if (!dispatch) {
-    return (
-      <main id="main-content" tabIndex={-1} className="blog-page">
-        <div className="blog-shell blog-not-found">
-          <span className="blog-kicker font-mono">404</span>
-          <h1 className="font-serif">Post not found.</h1>
-          <Link className="blog-back" href="/blog"><ArrowLeft size={15} /> Back to all posts</Link>
-        </div>
-      </main>
-    );
-  }
+const articleId = 'writing-article';
 
+export default function BlogPostPage({ post: dispatch }) {
   return (
     <main id="main-content" tabIndex={-1} className="blog-page">
-      <article className="blog-article" ref={articleRef}>
+      <article className="blog-article" id={articleId}>
         <Link className="blog-back" href="/blog"><ArrowLeft size={15} /> All posts</Link>
         <header className="blog-article-header">
           <span className="blog-kicker font-mono">{dispatch.topic}</span>
@@ -45,7 +25,7 @@ export default function BlogPostPage({ slug }) {
           <Link className="blog-pill-link" href="/blog">View all posts <span aria-hidden="true">→</span></Link>
         </footer>
       </article>
-      <ArticleProgress articleRef={articleRef} content={dispatch.content} />
+      <ArticleProgress articleId={articleId} />
     </main>
   );
 }

@@ -9,4 +9,4 @@
 | Email | Confirm whether to retain Gmail or switch to the college address. | Keep Gmail in one public configuration value. |
 | Availability date | Confirm whether “from May 2027” is accurate. | Display general internship availability. |
 | Project media | Verify authentic screens for TripETA and TermRent. The checked-in screenshots cover OSS Grid and Apna Hostel. | Use the existing screenshots, a diagram of the TripETA pipeline, and the documented TermRent command. |
-| GitHub data | GitHub search confirmed eight merged Kuadrant PRs. Check whether a read-only token is available in the preview environment before release. | Use verified snapshots with timestamps and clear state labels. |
+| GitHub data | Configure a public read-only `GITHUB_TOKEN` in the preview environment to enable hourly refreshes. | The site serves the dated public snapshot without a token or when GitHub fails. |

@@ -6,12 +6,13 @@ import FinalCta from '../src/components/FinalCta';
 import HomeHero from '../src/components/HomeHero';
 import OpenSource from '../src/components/OpenSource';
 import Skills from '../src/components/Skills';
+import { getGitHubActivity } from '../lib/github';
 import { getWriting } from '../lib/writing';
 
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const posts = await getWriting();
+  const [posts, activity] = await Promise.all([getWriting(), getGitHubActivity()]);
 
   return (
     <>
@@ -20,7 +21,7 @@ export default async function HomePage() {
         <AboutMe />
         <CareerSection />
         <CuratedWork />
-        <OpenSource />
+        <OpenSource activity={activity} />
         <BlogSection posts={posts} />
         <Skills />
       </main>

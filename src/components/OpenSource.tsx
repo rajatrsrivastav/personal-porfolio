@@ -1,31 +1,33 @@
-import { ArrowUpRight, GitMerge } from 'lucide-react';
-import { kuadrant } from '../content/portfolio';
-import GithubSection from './GithubSection';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import type { GitHubActivity } from '../../lib/github';
+import { ContributionCalendar, FeaturedPulls, PullList, SnapshotNote } from './GitHubActivity';
 
-export default function OpenSource() {
+export default function OpenSource({ activity }: { activity: GitHubActivity }) {
+  const merged = activity.pulls.filter(pull => pull.state === 'merged');
+  const open = activity.pulls.filter(pull => pull.state === 'open');
+  const closed = activity.pulls.filter(pull => pull.state === 'closed');
+  const other = merged.filter(pull => pull.repo.toLowerCase() !== 'kuadrant/mcp-gateway').slice(0, 4);
+
   return (
     <section className="portfolio-section portfolio-container" id="activity" tabIndex={-1} aria-labelledby="open-source-title">
       <h2 className="portfolio-heading" id="open-source-title">Open source</h2>
-      <article className="oss-feature">
-        <header>
-          <h3>{kuadrant.name} <span className="oss-label">(CNCF)</span></h3>
-          <p className="oss-meta"><GitMerge size={18} aria-hidden="true" /> {kuadrant.mergedCount} merged PRs · {kuadrant.dateLabel}</p>
-        </header>
-        <ul className="oss-pulls" aria-label="Selected merged pull requests">
-          {kuadrant.featured.map(pull => (
-            <li key={pull.number}>
-              <a href={`${kuadrant.url}/pull/${pull.number}`}>
-                <span className="oss-number">#{pull.number}</span> {pull.title} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a className="portfolio-link" href={kuadrant.mergedPulls}>All Kuadrant pull requests <ArrowUpRight size={15} aria-hidden="true" /></a>
-      </article>
-      <details className="about-activities">
-        <summary>GitHub activity and other pull requests</summary>
-        <GithubSection embedded />
-      </details>
+      <FeaturedPulls pulls={activity.pulls} heading="h3" />
+      <div className="oss-overview">
+        <h3>Other merged pull requests</h3>
+        <PullList pulls={other} />
+        <p className="oss-meta">Across public repositories · Merged {merged.length} · Open {open.length} · Closed {closed.length}</p>
+        <SnapshotNote snapshotOn={activity.snapshotOn} />
+        <details className="about-activities">
+          <summary>Show open and closed pull requests</summary>
+          <h4>Open pull requests</h4>
+          <PullList pulls={open.slice(0, 2)} />
+          <h4>Closed without merging</h4>
+          <PullList pulls={closed.slice(0, 2)} />
+        </details>
+        <Link className="portfolio-link" href="/open-source">Browse all pull requests <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      </div>
+      <ContributionCalendar days={activity.days} />
     </section>
   );
 }
