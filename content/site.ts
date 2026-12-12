@@ -21,9 +21,14 @@ export const skills = [
   ],
   ["Testing", "Jest / Vitest / Supertest / Playwright / ESLint"],
 ] as const;
+export const dates = {
+  safcurl: "Apr 2026 – Aug 2026",
+  ossGrid: "Sep 2026 – Present",
+  kuadrant: "Jun 2026 – Sep 2026",
+};
 export const experience = [
   {
-    date: "Apr–Aug 2026",
+    date: dates.safcurl,
     title: "Full Stack Engineer Intern",
     org: "Safcurl Technologies Pvt. Ltd. · Remote",
     bullets: [
@@ -33,7 +38,7 @@ export const experience = [
     ],
   },
   {
-    date: "Sep 2026–Present",
+    date: dates.ossGrid,
     title: "Founder",
     org: "OSS Grid",
     url: "https://ossgrid.tech",
@@ -43,7 +48,7 @@ export const experience = [
     ],
   },
   {
-    date: "Jun–Sep 2026",
+    date: dates.kuadrant,
     title: "Open Source Contributor",
     org: "Kuadrant MCP Gateway (CNCF)",
     url: "/open-source",

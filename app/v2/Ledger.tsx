@@ -1,4 +1,5 @@
 import ExtLink from "../../components/ExtLink";
+import { dates } from "../../content/site";
 import rows from "../../content/kuadrant-prs.json";
 import Reveal from "../../components/motion/Reveal";
 async function getRows() {
@@ -69,7 +70,7 @@ export default async function Ledger() {
         </Reveal>
       ))}
       <div className="ledger-foot">
-        <span>8 merged · 0 open · Jun–Sep 2026</span>
+        <span>8 merged · 0 open · {dates.kuadrant}</span>
         <ExtLink href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav">
           All on GitHub
         </ExtLink>
