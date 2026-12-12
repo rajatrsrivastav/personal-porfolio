@@ -13,8 +13,13 @@ export const metadata: Metadata = {
   description:
     "AI engineering, full-stack software and DevOps. ML pipelines, payment flows and command-line tools.",
 };
-const themeScript =
-  "try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-v2-theme')==='dark'?'dark':'light'}catch{}";
+const themeScript = `(() => {
+  let saved;
+  try { saved = localStorage.getItem('portfolio-v2-theme'); } catch {}
+  document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+    ? saved
+    : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+})();`;
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html

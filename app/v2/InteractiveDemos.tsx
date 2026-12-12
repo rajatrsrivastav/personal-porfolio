@@ -6,6 +6,68 @@ import * as m from "motion/react-m";
 import StageLabel from "./StageLabel";
 import { stages } from "../../content/tripeta-stages";
 import { termrentCommands } from "../../content/termrent-replay";
+
+const sandboxPackage = JSON.stringify({
+  name: "termrent-demo",
+  private: true,
+  scripts: { start: "termrent --help" },
+  dependencies: { termrent: "1.1.0" },
+}, null, 2);
+
+function TermRentSandbox() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [session, setSession] = useState(0);
+  return (
+    <>
+      <form
+        id="termrent-launch"
+        className="sandbox-launch"
+        action="https://stackblitz.com/run?embed=1&view=editor&terminalHeight=80&hideExplorer=1"
+        method="post"
+        target="termrent-sandbox"
+        onSubmit={() => dialog.current?.showModal()}
+      >
+        <input type="hidden" name="project[template]" value="node" />
+        <input type="hidden" name="project[title]" value="TermRent CLI" />
+        <input type="hidden" name="project[files][package.json]" value={sandboxPackage} />
+        <button type="submit" className="cmd" aria-haspopup="dialog">
+          Try in browser ↗
+        </button>
+        <span>StackBlitz sandbox</span>
+      </form>
+      <dialog
+        ref={dialog}
+        className="sandbox"
+        aria-label="TermRent browser terminal"
+        onClose={() => setSession((value) => value + 1)}
+      >
+        <div className="term-bar">
+          <span>TermRent · StackBlitz</span>
+          <button
+            className="cmd"
+            form="termrent-launch"
+            formTarget="_blank"
+            formAction="https://stackblitz.com/run?view=editor&terminalHeight=80"
+          >
+            Open in new tab ↗
+          </button>
+          <button className="cmd" onClick={() => dialog.current?.close()}>Close</button>
+        </div>
+        <p>
+          Try <code>npx termrent --help</code>. If the terminal is hidden, open it in a new tab.
+          For transfers between devices, run <code>npx termrent</code> on your own network.
+        </p>
+        <iframe
+          key={session}
+          name="termrent-sandbox"
+          title="TermRent Node.js terminal on StackBlitz"
+          allow="cross-origin-isolated"
+        />
+      </dialog>
+    </>
+  );
+}
+
 export function Terminal() {
   const [selected, setSelected] = useState(0);
   const [frame, setFrame] = useState<number | null>(null);
@@ -87,6 +149,7 @@ export function Terminal() {
       <p className="terminal-caption">
         Scripted from the README · local relay walkthrough
       </p>
+      <TermRentSandbox />
     </div>
   );
 }

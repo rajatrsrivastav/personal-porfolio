@@ -10,9 +10,11 @@ export function Tools() {
   const input = useRef<HTMLInputElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const sequence = useRef(0);
+  const manualTheme = useRef(false);
   const [query, setQuery] = useState("");
   const [dark, setDark] = useState(false);
   function toggle() {
+    manualTheme.current = true;
     const next = document.documentElement.dataset.theme !== "dark";
     const apply = () => {
       document.documentElement.dataset.theme = next ? "dark" : "light";
@@ -56,6 +58,17 @@ export function Tools() {
   }
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === "dark");
+    const scheme = matchMedia("(prefers-color-scheme: dark)");
+    function followDevice() {
+      if (manualTheme.current) return;
+      try {
+        const saved = localStorage.getItem("portfolio-v2-theme");
+        if (saved === "dark" || saved === "light") return;
+      } catch {}
+      document.documentElement.dataset.theme = scheme.matches ? "dark" : "light";
+      setDark(scheme.matches);
+    }
+    scheme.addEventListener("change", followDevice);
     function keys(event: KeyboardEvent) {
       if (event.repeat) return;
       const key = event.key.toLowerCase();
@@ -99,7 +112,10 @@ export function Tools() {
           .catch(() => location.assign("mailto:" + email));
     }
     document.addEventListener("keydown", keys);
-    return () => document.removeEventListener("keydown", keys);
+    return () => {
+      scheme.removeEventListener("change", followDevice);
+      document.removeEventListener("keydown", keys);
+    };
   }, [router]);
   const links = [
     ["Selected work", "/#work"],

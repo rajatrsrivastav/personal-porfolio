@@ -6,7 +6,7 @@ import {
 } from "../components/PortfolioRecord";
 import Reveal from "../components/motion/Reveal";
 import RuleDraw from "../components/motion/RuleDraw";
-import { email, github, linkedin, resumeUrl } from "../content/site";
+import { dates, email, github, linkedin, resumeUrl } from "../content/site";
 import { Demo } from "./v2/Demo";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -109,7 +109,7 @@ export default async function Page() {
           </div>
           <p>
             <ExtLink href={resumeUrl}>
-              full-stack intern at Safcurl, Apr–Aug 2026
+              full-stack intern at Safcurl, {dates.safcurl}
             </ExtLink>
           </p>
         </div>
@@ -152,8 +152,8 @@ export default async function Page() {
               pipelines, payment flows and CLIs in Python and TypeScript.
             </li>
             <li>
-              I interned as a <b>Full Stack Engineer at Safcurl</b> (Apr–Aug
-              2026): Razorpay billing webhooks, authentication across backend
+              I interned as a <b>Full Stack Engineer at Safcurl</b> ({dates.safcurl}):
+              Razorpay billing webhooks, authentication across backend
               services, and Terraform-provisioned AWS.
             </li>
             <li>
@@ -287,7 +287,7 @@ export default async function Page() {
                 GitHub Actions
               </small>
             </span>
-            <span className="m">Founder · 2026–</span>
+            <span className="m">Founder<br />{dates.ossGrid}</span>
             <ExtLink className="a" href="https://ossgrid.tech">
               ossgrid.tech ↗
             </ExtLink>
