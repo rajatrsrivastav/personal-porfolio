@@ -6,7 +6,7 @@ import {
 } from "../components/PortfolioRecord";
 import Reveal from "../components/motion/Reveal";
 import RuleDraw from "../components/motion/RuleDraw";
-import { email, github, linkedin } from "../content/site";
+import { email, github, linkedin, resumeUrl } from "../content/site";
 import { Demo } from "./v2/Demo";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -40,9 +40,9 @@ export default async function Page() {
             I build ML pipelines, payment flows and CLIs, and ship them to production.
           </p>
           <div className="cta">
-            <Link className="btn solid" href="/resume">
+            <ExtLink className="btn solid" href={resumeUrl}>
               Resume <span className="kbd">R</span>
-            </Link>
+            </ExtLink>
             <CopyEmail />
             <ExtLink className="hero-social" href={github}>
               GitHub ↗
@@ -108,9 +108,9 @@ export default async function Page() {
             5<sup>MONTHS</sup>
           </div>
           <p>
-            <Link href="/resume">
+            <ExtLink href={resumeUrl}>
               full-stack intern at Safcurl, Apr–Aug 2026
-            </Link>
+            </ExtLink>
           </p>
         </div>
         <div>

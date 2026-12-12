@@ -1,5 +1,5 @@
 "use client";
-import { email, github, linkedin } from "../../content/site";
+import { email, github, linkedin, resumeUrl } from "../../content/site";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
@@ -91,7 +91,8 @@ export function Tools() {
         }
       }
       if (key === "t") toggle();
-      if (event.key.toLowerCase() === "r") router.push("/resume");
+      if (event.key.toLowerCase() === "r")
+        window.open(resumeUrl, "_blank", "noopener,noreferrer");
       if (event.key.toLowerCase() === "c")
         navigator.clipboard
           .writeText(email)
@@ -104,7 +105,7 @@ export function Tools() {
     ["Selected work", "/#work"],
     ["Open source", "/open-source"],
     ["Writing", "/writing"],
-    ["Resume", "/resume"],
+    ["Resume", resumeUrl],
     ["About", "/#about"],
     ["Contact", "/#contact"],
     ["Skills", "/#skills"],
