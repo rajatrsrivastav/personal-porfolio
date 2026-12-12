@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { geist, mono, serif } from "./fonts";
 import { Tools } from "./v2/Tools";
+import ExtLink from "../components/ExtLink";
+import { resumeUrl } from "../content/site";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://rajatsrivastav.dev"),
@@ -40,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link href="/#work">Work</Link>
                 <Link href="/open-source">Open source</Link>
                 <Link href="/writing">Writing</Link>
-                <Link href="/resume">Resume</Link>
+                <ExtLink href={resumeUrl}>Resume</ExtLink>
                 <Tools />
               </nav>
             </header>
