@@ -43,9 +43,10 @@ for (const theme of ["light", "dark"]) {
     }
   });
 }
-test("command palette, shortcuts, ledger and pipeline", async ({ page }) => {
+test("command palette, shortcuts, ledger and pipeline", async ({ page }, info) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Open command palette/ }).click();
+  const launcher = info.project.name === "mobile" ? /^Menu$/ : /Open command palette/;
+  await page.getByRole("button", { name: launcher }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   const input = dialog.getByRole("combobox");
