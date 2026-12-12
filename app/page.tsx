@@ -1,3 +1,4 @@
+import ExtLink from "../components/ExtLink";
 import {
   EducationRows,
   ExperienceRows,
@@ -27,7 +28,7 @@ export default async function Page() {
     <main id="main-content">
       <section className="hero">
         <div className="hero-main">
-          <p className="eyebrow label">AI Engineer · SDE · DevOps — India</p>
+          <p className="eyebrow label">Based in India</p>
           <h1>
             AI, full-stack & DevOps engineer who ships{" "}
             <span className="serif">to production</span> and{" "}
@@ -36,19 +37,16 @@ export default async function Page() {
             </span>
           </h1>
           <p className="lede">
-            I build ML pipelines, payment flows and CLIs. Built Razorpay billing
-            and Terraform-provisioned AWS at <b>Safcurl</b>, merged <b>8 PRs</b>{" "}
-            into <b>Kuadrant MCP Gateway</b> (CNCF), and founded <b>OSS Grid</b>
-            . Now building <b>TripETA</b>, an MLOps pipeline, in public.
+            I build ML pipelines, payment flows and CLIs, and ship them to production.
           </p>
           <div className="cta">
             <Link className="btn solid" href="/resume">
               Resume <span className="kbd">R</span>
             </Link>
             <CopyEmail />
-            <a className="hero-social" href={github}>
+            <ExtLink className="hero-social" href={github}>
               GitHub ↗
-            </a>
+            </ExtLink>
           </div>
         </div>
         <aside className="titleblock">
@@ -59,7 +57,7 @@ export default async function Page() {
             </div>
             <div className="tb-val seek">
               <i></i>
-              <span>Open to AI Engineer, SDE & DevOps internships</span>
+              <span>Open to internships</span>
             </div>
           </div>
           <div className="tb-row">
@@ -71,22 +69,15 @@ export default async function Page() {
           </div>
           <div className="tb-row">
             <div className="label">
-              <span>Focus</span>
-              <span>03</span>
-            </div>
-            <div className="tb-val">AI Engineering · SDE · DevOps</div>
-          </div>
-          <div className="tb-row">
-            <div className="label">
               <span>Now</span>
-              <span>04</span>
+              <span>03</span>
             </div>
             <div className="tb-val">{now.trim()}</div>
           </div>
           <div className="tb-row">
             <div className="label">
               <span>Stack</span>
-              <span>05</span>
+              <span>04</span>
             </div>
             <div
               className="tb-val mono"
@@ -114,7 +105,7 @@ export default async function Page() {
         </div>
         <div>
           <div className="num">
-            5<sup>MO</sup>
+            5<sup>MONTHS</sup>
           </div>
           <p>
             <Link href="/resume">
@@ -124,12 +115,14 @@ export default async function Page() {
         </div>
         <div>
           <div className="num">
+            {/* TODO(rajat): Confirm Dagster ran the ~13M-row ingest. If not, use
+                “NYC taxi trips the TripETA pipeline is built to ingest” below. */}
             ~13M<sup>ROWS</sup>
           </div>
           <p>
-            <Link href="https://github.com/rajatrsrivastav/TripETA">
+            <ExtLink href="https://github.com/rajatrsrivastav/TripETA">
               NYC taxi trips ingested by the TripETA pipeline
-            </Link>
+            </ExtLink>
           </p>
         </div>
         <div>
@@ -137,17 +130,45 @@ export default async function Page() {
             33→52<sup>MIB/S</sup>
           </div>
           <p>
-            <Link href="https://github.com/rajatrsrivastav/termrent#measured-transfer-speed">
+            <ExtLink href="https://github.com/rajatrsrivastav/termrent#measured-transfer-speed">
               TermRent JS-fallback transfer, 64 MiB local benchmark
-            </Link>
+            </ExtLink>
           </p>
         </div>
+      </section>
+
+      <section className="band" id="about">
+        <RuleDraw />
+        <div className="shead">
+          <span className="label">§ 01</span>
+          <h2>
+            About <span className="serif">me</span>
+          </h2>
+        </div>
+        <Reveal>
+          <ul>
+            <li>
+              I'm an <b>AI, full-stack and DevOps engineer</b> — I build ML
+              pipelines, payment flows and CLIs in Python and TypeScript.
+            </li>
+            <li>
+              I interned as a <b>Full Stack Engineer at Safcurl</b> (Apr–Aug
+              2026): Razorpay billing webhooks, authentication across backend
+              services, and Terraform-provisioned AWS.
+            </li>
+            <li>
+              I contribute upstream — <b>8 merged PRs in Kuadrant MCP Gateway</b>{" "}
+              (CNCF) — and founded <b>OSS Grid</b>, a free directory of GSoC and
+              LFX orgs.
+            </li>
+          </ul>
+        </Reveal>
       </section>
 
       <section className="band" id="work">
         <RuleDraw />
         <div className="shead">
-          <span className="label">§ 01</span>
+          <span className="label">§ 02</span>
           <h2>
             Selected <span className="serif">work</span>
           </h2>
@@ -187,8 +208,8 @@ export default async function Page() {
                 </div>
               </dl>
               <div className="links">
-                <a href="https://github.com/rajatrsrivastav/termrent">GitHub</a>
-                <a href="https://www.npmjs.com/package/termrent">npm</a>
+                <ExtLink href="https://github.com/rajatrsrivastav/termrent">GitHub</ExtLink>
+                <ExtLink href="https://www.npmjs.com/package/termrent">npm</ExtLink>
                 <Link href="/work/termrent">Case study</Link>
               </div>
             </div>
@@ -230,10 +251,10 @@ export default async function Page() {
                 </div>
               </dl>
               <div className="links">
-                <a href="https://github.com/rajatrsrivastav/TripETA">GitHub</a>
-                <a href="https://github.com/rajatrsrivastav/TripETA">
+                <ExtLink href="https://github.com/rajatrsrivastav/TripETA">GitHub</ExtLink>
+                <ExtLink href="https://github.com/rajatrsrivastav/TripETA">
                   Decisions
-                </a>
+                </ExtLink>
               </div>
             </div>
             <div className="demo">
@@ -253,9 +274,9 @@ export default async function Page() {
               </small>
             </span>
             <span className="m">Next.js · Drizzle · Neon</span>
-            <a className="a" href="https://apna-hostel-zeta.vercel.app">
+            <ExtLink className="a" href="https://apna-hostel-zeta.vercel.app">
               Live ↗
-            </a>
+            </ExtLink>
           </div>
           <div className="r">
             <span className="k">04</span>
@@ -267,9 +288,9 @@ export default async function Page() {
               </small>
             </span>
             <span className="m">Founder · 2026–</span>
-            <a className="a" href="https://ossgrid.tech">
+            <ExtLink className="a" href="https://ossgrid.tech">
               ossgrid.tech ↗
-            </a>
+            </ExtLink>
           </div>
         </div>
       </section>
@@ -277,6 +298,7 @@ export default async function Page() {
       <section className="band" id="experience">
         <RuleDraw />
         <div className="shead">
+          <span className="label">§ 03</span>
           <h2>
             Experience <span className="serif">& Education</span>
           </h2>
@@ -288,15 +310,11 @@ export default async function Page() {
         <Reveal>
           <EducationRows />
         </Reveal>
-        <p className="record-subhead mono">
-          WorldQuant BRAIN Research Consultant · NST Excellence Grant (ETHGlobal
-          Mumbai, Devcon 8)
-        </p>
       </section>
       <section className="band" id="open-source">
         <RuleDraw />
         <div className="shead">
-          <span className="label">§ 02</span>
+          <span className="label">§ 04</span>
           <h2>
             Kuadrant <span className="serif">ledger</span>
           </h2>
@@ -308,7 +326,7 @@ export default async function Page() {
       <section className="band" id="skills">
         <RuleDraw />
         <div className="shead">
-          <span className="label">§ 03</span>
+          <span className="label">§ 05</span>
           <h2>
             Skills <span className="serif">& record</span>
           </h2>
@@ -347,7 +365,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <footer className="band">
+      <footer className="band" id="contact">
         <RuleDraw />
         <Reveal>
           <div className="foot">
@@ -367,9 +385,9 @@ export default async function Page() {
               </div>
             </div>
             <div className="meta">
-              <a href={github}>GitHub ↗</a>
+              <ExtLink href={github}>GitHub ↗</ExtLink>
               <br />
-              <a href={linkedin}>LinkedIn ↗</a>
+              <ExtLink href={linkedin}>LinkedIn ↗</ExtLink>
             </div>
           </div>
           <Activity />

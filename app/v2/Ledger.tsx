@@ -1,3 +1,4 @@
+import ExtLink from "../../components/ExtLink";
 import rows from "../../content/kuadrant-prs.json";
 import Reveal from "../../components/motion/Reveal";
 async function getRows() {
@@ -55,13 +56,13 @@ export default async function Ledger() {
               <div>
                 {number === 1478 &&
                   "Config sync no longer waits on extension readiness, which removed a cross-namespace reconciliation deadlock in the controller. "}
-                <a
+                <ExtLink
                   href={
                     "https://github.com/Kuadrant/mcp-gateway/pull/" + number
                   }
                 >
                   Read pull request #{number}
-                </a>
+                </ExtLink>
               </div>
             </div>
           </details>
@@ -69,9 +70,9 @@ export default async function Ledger() {
       ))}
       <div className="ledger-foot">
         <span>8 merged · 0 open · Jun–Sep 2026</span>
-        <a href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav">
+        <ExtLink href="https://github.com/Kuadrant/mcp-gateway/pulls?q=is%3Apr+is%3Amerged+author%3Arajatrsrivastav">
           All on GitHub
-        </a>
+        </ExtLink>
       </div>
     </div>
   );

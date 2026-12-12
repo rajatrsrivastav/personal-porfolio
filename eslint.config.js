@@ -6,6 +6,10 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
   {
+    files: ['**/*.{jsx,tsx}'],
+    rules: { 'react/jsx-no-target-blank': 'error' },
+  },
+  {
     rules: {
       'react/no-unescaped-entities': 'off',
       'react-hooks/set-state-in-effect': 'off',

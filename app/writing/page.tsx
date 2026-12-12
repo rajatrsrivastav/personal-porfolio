@@ -1,3 +1,4 @@
+import ExtLink from "../../components/ExtLink";
 import { writing } from "../../content/writing";
 import RuleDraw from "../../components/motion/RuleDraw";
 export const metadata = { title: "Writing — Rajat Srivastav" };
@@ -13,19 +14,19 @@ export default function Writing() {
           <RuleDraw />
           <div>
             <h2>
-              <a href={post.url}>{post.title}</a>
+              <ExtLink href={post.url}>{post.title}</ExtLink>
             </h2>
             <p>{post.summary}</p>
             <p className="mono">
               <a href={post.archive}>{post.source} · portfolio archive</a>
             </p>
           </div>
-          <a
-            aria-label={`Read ${post.title} on ${post.source}`}
+          <ExtLink
+            aria-label={`Read ${post.title} on ${post.source} (opens in new tab)`}
             href={post.url}
           >
             ↗
-          </a>
+          </ExtLink>
         </article>
       ))}
       <p className="document mono">

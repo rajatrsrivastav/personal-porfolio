@@ -2,29 +2,9 @@ import { MotionProvider } from "../components/motion/Reveal";
 import ScrollRail from "../components/motion/ScrollRail";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { geist, mono, serif } from "./fonts";
 import { Tools } from "./v2/Tools";
 import "./globals.css";
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "optional",
-});
-const mono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "optional",
-  preload: false,
-});
-const serif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "optional",
-});
 export const metadata: Metadata = {
   metadataBase: new URL("https://rajatsrivastav.dev"),
   title: "Rajat Srivastav · AI Engineer · Full-Stack SDE · DevOps",

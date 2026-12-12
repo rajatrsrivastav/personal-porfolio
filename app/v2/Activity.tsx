@@ -1,3 +1,4 @@
+import ExtLink from "../../components/ExtLink";
 import { getActivity } from "./data";
 const colors = [
   "var(--rule)",
@@ -26,7 +27,7 @@ export default async function Activity() {
         ))}
       </svg>
       <figcaption className="label">
-        <a href="https://github.com/rajatrsrivastav">GitHub · last 12 months</a>
+        <ExtLink href="https://github.com/rajatrsrivastav">GitHub · last 12 months</ExtLink>
       </figcaption>
     </figure>
   );
