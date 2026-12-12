@@ -1,3 +1,4 @@
+import ExtLink from "../../../components/ExtLink";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 const projects = {
@@ -55,7 +56,7 @@ export default async function Page({
           <p>{project.numbers}</p>
         </>
       )}
-      <a href={project.url}>Source and implementation details</a>
+      <ExtLink href={project.url}>Source and implementation details</ExtLink>
     </main>
   );
 }

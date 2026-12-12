@@ -1,5 +1,5 @@
 "use client";
-import { email } from "../../content/site";
+import { email, github, linkedin } from "../../content/site";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
@@ -103,13 +103,16 @@ export function Tools() {
   const links = [
     ["Selected work", "/#work"],
     ["Open source", "/open-source"],
-    ["Skills", "/#skills"],
     ["Writing", "/writing"],
     ["Resume", "/resume"],
+    ["About", "/#about"],
+    ["Contact", "/#contact"],
+    ["Skills", "/#skills"],
     ["TermRent", "/work/termrent"],
     ["TripETA", "/work/tripeta"],
     ["Apna Hostel", "/work/apna-hostel"],
-    ["GitHub", "https://github.com/rajatrsrivastav"],
+    ["GitHub", github],
+    ["LinkedIn", linkedin],
   ];
   return (
     <span className="tools">
@@ -122,15 +125,17 @@ export function Tools() {
         ◐
       </button>
       <button
-        className="kbd"
+        className="palette-launcher"
         ref={launcher}
-        aria-label="Open command palette ⌘K"
         onClick={() => {
           dialog.current?.showModal();
           input.current?.focus();
         }}
       >
-        ⌘K
+        <span className="shortcut">
+          <span className="visually-hidden">Open command palette </span>⌘K
+        </span>
+        <span className="menu-label">Menu</span>
       </button>
       <dialog
         ref={dialog}
@@ -159,10 +164,13 @@ export function Tools() {
                   onSelect={() => {
                     dialog.current?.close();
                     if (url.startsWith("/")) router.push(url);
-                    else location.assign(url);
+                    else window.open(url, "_blank", "noopener,noreferrer");
                   }}
                 >
                   {name}
+                  {url.startsWith("https://") && (
+                    <span className="visually-hidden"> (opens in new tab)</span>
+                  )}
                 </Command.Item>
               ))}
               <Command.Item
@@ -185,15 +193,6 @@ export function Tools() {
                 }}
               >
                 Copy email
-              </Command.Item>
-              <Command.Item
-                onSelect={() =>
-                  location.assign(
-                    "https://www.linkedin.com/in/rajatrsrivastav/",
-                  )
-                }
-              >
-                LinkedIn
               </Command.Item>
             </Command.List>
           </Command>

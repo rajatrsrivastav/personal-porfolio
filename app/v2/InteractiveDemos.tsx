@@ -1,7 +1,9 @@
 "use client";
+import ExtLink from "../../components/ExtLink";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import StageLabel from "./StageLabel";
 import { stages } from "../../content/tripeta-stages";
 import { termrentCommands } from "../../content/termrent-replay";
 export function Terminal() {
@@ -79,7 +81,7 @@ export function Terminal() {
       </AnimatePresence>
       <span className="visually-hidden" aria-live="polite">
         {frame === null || frame >= command.length + output.length
-          ? output.join(". ")
+          ? output.join(" ")
           : ""}
       </span>
       <p className="terminal-caption">
@@ -127,7 +129,7 @@ export function Pipeline() {
             }}
           >
             <span className="node">0{index + 1}</span>
-            <span className="stage-label">{name}</span>
+            <StageLabel index={index} />
           </button>
         ))}
       </div>
@@ -154,7 +156,7 @@ export function Pipeline() {
             <dd>
               {stages[selected].status}{" "}
               {stages[selected].commit && (
-                <a href={stages[selected].commit}>Commit ↗</a>
+                <ExtLink href={stages[selected].commit}>Commit ↗</ExtLink>
               )}
             </dd>
           </m.dl>

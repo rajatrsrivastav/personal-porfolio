@@ -1,3 +1,4 @@
+import ExtLink from "./ExtLink";
 import { education, experience, skills } from "../content/site";
 
 export function SkillRows() {
@@ -28,7 +29,7 @@ export function ExperienceRows() {
           <time className="mono">{date}</time>
           <div>
             <h3>{title}</h3>
-            <p>{url && title === "Founder" ? <a href={url}>{org}</a> : org}</p>
+            <p>{url && title === "Founder" ? <ExtLink href={url}>{org}</ExtLink> : org}</p>
             <ul>
               {bullets.map((bullet) => (
                 <li key={bullet}>

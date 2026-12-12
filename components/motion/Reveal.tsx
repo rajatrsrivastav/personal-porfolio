@@ -36,7 +36,7 @@ export default function Reveal({
       transition={{
         duration: 0.5,
         ease: EASE,
-        delay: Math.min(order, 7) * 0.06,
+        delay: Math.min(order, 6) * 0.03,
       }}
     >
       {children}

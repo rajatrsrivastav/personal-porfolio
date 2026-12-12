@@ -26,7 +26,7 @@ export function Clock({
   return (
     <time className={compact ? "mono contact-clock" : "clock"} dateTime={time}>
       {time}
-      {!compact && <small>IST · UTC+5:30</small>}
+      {!compact && <small> IST · UTC+5:30</small>}
     </time>
   );
 }

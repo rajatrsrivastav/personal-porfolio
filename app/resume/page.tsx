@@ -1,3 +1,4 @@
+import ExtLink from "../../components/ExtLink";
 import Link from "next/link";
 import { access } from "node:fs/promises";
 import { join } from "node:path";
@@ -44,9 +45,9 @@ export default async function Resume() {
         <p>AI Engineer · Full-Stack SDE · DevOps — India</p>
         <div className="resume-contact mono">
           <a href={`mailto:${email}`}>{email}</a>
-          <a href={github}>GitHub</a>
-          <a href={linkedin}>LinkedIn</a>
-          <a href="https://ossgrid.tech">ossgrid.tech</a>
+          <ExtLink href={github}>GitHub</ExtLink>
+          <ExtLink href={linkedin}>LinkedIn</ExtLink>
+          <ExtLink href="https://ossgrid.tech">ossgrid.tech</ExtLink>
         </div>
       </header>
       <Section title="Experience">
@@ -71,7 +72,7 @@ export default async function Resume() {
               rollback, unit tests and decision records.
             </li>
           </ul>
-          <a href={github + "/TripETA"}>GitHub</a>
+          <ExtLink href={github + "/TripETA"}>GitHub</ExtLink>
         </article>
         <article>
           <h3>
@@ -88,8 +89,8 @@ export default async function Resume() {
             </li>
             <li>ESLint, unit and Playwright E2E checks gate npm publishing.</li>
           </ul>
-          <a href={github + "/termrent"}>GitHub</a> ·{" "}
-          <a href="https://www.npmjs.com/package/termrent">npm</a>
+          <ExtLink href={github + "/termrent"}>GitHub</ExtLink> ·{" "}
+          <ExtLink href="https://www.npmjs.com/package/termrent">npm</ExtLink>
         </article>
         <article>
           <h3>
@@ -107,8 +108,8 @@ export default async function Resume() {
               Cashfree server-side verification, idempotent webhooks and Vitest.
             </li>
           </ul>
-          <a href={github + "/apna-hostel"}>GitHub</a> ·{" "}
-          <a href="https://apna-hostel-zeta.vercel.app">Live</a>
+          <ExtLink href={github + "/apna-hostel"}>GitHub</ExtLink> ·{" "}
+          <ExtLink href="https://apna-hostel-zeta.vercel.app">Live</ExtLink>
         </article>
       </Section>
       <Section title="Skills">

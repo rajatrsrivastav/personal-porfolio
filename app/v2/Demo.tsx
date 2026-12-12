@@ -1,4 +1,5 @@
 import VisibleDemo from "./VisibleDemo";
+import StageLabel from "./StageLabel";
 import { stages } from "../../content/tripeta-stages";
 import { termrentCommands } from "../../content/termrent-replay";
 export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
@@ -27,7 +28,7 @@ export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
         {stages.map(({ name }, index) => (
           <div className={"st " + (index === 0 ? "on" : "")} key={name}>
             <span className="node">0{index + 1}</span>
-            <span className="stage-label">{name}</span>
+            <StageLabel index={index} />
           </div>
         ))}
       </div>
