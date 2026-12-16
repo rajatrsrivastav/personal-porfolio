@@ -1,7 +1,12 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { education, email, experience, github, linkedin, resumeUrl, skills } from "../../content/site";
+
+import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
+import type { Terminal } from "@xterm/xterm";
+import "@xterm/xterm/css/xterm.css";
+import styles from "./terminal.module.css";
 
 const routes = {
   home: "/", work: "/#work", writing: "/writing/", blog: "/blog/",
@@ -17,16 +22,9 @@ const commands: Record<string, string> = {
   education: education.map(item => item.join(" · ")).join("\n"),
   contact: [email, github, linkedin].join("\n"),
   resume: resumeUrl,
-  termrent: "Launch the browser sandbox to try the CLI. To transfer files between devices, run npx termrent on your own network.",
-  help: "about · work · projects · skills · education · contact · resume · termrent\nls · clear · open <page>\nUse run termrent to launch the CLI. Use ↑ and ↓ to recall commands.",
+  termrent: "Select Termrent above to run the CLI.",
+  help: "about · work · projects · skills · education · contact · resume · termrent\nls · clear · open <page>\nSelect Termrent above to launch the CLI. Use ↑ and ↓ to recall commands.",
 };
-
-const sandboxPackage = JSON.stringify({
-  name: "termrent-browser-demo",
-  private: true,
-  scripts: { start: "termrent --port 3000 --no-qr" },
-  dependencies: { termrent: "1.1.0" },
-});
 
 const folioPackage = JSON.stringify({
   name: "rajat-terminal-folio",
@@ -45,7 +43,7 @@ const pages = ${JSON.stringify(Object.fromEntries(
 const terminal = createInterface({ input: stdin, output: stdout, prompt: "rajat@portfolio $ " });
 
 console.log("Rajat Srivastav · Terminal portfolio");
-console.log("Type help to explore. Type exit to return to the shell.");
+console.log("Type help to explore. Type exit for the shell.");
 terminal.prompt();
 terminal.on("line", line => {
   const command = line.trim();
@@ -60,7 +58,9 @@ terminal.on("line", line => {
     console.log(pages[command.slice(5).trim()]);
   }
   else if (command === "termrent" || command === "run termrent") {
-    console.log("Type exit, then npm run termrent in the shell. Return with npm start.");
+    terminal.close();
+    process.exitCode = 42;
+    return;
   }
   else if (Object.hasOwn(commands, command)) console.log(commands[command]);
   else if (command) console.log("Unknown command. Type help for available commands.");
@@ -68,92 +68,183 @@ terminal.on("line", line => {
 });
 `;
 
+const sessions = ["Portfolio", "Shell", "Termrent"] as const;
+type Session = typeof sessions[number];
+
 export default function TerminalFolio() {
-  const [input, setInput] = useState("");
-  const [entries, setEntries] = useState<{ command: string; output: string }[]>([]);
-  const [history, setHistory] = useState<string[]>([]);
-  const [position, setPosition] = useState(0);
-  const prompt = useRef<HTMLInputElement>(null);
-  const launch = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const panels = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<Session>("Portfolio");
+  const [status, setStatus] = useState("Starting Node.js…");
+  const [error, setError] = useState("");
+  const [canExpand, setCanExpand] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const select = useRef<(name: Session) => void>(() => {});
 
-  function run(command: string) {
-    const value = command.trim();
-    if (!value) return;
-    setHistory([...history, value]);
-    setPosition(history.length + 1);
-    setInput("");
-    if (value === "clear") {
-      setEntries([]);
-      return;
-    }
-    const page = value.startsWith("open ") ? value.slice(5).trim() : "";
-    if (Object.hasOwn(routes, page)) {
-      window.location.assign(routes[page as keyof typeof routes]);
-      return;
-    }
-    if (value === "run termrent") launch.current?.click();
-    const output = value === "ls" ? Object.keys(routes).join("  ")
-      : value === "run termrent" ? "Opening the Termrent sandbox in a new tab."
-      : Object.hasOwn(commands, value) ? commands[value]
-      : "Unknown command. Type help for available commands.";
-    setEntries(previous => [...previous, { command: value, output }]);
-    prompt.current?.focus();
-  }
+  useEffect(() => {
+    setCanExpand(document.fullscreenEnabled);
+    const host = panels.current!;
+    let disposed = false;
+    let runtime: WebContainer | undefined;
+    let current: Session = new URLSearchParams(location.search).get("session") === "termrent"
+      ? "Termrent" : "Portfolio";
+    setActive(current);
+    const terminals = new Map<Session, Terminal>();
+    const observer = new ResizeObserver(() => resize());
+    let resize = () => {};
+    const updateFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    const timeout = window.setTimeout(() => {
+      if (!disposed) setError("Startup is taking longer than expected. Check WebContainer access in your browser.");
+    }, 45000);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    run(input);
-  }
+    async function boot() {
+      if (!window.crossOriginIsolated) throw new Error("Isolation unavailable");
+      const [{ WebContainer }, { Terminal }, { FitAddon }] = await Promise.all([
+        import("@webcontainer/api"), import("@xterm/xterm"), import("@xterm/addon-fit"),
+        document.fonts.ready,
+      ]);
+      if (disposed) return;
+      const vm = await WebContainer.boot({ workdirName: "rajat" });
+      if (disposed) return vm.teardown();
+      runtime = vm;
+      await vm.mount({
+        "package.json": { file: { contents: folioPackage } },
+        "folio.mjs": { file: { contents: folioScript } },
+      });
+      if (disposed) return;
+      window.clearTimeout(timeout);
+      setError("");
+      const fits = new Map<Session, InstanceType<typeof FitAddon>>();
+      const processes = new Map<Session, WebContainerProcess>();
+      const colors = getComputedStyle(host);
+      const dimensions = (term: Terminal) => ({ cols: term.cols, rows: term.rows });
+      resize = () => {
+        const term = terminals.get(current);
+        if (!term || !host.clientWidth || !host.clientHeight) return;
+        term.options.fontSize = host.clientWidth < 600 ? 13 : 16;
+        fits.get(current)?.fit();
+        processes.get(current)?.resize(dimensions(term));
+      };
+      observer.observe(host);
+
+      async function run(name: Session, term: Terminal, program: string, args: string[]) {
+        const proc = await vm.spawn(program, args, { terminal: dimensions(term) });
+        if (disposed) return;
+        processes.set(name, proc);
+        const input = proc.input.getWriter();
+        const listener = term.onData(data => { void input.write(data).catch(() => {}); });
+        const output = proc.output.pipeTo(new WritableStream({
+          write(data) { if (!disposed) term.write(data); },
+        }));
+        try {
+          const [code] = await Promise.all([proc.exit, output]);
+          return code;
+        } finally {
+          processes.delete(name);
+          listener.dispose();
+          input.releaseLock();
+        }
+      }
+
+      async function start(name: Session, term: Terminal) {
+        if (name === "Termrent") {
+          term.writeln("Installing Termrent 1.1.0 in this browser…");
+          const code = await run(name, term, "npm", ["install", "--no-audit", "--no-fund"]);
+          if (disposed) return;
+          if (code === 0) await run(name, term, "npm", ["run", "termrent"]);
+          else term.writeln("Install failed. Retry with npm install && npm run termrent");
+        } else if (name === "Portfolio") {
+          const code = await run(name, term, "node", ["folio.mjs"]);
+          if (disposed) return;
+          if (code === 42) {
+            show("Termrent");
+            return;
+          }
+          show("Shell");
+          return;
+        }
+        if (!disposed) await run(name, term, "jsh", []);
+      }
+
+      function show(name: Session) {
+        current = name;
+        setActive(name);
+        setStatus("Node.js ready");
+        for (const [key, term] of terminals) term.element!.hidden = key !== name;
+        let term = terminals.get(name);
+        if (!term) {
+          term = new Terminal({
+            cursorBlink: true, lineHeight: 1.3, fontFamily: getComputedStyle(host).fontFamily,
+            theme: { background: colors.backgroundColor, foreground: "#ece9e2", cursor: "#ff765d",
+              selectionBackground: "#754333", green: "#8ace9c", blue: "#97bfff" },
+          });
+          const fit = new FitAddon();
+          term.loadAddon(fit);
+          term.open(host);
+          terminals.set(name, term);
+          fits.set(name, fit);
+          resize();
+          const session = term;
+          let failed = false;
+          void start(name, session).catch(() => {
+            failed = true;
+            if (!disposed) setError("Session interrupted. Restart the terminal to reconnect.");
+          }).finally(() => {
+            if (disposed) return;
+            session.dispose();
+            terminals.delete(name);
+            fits.delete(name);
+            if (!failed && current === name) show("Portfolio");
+          });
+        }
+        resize();
+        term.focus();
+      }
+      select.current = show;
+      show(current);
+    }
+    select.current = name => { current = name; setActive(name); };
+    void boot().catch(() => {
+      window.clearTimeout(timeout);
+      if (!disposed) setError("Node.js could not start. Try Chrome or Edge with WebContainers enabled.");
+    });
+    return () => {
+      disposed = true;
+      window.clearTimeout(timeout);
+      observer.disconnect();
+      document.removeEventListener("fullscreenchange", updateFullscreen);
+      terminals.forEach(term => term.dispose());
+      runtime?.teardown();
+    };
+  }, []);
 
   return (
-    <main id="main-content" style={{ paddingBlock: "2rem" }}>
-      <h1>Terminal portfolio</h1>
-      <div className="term">
-        <div className="term-bar">rajat@portfolio</div>
-        <nav className="cmds" aria-label="Terminal commands">
-          {["about", "projects", "work", "skills", "contact", "help"].map(command =>
-            <button className="cmd" key={command} onClick={() => run(command)}>{command}</button>
-          )}
-        </nav>
-        <div role="log" aria-label="Terminal output">
-          <pre>Type help for commands. Type ls for pages.</pre>
-          {entries.map(({ command, output }, index) => (
-            <pre key={index} style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{`$ ${command}\n${output}`}</pre>
-          ))}
-        </div>
-        <form onSubmit={submit} className="cmds">
-          <label htmlFor="folio-command">$</label>
-          <input ref={prompt} id="folio-command" aria-label="Portfolio command" value={input}
-            autoComplete="off" autoCapitalize="none" spellCheck={false}
-            onChange={event => setInput(event.target.value)}
-            onKeyDown={event => {
-              if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
-              event.preventDefault();
-              const next = Math.max(0, Math.min(history.length, position + (event.key === "ArrowUp" ? -1 : 1)));
-              setPosition(next);
-              setInput(history[next] ?? "");
-            }}
-          />
-          <button className="cmd" type="submit">Run</button>
-        </form>
-      </div>
-      <form className="sandbox-launch" action="https://stackblitz.com/run?view=editor&terminalHeight=80"
-        method="post" target="_blank" rel="noopener noreferrer">
-        <input type="hidden" name="project[template]" value="node" />
-        <input type="hidden" name="project[title]" value="Rajat Srivastav · Terminal portfolio" />
-        <input type="hidden" name="project[files][package.json]" value={folioPackage} />
-        <input type="hidden" name="project[files][folio.mjs]" value={folioScript} />
-        <button className="cmd" type="submit">Open full portfolio in a real terminal ↗</button>
-        <span>StackBlitz runs Node.js in your browser. Run <code>npm start</code> to open the folio and type <code>exit</code> to return to the shell.</span>
-      </form>
-      <form className="sandbox-launch" action="https://stackblitz.com/run?view=editor&terminalHeight=80"
-        method="post" target="_blank" rel="noopener noreferrer">
-        <input type="hidden" name="project[template]" value="node" />
-        <input type="hidden" name="project[title]" value="Termrent CLI" />
-        <input type="hidden" name="project[files][package.json]" value={sandboxPackage} />
-        <button ref={launch} className="cmd" type="submit">Run Termrent in browser ↗</button>
-        <span>StackBlitz runs Node.js in your browser. Run <code>npm start</code> in its terminal if needed.</span>
-      </form>
+    <main id="main-content" className={styles.workspace} ref={root}>
+      <header className={styles.header}>
+        {/* A document navigation leaves the isolated browser context. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="brand"><span className="mark">RS</span>Rajat Srivastav</a>
+        <span className={styles.status} role="status">{error ? "Disconnected" : status}</span>
+        {canExpand && <button className="cmd" onClick={() => {
+          if (document.fullscreenElement) void document.exitFullscreen();
+          else void root.current?.requestFullscreen?.().catch(() => {});
+        }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>}
+      </header>
+      <nav className={styles.tabs} aria-label="Terminal sessions">
+        {sessions.map(name => <button key={name} aria-pressed={active === name}
+          onClick={() => select.current(name)}>{name}</button>)}
+      </nav>
+      {status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
+      <div className={styles.screen} ref={panels} aria-label={active + " terminal"} />
+      {error && <div className={styles.error} role="alert">{error}
+        <button className="cmd" onClick={() => location.reload()}>Restart</button>
+      </div>}
+      <footer className={styles.footer}>
+        <span>{active === "Portfolio" ? "help · projects · skills · contact · exit" :
+          active === "Shell" ? "Try node -v or npm start" : "↑ ↓ Choose · Enter Select · q Quit"}</span>
+        <span>Browser sandbox · WebContainers</span>
+      </footer>
     </main>
   );
 }

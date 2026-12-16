@@ -44,7 +44,7 @@ export default async function Page() {
               Resume <span className="kbd">R</span>
             </ExtLink>
             <CopyEmail />
-            <Link className="btn" href="/terminal/">Open terminal portfolio</Link>
+            <a className="btn" href="/terminal/">Open terminal portfolio</a>
             <ExtLink className="hero-social" href={github}>
               GitHub ↗
             </ExtLink>
@@ -383,7 +383,7 @@ export default async function Page() {
                   {email}
                 </a>
                 <CopyEmail />
-            <Link className="btn" href="/terminal/">Open terminal portfolio</Link>
+            <a className="btn" href="/terminal/">Open terminal portfolio</a>
               </div>
             </div>
             <div className="meta">

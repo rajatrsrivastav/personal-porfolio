@@ -19,6 +19,13 @@ export default {
       return Response.redirect(url.href,308);
     }
     const path=url.pathname.replace(/\/$/,'');
+    if (path === "/terminal" || path === "/terminal/index.html") {
+      const asset = await env.ASSETS.fetch(request);
+      const response = new Response(asset.body, asset);
+      response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+      response.headers.set("Cross-Origin-Embedder-Policy", "require-corp");
+      return response;
+    }
     if(path==="/api/views")return views(request,env);
     if(path.startsWith('/api/')){
       const id=path.match(/^\/api\/posts\/([a-zA-Z0-9_-]+)$/)?.[1];
