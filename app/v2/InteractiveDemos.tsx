@@ -54,6 +54,8 @@ function TermRentSandbox() {
           <button className="cmd" onClick={() => dialog.current?.close()}>Close</button>
         </div>
         <p>
+          <a href="/terminal/">Open the full terminal portfolio</a>.{" "}
+
           Try <code>npx termrent --help</code>. If the terminal is hidden, open it in a new tab.
           For transfers between devices, run <code>npx termrent</code> on your own network.
         </p>
