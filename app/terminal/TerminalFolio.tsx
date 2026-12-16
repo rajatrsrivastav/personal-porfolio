@@ -18,16 +18,15 @@ const routes = {
   resume: "/resume/", termrent: "/work/termrent/",
 };
 
-const commands: Record<string, string> = {
-  about: "Rajat Srivastav · AI, full-stack and DevOps engineer based in India.",
-  work: experience.map(item => `${item.title} · ${item.org}\n${item.bullets.join("\n")}`).join("\n\n"),
-  projects: "OSSGrid · Open-source mentorship directory\nTermrent · Encrypted file transfer\nTripETA · MLOps pipeline\nApna Hostel · Hostel management\n\nUse open work or open termrent to explore.",
-  skills: skills.map(([label, tools]) => `${label}\n${tools}`).join("\n\n"),
-  education: education.map(item => item.join(" · ")).join("\n"),
-  contact: [email, github, linkedin].join("\n"),
-  resume: resumeUrl,
-  help: "about · work · projects · skills · education · contact · resume\nshare · termrent · open <page> · pages\nTry pwd, ls, node -v or projects | head -n 2",
-};
+const commandNames = [
+  "about", "work", "projects", "skills", "education", "contact", "resume",
+  "help", "open", "pages", "share", "termrent",
+];
+const profile = JSON.stringify({
+  education, email, experience, github, linkedin, resumeUrl, skills,
+  pages: Object.fromEntries(Object.entries(routes).map(([name, path]) =>
+    [name, new URL(path, "https://rajatsrivastav.dev").href])),
+});
 
 const folioPackage = JSON.stringify({
   name: "rajat-terminal-folio",
@@ -36,25 +35,11 @@ const folioPackage = JSON.stringify({
   dependencies: { termrent: "1.1.0" },
 });
 
-const folioScript = `
-const commands = ${JSON.stringify(commands)};
-const pages = ${JSON.stringify(Object.fromEntries(
-  Object.entries(routes).map(([name, path]) => [name, new URL(path, "https://rajatsrivastav.dev").href]),
-))};
-const [command, page] = process.argv.slice(2);
-if (command === "pages") console.log(Object.keys(pages).join("  "));
-else if (command === "open") console.log(Object.hasOwn(pages, page) ? pages[page] : "Type pages to list available pages.");
-else if (command === "share" || command === "termrent") {
-  const panel = page === "--webrtc" ? "share" : command;
-  process.stdout.write("\\x1b]777;" + panel + "\\x07");
-} else if (Object.hasOwn(commands, command)) console.log(commands[command]);
-`;
-
 // Each command runs as a Node executable inside the browser filesystem.
 const installCommands = `
 const fs = require("node:fs");
 fs.mkdirSync(".folio", { recursive: true });
-for (const name of ${JSON.stringify([...Object.keys(commands), "open", "pages", "share", "termrent"])}) {
+for (const name of ${JSON.stringify(commandNames)}) {
   const script = "#!/usr/bin/env node" + String.fromCharCode(10) + "process.argv.splice(2, 0, " + JSON.stringify(name) + "); import('../folio.mjs');";
   fs.writeFileSync(".folio/" + name, script, { mode: 0o755 });
 }
@@ -69,7 +54,7 @@ const shortcuts = [
 
 type Session = typeof sessions[number];
 
-export default function TerminalFolio() {
+export default function TerminalFolio({ folioScript }: { folioScript: string }) {
   const [welcome, setWelcome] = useState(true);
   const runShortcut = useRef<(command: string) => void>(() => {});
   const [promptReady, setPromptReady] = useState(false);
@@ -123,6 +108,7 @@ export default function TerminalFolio() {
       runtime = vm;
       await vm.mount({
         "package.json": { file: { contents: folioPackage } },
+        ".profile.json": { file: { contents: profile } },
         "folio.mjs": { file: { contents: folioScript } },
       });
       if (disposed) return;
@@ -259,7 +245,7 @@ export default function TerminalFolio() {
       terminals.forEach(term => term.dispose());
       runtime?.teardown();
     };
-  }, []);
+  }, [folioScript]);
 
   function backToMenu() {
     flushSync(() => setSharing(false));

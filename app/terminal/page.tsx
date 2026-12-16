@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
 import TerminalFolio from "./TerminalFolio";
 
@@ -7,5 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function TerminalPage() {
-  return <TerminalFolio />;
+  const folioScript = readFileSync("app/terminal/folio.mjs", "utf8");
+  return <TerminalFolio folioScript={folioScript} />;
 }
