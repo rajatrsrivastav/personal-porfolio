@@ -130,7 +130,16 @@ switch (command) {
     }
     break;
   }
-  case "open": print(Object.hasOwn(pages, page) ? sky(pages[page]) : "Type pages to list available pages."); break;
+  // jsh aliases open to xdg-open. Preserve the system handler for files and URLs.
+  case "xdg-open":
+  case "open":
+    if (Object.hasOwn(pages, page)) print(sky(pages[page]));
+    else if (command === "xdg-open" && page) {
+      const { spawn } = await import("node:child_process");
+      spawn("/usr/local/bin/xdg-open", process.argv.slice(3), { stdio: "inherit" })
+        .on("exit", code => { process.exitCode = code ?? 1; });
+    } else print("Type pages to list available pages.");
+    break;
   case "share":
   case "termrent":
     process.stdout.write("\x1b]777;" + (page === "--webrtc" ? "share" : command) + "\x07");

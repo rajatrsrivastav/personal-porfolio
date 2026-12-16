@@ -20,7 +20,7 @@ const routes = {
 
 const commandNames = [
   "about", "work", "projects", "skills", "education", "contact", "resume",
-  "help", "open", "pages", "share", "termrent",
+  "help", "open", "xdg-open", "pages", "share", "termrent",
 ];
 const profile = JSON.stringify({
   education, email, experience, github, linkedin, resumeUrl, skills,
