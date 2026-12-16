@@ -190,7 +190,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         let term = terminals.get(name);
         if (!term) {
           term = new Terminal({
-            cursorBlink: true, lineHeight: 1.18, fontFamily: getComputedStyle(host).fontFamily,
+            cursorBlink: true, lineHeight: 1.18, fontFamily: "Menlo, Consolas, Liberation Mono, monospace",
             theme: { background: colors.backgroundColor, foreground: "#ece9e2", cursor: "#ff765d",
               selectionBackground: "#754333", green: "#8ace9c", blue: "#95c8ff", magenta: "#ff9673", brightBlack: "#afa9a3" },
           });

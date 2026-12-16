@@ -40,7 +40,9 @@ function guide() {
     ["pages", "Site index"], ["open <page>", "Show URL"], ["termrent", "File CLI"],
     ["share", "Pair by QR"], ["pwd", "Current path"], ["ls", "List files"], ["node -v", "Node version"],
   ];
-  const row = ([key, hint]) => "  " + mint(key.padEnd(13)) + soft(hint);
+  const row = ([key, hint]) => width < 30
+    ? mint(key.padEnd(12)) + soft(hint)
+    : "  " + mint(key.padEnd(13)) + soft(hint);
   if (tty && width >= 65) {
     const span = Math.floor(width / 2);
     print("  " + peach("Portfolio".padEnd(span)) + peach("Site & shell"));
@@ -66,14 +68,19 @@ function about() {
   ];
   const bio = [mint("Rajat Srivastav"), soft("India  /  UTC+05:30"), "", "Full-stack engineering", sky("AI  ·  DevOps  ·  Open source")];
   if (width >= 50) art.forEach((line, i) => print("  " + line + "   " + bio[i]));
-  else {
+  else if (width < 32) {
+    print(peach("▄█▄") + sky("▄▄") + "  " + bio[0]);
+    print(soft("India / UTC+05:30"));
+    print("Full-stack engineering");
+    print(sky("AI · DevOps · Open source"));
+  } else {
     print("  " + peach("▄█▄") + sky("▄▄") + "  " + bio[0]);
     print("  " + dusk("▀▀▀▀▀") + "  " + bio[1]);
     print("  " + bio[3] + "\n  " + bio[4]);
   }
   print("");
   paragraph("I built OSSGrid to help contributors find a project to join. I also made Termrent to move files between devices from the command line.", "  ");
-  print("\n  " + peach("↳ ") + mint("projects") + soft("  /  ") + mint("work") + soft("  /  ") + mint("contact"));
+  print("\n" + peach("↳ ") + ["projects", "work", "contact"].map(mint).join(soft(width < 32 ? " " : "  /  ")));
 }
 
 const projects = [
