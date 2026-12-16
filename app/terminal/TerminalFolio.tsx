@@ -28,6 +28,46 @@ const sandboxPackage = JSON.stringify({
   dependencies: { termrent: "1.1.0" },
 });
 
+const folioPackage = JSON.stringify({
+  name: "rajat-terminal-folio",
+  private: true,
+  scripts: { start: "node folio.mjs", termrent: "termrent --port 3000 --no-qr" },
+  dependencies: { termrent: "1.1.0" },
+});
+
+const folioScript = `import { createInterface } from "node:readline";
+import { stdin, stdout } from "node:process";
+
+const commands = ${JSON.stringify(commands)};
+const pages = ${JSON.stringify(Object.fromEntries(
+  Object.entries(routes).map(([name, path]) => [name, new URL(path, "https://rajatsrivastav.dev").href]),
+))};
+const terminal = createInterface({ input: stdin, output: stdout, prompt: "rajat@portfolio $ " });
+
+console.log("Rajat Srivastav · Terminal portfolio");
+console.log("Type help to explore. Type exit to return to the shell.");
+terminal.prompt();
+terminal.on("line", line => {
+  const command = line.trim();
+  if (command === "exit") {
+    terminal.close();
+    return;
+  }
+  if (command === "clear") console.clear();
+  else if (command === "help") console.log("about · work · projects · skills · education · contact · resume · termrent · ls · open <page> · clear · exit");
+  else if (command === "ls") console.log(Object.keys(pages).join("  "));
+  else if (command.startsWith("open ") && Object.hasOwn(pages, command.slice(5).trim())) {
+    console.log(pages[command.slice(5).trim()]);
+  }
+  else if (command === "termrent" || command === "run termrent") {
+    console.log("Type exit, then npm run termrent in the shell. Return with npm start.");
+  }
+  else if (Object.hasOwn(commands, command)) console.log(commands[command]);
+  else if (command) console.log("Unknown command. Type help for available commands.");
+  terminal.prompt();
+});
+`;
+
 export default function TerminalFolio() {
   const [input, setInput] = useState("");
   const [entries, setEntries] = useState<{ command: string; output: string }[]>([]);
@@ -97,6 +137,15 @@ export default function TerminalFolio() {
           <button className="cmd" type="submit">Run</button>
         </form>
       </div>
+      <form className="sandbox-launch" action="https://stackblitz.com/run?view=editor&terminalHeight=80"
+        method="post" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="project[template]" value="node" />
+        <input type="hidden" name="project[title]" value="Rajat Srivastav · Terminal portfolio" />
+        <input type="hidden" name="project[files][package.json]" value={folioPackage} />
+        <input type="hidden" name="project[files][folio.mjs]" value={folioScript} />
+        <button className="cmd" type="submit">Open full portfolio in a real terminal ↗</button>
+        <span>StackBlitz runs Node.js in your browser. Run <code>npm start</code> to open the folio and type <code>exit</code> to return to the shell.</span>
+      </form>
       <form className="sandbox-launch" action="https://stackblitz.com/run?view=editor&terminalHeight=80"
         method="post" target="_blank" rel="noopener noreferrer">
         <input type="hidden" name="project[template]" value="node" />
