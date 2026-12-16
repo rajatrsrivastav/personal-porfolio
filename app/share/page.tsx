@@ -19,7 +19,7 @@ function Download({ blob, name }: { blob: Blob; name: string }) {
 export default function Share() {
   const controller = useRef<AbortController | null>(null);
   const session = useRef<ReturnType<typeof transfers> | null>(null);
-  const [invite, setInvite] = useState("");
+  const [invite, setInvite] = useState<string | null>(null);
   const [link, setLink] = useState("");
   const [message, setMessage] = useState("");
   const [phase, setPhase] = useState<"idle" | "starting" | "pairing" | "connected">("idle");
@@ -76,7 +76,7 @@ export default function Share() {
           <p>{invite ? "Join only if you trust the person who shared this code. Pairing opens a direct connection and can reveal your network address." :
             "Open this page on one device, then scan its code with the other device’s camera. Same Wi-Fi works best."}</p>
           {message && <strong>{message}</strong>}
-          <button className={styles.primary} onClick={start}>{invite ? "Join device" : "Create QR code"}</button>
+          <button className={styles.primary} disabled={invite === null} onClick={start}>{invite === null ? "Loading…" : invite ? "Join device" : "Create QR code"}</button>
         </>}
         {phase === "starting" && <h2>Connecting…</h2>}
         {phase === "pairing" && <>

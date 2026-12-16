@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </a>
           <div className="frame">
             <header className="top">
-              <Link className="brand" href="/">
+              <Link className="brand" href="/" prefetch={false}>
                 <span className="mark">RS</span>
                 <span className="brand-name">Rajat Srivastav</span>
               </Link>
