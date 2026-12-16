@@ -49,7 +49,7 @@
   .header { flex-wrap: wrap; gap: 8px; }
   .status { order: 3; width: 100%; font-size: 11px; }
   .footer span:last-child { display: none; }
-  .tabs { gap: 18px; }
+  .tabs { gap: 12px; font-size: 12px; flex-wrap: wrap; }
   .footer { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 .loading {

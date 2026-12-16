@@ -1,3 +1,4 @@
+import { pair } from "./pair.js";
 import {views} from "./views.js";
 import * as login from './login.js';
 import * as verify from './verify.js';
@@ -26,6 +27,7 @@ export default {
       response.headers.set("Cross-Origin-Embedder-Policy", "require-corp");
       return response;
     }
+    if (path.startsWith("/api/pair/")) return pair(request, env);
     if(path==="/api/views")return views(request,env);
     if(path.startsWith('/api/')){
       const id=path.match(/^\/api\/posts\/([a-zA-Z0-9_-]+)$/)?.[1];

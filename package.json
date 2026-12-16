@@ -26,6 +26,7 @@
     "motion": "^15.0.2",
     "next": "16.4.6",
     "parse5": "^8.0.1",
+    "qrcode.react": "^4.2.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-markdown": "^10.1.0",

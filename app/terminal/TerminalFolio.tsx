@@ -234,6 +234,7 @@ export default function TerminalFolio() {
       <nav className={styles.tabs} aria-label="Terminal sessions">
         {sessions.map(name => <button key={name} aria-pressed={active === name}
           onClick={() => select.current(name)}>{name}</button>)}
+        <a href="/share/" style={{ color: "var(--signal-ink)", marginLeft: "auto" }}>Share files ↗</a>
       </nav>
       {status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
       <div className={styles.screen} ref={panels} aria-label={active + " terminal"} />
