@@ -1,0 +1,13 @@
+.share { padding: 20px clamp(12px, 2vw, 28px); color: var(--term-fg); font: 15px/1.6 var(--mono); }
+.top { color: #ff856b; margin-bottom: 20px; }
+.top span { color: #97bfff; }
+.panel { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.panel h2 { font: 600 1.1em var(--mono); color: var(--term-fg); overflow-wrap: anywhere; max-width: 100%; }
+.share p { color: #bdb9b3; font: inherit; max-width: 65ch; }
+.panel button, .primary { position: relative; cursor: pointer; font: inherit; padding: 8px 14px; border-radius: 4px; border: 1px solid #625f59; background: transparent; color: inherit; }
+.panel .primary { background: var(--term-fg); color: var(--term-bg); overflow: hidden; text-decoration: none; }
+.primary input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.primary:focus-within { outline: 2px solid var(--signal); outline-offset: 4px; }
+.panel svg { max-width: 100%; height: auto; }
+.panel progress { width: min(100%, 480px); accent-color: var(--signal); }
+.connected { color: #8ace9c; }

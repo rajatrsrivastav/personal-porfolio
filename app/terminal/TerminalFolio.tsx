@@ -6,6 +6,7 @@ import { education, email, experience, github, linkedin, resumeUrl, skills } fro
 import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
 import type { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
+import TransferPanel from "./sharing/TransferPanel";
 import styles from "./terminal.module.css";
 
 const routes = {
@@ -22,50 +23,38 @@ const commands: Record<string, string> = {
   education: education.map(item => item.join(" · ")).join("\n"),
   contact: [email, github, linkedin].join("\n"),
   resume: resumeUrl,
-  termrent: "Select Termrent above to run the CLI.",
-  help: "about · work · projects · skills · education · contact · resume · termrent\nls · clear · open <page>\nSelect Termrent above to launch the CLI. Use ↑ and ↓ to recall commands.",
+  help: "about · work · projects · skills · education · contact · resume\nshare · termrent · open <page> · pages\nTry pwd, ls, node -v or projects | head -n 2",
 };
 
 const folioPackage = JSON.stringify({
   name: "rajat-terminal-folio",
   private: true,
-  scripts: { start: "node folio.mjs", termrent: "termrent --port 3000 --no-qr" },
+  scripts: { start: "node folio.mjs help", termrent: "termrent --port 3000 --no-qr" },
   dependencies: { termrent: "1.1.0" },
 });
 
-const folioScript = `import { createInterface } from "node:readline";
-import { stdin, stdout } from "node:process";
-
+const folioScript = `
 const commands = ${JSON.stringify(commands)};
 const pages = ${JSON.stringify(Object.fromEntries(
   Object.entries(routes).map(([name, path]) => [name, new URL(path, "https://rajatsrivastav.dev").href]),
 ))};
-const terminal = createInterface({ input: stdin, output: stdout, prompt: "rajat@portfolio $ " });
+const [command, page] = process.argv.slice(2);
+if (command === "pages") console.log(Object.keys(pages).join("  "));
+else if (command === "open") console.log(Object.hasOwn(pages, page) ? pages[page] : "Type pages to list available pages.");
+else if (command === "share" || command === "termrent") {
+  const panel = page === "--webrtc" ? "share" : command;
+  process.stdout.write("\\x1b]777;" + panel + "\\x07");
+} else if (Object.hasOwn(commands, command)) console.log(commands[command]);
+`;
 
-console.log("Rajat Srivastav · Terminal portfolio");
-console.log("Type help to explore. Type exit for the shell.");
-terminal.prompt();
-terminal.on("line", line => {
-  const command = line.trim();
-  if (command === "exit") {
-    terminal.close();
-    return;
-  }
-  if (command === "clear") console.clear();
-  else if (command === "help") console.log("about · work · projects · skills · education · contact · resume · termrent · ls · open <page> · clear · exit");
-  else if (command === "ls") console.log(Object.keys(pages).join("  "));
-  else if (command.startsWith("open ") && Object.hasOwn(pages, command.slice(5).trim())) {
-    console.log(pages[command.slice(5).trim()]);
-  }
-  else if (command === "termrent" || command === "run termrent") {
-    terminal.close();
-    process.exitCode = 42;
-    return;
-  }
-  else if (Object.hasOwn(commands, command)) console.log(commands[command]);
-  else if (command) console.log("Unknown command. Type help for available commands.");
-  terminal.prompt();
-});
+// Each command runs as a Node executable inside the browser filesystem.
+const installCommands = `
+const fs = require("node:fs");
+fs.mkdirSync(".folio", { recursive: true });
+for (const name of ${JSON.stringify([...Object.keys(commands), "open", "pages", "share", "termrent"])}) {
+  const script = "#!/usr/bin/env node" + String.fromCharCode(10) + "process.argv.splice(2, 0, " + JSON.stringify(name) + "); import('../folio.mjs');";
+  fs.writeFileSync(".folio/" + name, script, { mode: 0o755 });
+}
 `;
 
 const sessions = ["Portfolio", "Shell", "Termrent"] as const;
@@ -75,6 +64,7 @@ export default function TerminalFolio() {
   const root = useRef<HTMLElement>(null);
   const panels = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Session>("Portfolio");
+  const [sharing, setSharing] = useState(false);
   const [status, setStatus] = useState("Starting Node.js…");
   const [error, setError] = useState("");
   const [canExpand, setCanExpand] = useState(false);
@@ -86,7 +76,9 @@ export default function TerminalFolio() {
     const host = panels.current!;
     let disposed = false;
     let runtime: WebContainer | undefined;
-    let current: Session = new URLSearchParams(location.search).get("session") === "termrent"
+    const initial = new URLSearchParams(location.search).get("session");
+    setSharing(initial === "share");
+    let current: Session = initial === "termrent"
       ? "Termrent" : "Portfolio";
     setActive(current);
     const terminals = new Map<Session, Terminal>();
@@ -94,6 +86,12 @@ export default function TerminalFolio() {
     let resize = () => {};
     const updateFullscreen = () => setFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", updateFullscreen);
+    const viewport = window.visualViewport;
+    const sizeWorkspace = () => {
+      if (viewport && root.current) root.current.style.height = viewport.height + "px";
+    };
+    sizeWorkspace();
+    viewport?.addEventListener("resize", sizeWorkspace);
     const timeout = window.setTimeout(() => {
       if (!disposed) setError("Startup is taking longer than expected. Check WebContainer access in your browser.");
     }, 45000);
@@ -113,6 +111,9 @@ export default function TerminalFolio() {
         "folio.mjs": { file: { contents: folioScript } },
       });
       if (disposed) return;
+      const setup = await vm.spawn("node", ["-e", installCommands]);
+      if (await setup.exit !== 0) throw Error("Command installation failed");
+      if (disposed) return;
       window.clearTimeout(timeout);
       setError("");
       const fits = new Map<Session, InstanceType<typeof FitAddon>>();
@@ -122,14 +123,17 @@ export default function TerminalFolio() {
       resize = () => {
         const term = terminals.get(current);
         if (!term || !host.clientWidth || !host.clientHeight) return;
-        term.options.fontSize = host.clientWidth < 600 ? 13 : 16;
+        term.options.fontSize = host.clientWidth < 600 ? 13 : 15;
         fits.get(current)?.fit();
         processes.get(current)?.resize(dimensions(term));
       };
       observer.observe(host);
 
       async function run(name: Session, term: Terminal, program: string, args: string[]) {
-        const proc = await vm.spawn(program, args, { terminal: dimensions(term) });
+        const proc = await vm.spawn(program, args, {
+          terminal: dimensions(term),
+          env: program === "jsh" ? { PATH: vm.workdir + "/.folio:/bin:/usr/bin:/usr/local/bin" } : undefined,
+        });
         if (disposed) return;
         processes.set(name, proc);
         const input = proc.input.getWriter();
@@ -155,14 +159,8 @@ export default function TerminalFolio() {
           if (code === 0) await run(name, term, "npm", ["run", "termrent"]);
           else term.writeln("Install failed. Retry with npm install && npm run termrent");
         } else if (name === "Portfolio") {
-          const code = await run(name, term, "node", ["folio.mjs"]);
-          if (disposed) return;
-          if (code === 42) {
-            show("Termrent");
-            return;
-          }
-          show("Shell");
-          return;
+          term.writeln("\x1b[1;38;2;255;120;92mRajat Srivastav\x1b[0m  ·  Terminal portfolio");
+          term.writeln("Type help for commands, projects for work or share to pair devices.\r\n");
         }
         if (!disposed) await run(name, term, "jsh", []);
       }
@@ -175,13 +173,20 @@ export default function TerminalFolio() {
         let term = terminals.get(name);
         if (!term) {
           term = new Terminal({
-            cursorBlink: true, lineHeight: 1.3, fontFamily: getComputedStyle(host).fontFamily,
+            cursorBlink: true, lineHeight: 1.12, fontFamily: getComputedStyle(host).fontFamily,
             theme: { background: colors.backgroundColor, foreground: "#ece9e2", cursor: "#ff765d",
               selectionBackground: "#754333", green: "#8ace9c", blue: "#97bfff" },
           });
           const fit = new FitAddon();
           term.loadAddon(fit);
           term.open(host);
+          term.parser.registerOscHandler(777, action => {
+            if (name !== current) return false;
+            if (action === "share") setSharing(true);
+            else if (action === "termrent") show("Termrent");
+            else return false;
+            return true;
+          });
           terminals.set(name, term);
           fits.set(name, fit);
           resize();
@@ -195,11 +200,16 @@ export default function TerminalFolio() {
             session.dispose();
             terminals.delete(name);
             fits.delete(name);
-            if (!failed && current === name) show("Portfolio");
+            if (!failed && current === name) show(name === "Portfolio" ? "Shell" : "Portfolio");
           });
         }
         resize();
-        term.focus();
+        requestAnimationFrame(() => {
+          if (!disposed && name === current && host.clientHeight) {
+            resize();
+            term.focus();
+          }
+        });
       }
       select.current = show;
       show(current);
@@ -212,6 +222,7 @@ export default function TerminalFolio() {
     return () => {
       disposed = true;
       window.clearTimeout(timeout);
+      viewport?.removeEventListener("resize", sizeWorkspace);
       observer.disconnect();
       document.removeEventListener("fullscreenchange", updateFullscreen);
       terminals.forEach(term => term.dispose());
@@ -225,26 +236,29 @@ export default function TerminalFolio() {
         {/* A document navigation leaves the isolated browser context. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className="brand"><span className="mark">RS</span>Rajat Srivastav</a>
-        <span className={styles.status} role="status">{error ? "Disconnected" : status}</span>
+        <span className={styles.status} role="status">{sharing ? "WebRTC" : error ? "Disconnected" : status}</span>
         {canExpand && <button className="cmd" onClick={() => {
           if (document.fullscreenElement) void document.exitFullscreen();
           else void root.current?.requestFullscreen?.().catch(() => {});
         }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>}
       </header>
       <nav className={styles.tabs} aria-label="Terminal sessions">
-        {sessions.map(name => <button key={name} aria-pressed={active === name}
-          onClick={() => select.current(name)}>{name}</button>)}
-        <a href="/share/" style={{ color: "var(--signal-ink)", marginLeft: "auto" }}>Share files ↗</a>
+        {sessions.map(name => <button key={name} aria-pressed={!sharing && active === name}
+          onClick={() => { setSharing(false); select.current(name); }}>{name}</button>)}
+        <button aria-pressed={sharing} onClick={() => setSharing(true)}>Transfer</button>
       </nav>
-      {status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
-      <div className={styles.screen} ref={panels} aria-label={active + " terminal"} />
-      {error && <div className={styles.error} role="alert">{error}
+      {!sharing && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
+      <div hidden={sharing} className={styles.screen}>
+        <div className={styles.viewport} ref={panels} aria-label={active + " terminal"} />
+      </div>
+      <div hidden={!sharing} className={styles.transfer}><TransferPanel /></div>
+      {!sharing && error && <div className={styles.error} role="alert">{error}
         <button className="cmd" onClick={() => location.reload()}>Restart</button>
       </div>}
       <footer className={styles.footer}>
-        <span>{active === "Portfolio" ? "help · projects · skills · contact · exit" :
+        <span>{sharing ? "Tab · Move    Enter · Select" : active === "Portfolio" ? "help · projects · skills · share · termrent" :
           active === "Shell" ? "Try node -v or npm start" : "↑ ↓ Choose · Enter Select · q Quit"}</span>
-        <span>Browser sandbox · WebContainers</span>
+        <span>{sharing ? "Device to device · WebRTC" : "Browser sandbox · WebContainers"}</span>
       </footer>
     </main>
   );

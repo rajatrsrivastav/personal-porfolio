@@ -16,7 +16,7 @@ function Download({ blob, name }: { blob: Blob; name: string }) {
   return url && <a className={styles.primary} href={url} download={name}>Save file</a>;
 }
 
-export default function Share() {
+export default function TransferPanel() {
   const controller = useRef<AbortController | null>(null);
   const session = useRef<ReturnType<typeof transfers> | null>(null);
   const [invite, setInvite] = useState<string | null>(null);
@@ -48,7 +48,7 @@ export default function Share() {
     const fail = (reason: string) => { if (!abort.signal.aborted) stop(reason); };
     setPhase("starting");
     setMessage("");
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(history.state, "", location.pathname + location.search);
     void connect(invite, abort.signal, url => {
       setLink(url);
       setPhase("pairing");
@@ -61,9 +61,8 @@ export default function Share() {
   }
 
   return (
-    <main id="main-content" className={styles.share}>
-      <div className={styles.top}><span>Termrent / WebRTC</span><a href="/terminal/?session=termrent">Open CLI ↗</a></div>
-      <h1>Share files<span>.</span></h1>
+    <div className={styles.share}>
+      <div className={styles.top}>❯ termrent <span>--webrtc</span></div>
       <section className={styles.panel} aria-live="polite">
         {phase === "idle" && transfer.stage === "received" && <>
           <h2>{transfer.file.name}</h2>
@@ -74,7 +73,7 @@ export default function Share() {
         {phase === "idle" && transfer.stage !== "received" && <>
           <h2>{invite ? "Join this device?" : "Pair two devices"}</h2>
           <p>{invite ? "Join only if you trust the person who shared this code. Pairing opens a direct connection and can reveal your network address." :
-            "Open this page on one device, then scan its code with the other device’s camera. Same Wi-Fi works best."}</p>
+            "Create a code here. Scan it with your phone on the same Wi-Fi."}</p>
           {message && <strong>{message}</strong>}
           <button className={styles.primary} disabled={invite === null} onClick={start}>{invite === null ? "Loading…" : invite ? "Join device" : "Create QR code"}</button>
         </>}
@@ -121,6 +120,6 @@ export default function Share() {
         {phase !== "idle" && <button onClick={() => stop("Session ended.")}>{phase === "connected" ? "Disconnect" : "Cancel"}</button>}
       </section>
       <p>Up to 100 MiB per file. Files travel directly between browsers over encrypted WebRTC. Keep both tabs open until you save the file.</p>
-    </main>
+    </div>
   );
 }

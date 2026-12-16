@@ -212,7 +212,7 @@ export default async function Page() {
                 <ExtLink href="https://github.com/rajatrsrivastav/termrent">GitHub</ExtLink>
                 <ExtLink href="https://www.npmjs.com/package/termrent">npm</ExtLink>
                 <Link href="/work/termrent">Case study</Link>
-                <Link href="/share/">Share files</Link>
+                <a href="/terminal/?session=share">Share files</a>
               </div>
             </div>
             <div className="demo">
