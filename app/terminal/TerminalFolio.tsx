@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { education, email, experience, github, linkedin, resumeUrl, skills } from "../../content/site";
 
@@ -204,12 +205,10 @@ export default function TerminalFolio() {
           });
         }
         resize();
-        requestAnimationFrame(() => {
-          if (!disposed && name === current && host.clientHeight) {
-            resize();
-            term.focus();
-          }
-        });
+        if (host.clientHeight) {
+          resize();
+          term.focus();
+        }
       }
       select.current = show;
       show(current);
@@ -244,7 +243,11 @@ export default function TerminalFolio() {
       </header>
       <nav className={styles.tabs} aria-label="Terminal sessions">
         {sessions.map(name => <button key={name} aria-pressed={!sharing && active === name}
-          onClick={() => { setSharing(false); select.current(name); }}>{name}</button>)}
+          onClick={() => {
+            // Reveal the viewport before fitting and focusing the terminal.
+            if (sharing) flushSync(() => setSharing(false));
+            select.current(name);
+          }}>{name}</button>)}
         <button aria-pressed={sharing} onClick={() => setSharing(true)}>Transfer</button>
       </nav>
       {!sharing && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
