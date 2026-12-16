@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { connect } from "./connect";
-import { transfers, type Transfer } from "./transfer";
+import type { MenuAction } from "../browserMenu";
+import { limit, transfers, type Transfer } from "./transfer";
 import styles from "./share.module.css";
 
 function Download({ blob, name }: { blob: Blob; name: string }) {
@@ -16,7 +17,19 @@ function Download({ blob, name }: { blob: Blob; name: string }) {
   return url && <a className={styles.primary} href={url} download={name}>Save file</a>;
 }
 
-export default function TransferPanel() {
+export type TransferControls = { choose: (action: MenuAction) => void };
+
+type Props = {
+  ref: Ref<TransferControls>;
+  visible: boolean;
+  reveal: () => void;
+  back: () => void;
+};
+
+export default function TransferPanel({ ref, visible, reveal, back }: Props) {
+  const picker = useRef<HTMLInputElement>(null);
+  const [pending, setPending] = useState<File | null>(null);
+  const [warning, setWarning] = useState("");
   const controller = useRef<AbortController | null>(null);
   const session = useRef<ReturnType<typeof transfers> | null>(null);
   const [invite, setInvite] = useState<string | null>(null);
@@ -30,7 +43,40 @@ export default function TransferPanel() {
     return () => controller.current?.abort();
   }, []);
 
+  useEffect(() => {
+    if (!visible) return;
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") back();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [visible, back]);
+
+  useImperativeHandle(ref, () => ({
+    choose(action) {
+      if (action === "send" && transfer.stage === "idle") {
+        picker.current?.click();
+        return;
+      }
+      reveal();
+      if (phase === "idle" && !invite && transfer.stage === "idle") start();
+    },
+  }));
+
+  function chooseFile(file: File) {
+    reveal();
+    if (file.size > limit) {
+      setWarning("Choose a file up to 100 MiB.");
+      return;
+    }
+    setWarning("");
+    setPending(file);
+    if (phase === "idle" && !invite) start();
+  }
+
   function stop(reason: string) {
+    setPending(null);
+    setWarning("");
     controller.current?.abort();
     controller.current = null;
     session.current = null;
@@ -43,6 +89,7 @@ export default function TransferPanel() {
   }
 
   function start() {
+    if (controller.current) return;
     const abort = new AbortController();
     controller.current = abort;
     const fail = (reason: string) => { if (!abort.signal.aborted) stop(reason); };
@@ -53,7 +100,11 @@ export default function TransferPanel() {
       setLink(url);
       setPhase("pairing");
     }, () => setPhase("starting"), channel => {
-      session.current = transfers(channel, value => { if (!abort.signal.aborted) setTransfer(value); }, () => fail("Transfer interrupted. Please reconnect."));
+      session.current = transfers(channel, value => {
+        if (abort.signal.aborted) return;
+        setTransfer(value);
+        if (value.stage === "offer" || value.stage === "received") reveal();
+      }, () => fail("Transfer interrupted. Please reconnect."));
       setPhase("connected");
       setLink("");
     }, fail).catch(error => fail(error instanceof Error && error.constructor === Error
@@ -62,8 +113,25 @@ export default function TransferPanel() {
 
   return (
     <div className={styles.share}>
-      <div className={styles.top}>❯ termrent <span>--webrtc</span></div>
+      <div className={styles.top}>termrent <span>· {phase === "connected" ? "Connected" : "Connect a phone"}</span>
+        <button type="button" onClick={back}>Esc · Menu</button>
+      </div>
+      <input hidden ref={picker} type="file" aria-label="Choose a local file" onChange={event => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (file) chooseFile(file);
+      }} />
       <section className={styles.panel} aria-live="polite">
+        {warning && <strong role="alert">{warning}</strong>}
+        {pending && transfer.stage === "idle" && <>
+          <h2>{pending.name}</h2>
+          <p>{pending.size.toLocaleString("en-US")} bytes · Selected on this device</p>
+          {phase === "connected" && <button className={styles.primary} onClick={() => {
+            session.current?.offer(pending);
+            setPending(null);
+          }}>Send file</button>}
+          <button onClick={() => setPending(null)}>Remove file</button>
+        </>}
         {phase === "idle" && transfer.stage === "received" && <>
           <h2>{transfer.file.name}</h2>
           <p>Disconnected. Your file is ready to save.</p>
@@ -90,15 +158,10 @@ export default function TransferPanel() {
         {phase === "connected" && <>
           <strong className={styles.connected}>● Connected</strong>
           {transfer.stage === "idle" ? <>
-            <h2>Choose a file to send</h2>
-            <p>{transfer.note || "Either device can send. The receiver approves each file."}</p>
-            <label className={styles.primary}>Choose file
-              <input type="file" onChange={event => {
-                const file = event.target.files?.[0];
-                if (file) session.current?.offer(file);
-                event.target.value = "";
-              }} />
-            </label>
+            {!pending && <>
+              <p>{transfer.note || "Either device can send. The receiver approves each file."}</p>
+              <button className={styles.primary} onClick={() => picker.current?.click()}>Send a file</button>
+            </>}
           </> : <>
             <h2>{transfer.file.name}</h2>
             <p>{transfer.file.size.toLocaleString("en-US")} bytes</p>

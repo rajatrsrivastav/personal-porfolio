@@ -7,7 +7,8 @@ import { education, email, experience, github, linkedin, resumeUrl, skills } fro
 import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
 import type { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
-import TransferPanel from "./sharing/TransferPanel";
+import { browserMenu } from "./browserMenu";
+import TransferPanel, { type TransferControls } from "./sharing/TransferPanel";
 import styles from "./terminal.module.css";
 
 const routes = {
@@ -66,6 +67,9 @@ export default function TerminalFolio() {
   const panels = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Session>("Portfolio");
   const [sharing, setSharing] = useState(false);
+  const controls = useRef<TransferControls>(null);
+  const [origin, setOrigin] = useState<Session>("Termrent");
+  const inTransfer = sharing && active === origin;
   const [status, setStatus] = useState("Starting Node.js…");
   const [error, setError] = useState("");
   const [canExpand, setCanExpand] = useState(false);
@@ -78,8 +82,8 @@ export default function TerminalFolio() {
     let disposed = false;
     let runtime: WebContainer | undefined;
     const initial = new URLSearchParams(location.search).get("session");
-    setSharing(initial === "share");
-    let current: Session = initial === "termrent"
+    setSharing(initial === "share" || !!location.hash);
+    let current: Session = initial === "termrent" || initial === "share" || !!location.hash
       ? "Termrent" : "Portfolio";
     setActive(current);
     const terminals = new Map<Session, Terminal>();
@@ -138,7 +142,15 @@ export default function TerminalFolio() {
         if (disposed) return;
         processes.set(name, proc);
         const input = proc.input.getWriter();
-        const listener = term.onData(data => { void input.write(data).catch(() => {}); });
+        const menu = program === "jsh" || (program === "npm" && args[0] === "run")
+          ? browserMenu(term, action => {
+              setOrigin(name);
+              controls.current?.choose(action);
+            })
+          : undefined;
+        const listener = term.onData(data => {
+          if (!menu?.handle(data)) void input.write(data).catch(() => {});
+        });
         const output = proc.output.pipeTo(new WritableStream({
           write(data) { if (!disposed) term.write(data); },
         }));
@@ -147,6 +159,7 @@ export default function TerminalFolio() {
           return code;
         } finally {
           processes.delete(name);
+          menu?.dispose();
           listener.dispose();
           input.releaseLock();
         }
@@ -183,8 +196,11 @@ export default function TerminalFolio() {
           term.open(host);
           term.parser.registerOscHandler(777, action => {
             if (name !== current) return false;
-            if (action === "share") setSharing(true);
-            else if (action === "termrent") show("Termrent");
+            if (action === "share") {
+              setOrigin("Termrent");
+              show("Termrent");
+              controls.current?.choose("pair");
+            } else if (action === "termrent") show("Termrent");
             else return false;
             return true;
           });
@@ -229,39 +245,45 @@ export default function TerminalFolio() {
     };
   }, []);
 
+  function backToMenu() {
+    flushSync(() => setSharing(false));
+    select.current(origin);
+  }
+
   return (
     <main id="main-content" className={styles.workspace} ref={root}>
       <header className={styles.header}>
         {/* A document navigation leaves the isolated browser context. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className="brand"><span className="mark">RS</span>Rajat Srivastav</a>
-        <span className={styles.status} role="status">{sharing ? "WebRTC" : error ? "Disconnected" : status}</span>
+        <span className={styles.status} role="status">{inTransfer ? "WebRTC" : error ? "Disconnected" : status}</span>
         {canExpand && <button className="cmd" onClick={() => {
           if (document.fullscreenElement) void document.exitFullscreen();
           else void root.current?.requestFullscreen?.().catch(() => {});
         }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>}
       </header>
       <nav className={styles.tabs} aria-label="Terminal sessions">
-        {sessions.map(name => <button key={name} aria-pressed={!sharing && active === name}
+        {sessions.map(name => <button key={name} aria-pressed={active === name}
           onClick={() => {
             // Reveal the viewport before fitting and focusing the terminal.
-            if (sharing) flushSync(() => setSharing(false));
+            if (name === origin && inTransfer) return backToMenu();
             select.current(name);
           }}>{name}</button>)}
-        <button aria-pressed={sharing} onClick={() => setSharing(true)}>Transfer</button>
       </nav>
-      {!sharing && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
-      <div hidden={sharing} className={styles.screen}>
+      {!inTransfer && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
+      <div hidden={inTransfer} className={styles.screen}>
         <div className={styles.viewport} ref={panels} aria-label={active + " terminal"} />
       </div>
-      <div hidden={!sharing} className={styles.transfer}><TransferPanel /></div>
-      {!sharing && error && <div className={styles.error} role="alert">{error}
+      <div hidden={!inTransfer} className={styles.transfer}>
+        <TransferPanel ref={controls} visible={inTransfer} reveal={() => setSharing(true)} back={backToMenu} />
+      </div>
+      {!inTransfer && error && <div className={styles.error} role="alert">{error}
         <button className="cmd" onClick={() => location.reload()}>Restart</button>
       </div>}
       <footer className={styles.footer}>
-        <span>{sharing ? "Tab · Move    Enter · Select" : active === "Portfolio" ? "help · projects · skills · share · termrent" :
-          active === "Shell" ? "Try node -v or npm start" : "↑ ↓ Choose · Enter Select · q Quit"}</span>
-        <span>{sharing ? "Device to device · WebRTC" : "Browser sandbox · WebContainers"}</span>
+        <span>{inTransfer ? "Esc · Menu    Tab · Move    Enter · Select" : active === "Portfolio" ? "help · projects · skills · share · termrent" :
+          active === "Shell" ? "Try node -v or npm start" : "↑ ↓ Choose · Enter Select · 1 Send · 3 Pair · q Quit"}</span>
+        <span>{inTransfer ? "Device to device · WebRTC" : "Browser sandbox · WebContainers"}</span>
       </footer>
     </main>
   );

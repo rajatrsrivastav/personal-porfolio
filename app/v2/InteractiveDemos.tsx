@@ -10,8 +10,7 @@ import { termrentCommands } from "../../content/termrent-replay";
 function TermRentSandbox() {
   return (
     <div className="sandbox-launch">
-      <a className="cmd" href="/terminal/?session=share">Share files with QR →</a>
-      <a href="/terminal/?session=termrent">Try the CLI</a>
+      <a className="cmd" href="/terminal/?session=termrent">Run Termrent →</a>
       <a href="/terminal/">Open terminal portfolio</a>
     </div>
   );

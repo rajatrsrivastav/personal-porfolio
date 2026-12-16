@@ -85,7 +85,7 @@ export async function connect(
   } else {
     watch(peer.createDataChannel("termrent"));
     await publish("offer");
-    showCode(location.origin + "/terminal/?session=share#" + secret);
+    showCode(location.origin + "/terminal/?session=termrent#" + secret);
     const expires = Date.now() + 120000;
     while (true) {
       await new Promise(resolve => setTimeout(resolve, 2000));

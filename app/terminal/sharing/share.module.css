@@ -11,3 +11,4 @@
 .panel svg { max-width: 100%; height: auto; }
 .panel progress { width: min(100%, 480px); accent-color: var(--signal); }
 .connected { color: #8ace9c; }
+.top button { margin-left: 16px; background: transparent; color: var(--term-fg); border: 1px solid #625f59; border-radius: 4px; font: inherit; padding: 4px 10px; cursor: pointer; }
