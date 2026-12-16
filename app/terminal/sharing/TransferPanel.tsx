@@ -113,7 +113,7 @@ export default function TransferPanel({ ref, visible, reveal, back }: Props) {
 
   return (
     <div className={styles.share}>
-      <div className={styles.top}>termrent <span>· {phase === "connected" ? "Connected" : "Connect a phone"}</span>
+      <div className={styles.top}>Termrent <span>/ {phase === "connected" ? "File transfer" : "Pair devices"}</span>
         <button type="button" onClick={back}>Esc · Menu</button>
       </div>
       <input hidden ref={picker} type="file" aria-label="Choose a local file" onChange={event => {
@@ -148,8 +148,8 @@ export default function TransferPanel({ ref, visible, reveal, back }: Props) {
         {phase === "starting" && <h2>Connecting…</h2>}
         {phase === "pairing" && <>
           <QRCodeSVG value={link} size={224} marginSize={4} title="Pair another device" />
-          <h2>Scan to connect</h2>
-          <p>Keep this tab open. The first device to join can send and receive files. This private link expires in two minutes.</p>
+          <h2>Scan with your phone</h2>
+          <p>The first device to join can send and receive files. This private link expires in two minutes.</p>
           <button className={styles.primary} onClick={async () => {
             try { await navigator.clipboard.writeText(link); setCopied(true); }
             catch { window.prompt("Copy this private link", link); }

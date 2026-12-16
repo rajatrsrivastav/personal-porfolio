@@ -1,14 +1,46 @@
-.share { padding: 20px clamp(12px, 2vw, 28px); color: var(--term-fg); font: 15px/1.6 var(--mono); }
-.top { color: #ff856b; margin-bottom: 20px; }
-.top span { color: #97bfff; }
-.panel { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-.panel h2 { font: 600 1.1em var(--mono); color: var(--term-fg); overflow-wrap: anywhere; max-width: 100%; }
-.share p { color: #bdb9b3; font: inherit; max-width: 65ch; }
-.panel button, .primary { position: relative; cursor: pointer; font: inherit; padding: 8px 14px; border-radius: 4px; border: 1px solid #625f59; background: transparent; color: inherit; }
-.panel .primary { background: var(--term-fg); color: var(--term-bg); overflow: hidden; text-decoration: none; }
-.primary input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
-.primary:focus-within { outline: 2px solid var(--signal); outline-offset: 4px; }
-.panel svg { max-width: 100%; height: auto; }
-.panel progress { width: min(100%, 480px); accent-color: var(--signal); }
-.connected { color: #8ace9c; }
-.top button { margin-left: 16px; background: transparent; color: var(--term-fg); border: 1px solid #625f59; border-radius: 4px; font: inherit; padding: 4px 10px; cursor: pointer; }
+.share {
+  max-width: 780px;
+  margin: auto;
+  padding: clamp(18px, 4vh, 44px) var(--inset);
+  color: var(--term-fg);
+  font: 15px/1.6 var(--sans);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--coral);
+  font: 14px var(--mono);
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 14px;
+}
+.top span { color: var(--muted); }
+.share button, .primary {
+  font: 500 14px var(--sans);
+  padding: 11px 18px;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+  background: #ffffff07;
+  color: inherit;
+}
+.top button { margin-left: auto; padding: 8px 12px; color: var(--term-fg); font-size: 12px; }
+.panel {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: clamp(20px, 4vh, 44px);
+}
+.panel h2 { font: 500 clamp(22px, 4vw, 32px)/1.2 var(--sans); letter-spacing: -.04em; overflow-wrap: anywhere; max-width: 100%; }
+.share p { color: #c5c5d0; max-width: 50ch; }
+.share > p { border-top: 1px solid var(--edge); padding-top: 18px; font-size: 13px; color: var(--muted); max-width: none; }
+.panel .primary { background: var(--coral); color: #180d09; text-decoration: none; border-color: transparent; }
+.share button:hover, .primary:hover { border-color: var(--coral); filter: brightness(1.1); }
+.panel svg { max-width: 100%; height: auto; border-radius: 10px; margin-block: 8px; box-shadow: 0 0 50px #ff906c18; }
+.panel progress { width: min(100%, 480px); accent-color: var(--coral); }
+.connected { font: 13px var(--mono); color: #8ace9c; }
+@media(max-width: 420px) {
+  .top { font-size: 12px; gap: 6px; }
+  .top button { padding-inline: 8px; }
+}

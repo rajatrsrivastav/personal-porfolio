@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, ArrowUpRight, ChevronsUpDown, CornerDownLeft, FolderGit2, HelpCircle, Maximize2, Minimize2, Send, SquareTerminal, UserRound, Wrench, Mail } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { education, email, experience, github, linkedin, resumeUrl, skills } from "../../content/site";
@@ -60,9 +61,18 @@ for (const name of ${JSON.stringify([...Object.keys(commands), "open", "pages", 
 `;
 
 const sessions = ["Portfolio", "Shell", "Termrent"] as const;
+const sessionIcons = { Portfolio: UserRound, Shell: SquareTerminal, Termrent: Send };
+const shortcuts = [
+  ["about", UserRound], ["projects", FolderGit2], ["skills", Wrench],
+  ["contact", Mail], ["help", HelpCircle],
+] as const;
+
 type Session = typeof sessions[number];
 
 export default function TerminalFolio() {
+  const [welcome, setWelcome] = useState(true);
+  const runShortcut = useRef<(command: string) => void>(() => {});
+  const [promptReady, setPromptReady] = useState(false);
   const root = useRef<HTMLElement>(null);
   const panels = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<Session>("Portfolio");
@@ -148,7 +158,16 @@ export default function TerminalFolio() {
               controls.current?.choose(action);
             })
           : undefined;
+        if (name === "Portfolio" && program === "jsh") {
+          runShortcut.current = command => {
+            term.focus();
+            if (term.buffer.active.type === "alternate") return;
+            term.input("\x15" + command + "\r", true);
+          };
+          setPromptReady(true);
+        }
         const listener = term.onData(data => {
+          if (name === "Portfolio" && data.includes("\r")) setWelcome(false);
           if (!menu?.handle(data)) void input.write(data).catch(() => {});
         });
         const output = proc.output.pipeTo(new WritableStream({
@@ -159,6 +178,7 @@ export default function TerminalFolio() {
           return code;
         } finally {
           processes.delete(name);
+          if (name === "Portfolio" && !disposed) setPromptReady(false);
           menu?.dispose();
           listener.dispose();
           input.releaseLock();
@@ -172,9 +192,6 @@ export default function TerminalFolio() {
           if (disposed) return;
           if (code === 0) await run(name, term, "npm", ["run", "termrent"]);
           else term.writeln("Install failed. Retry with npm install && npm run termrent");
-        } else if (name === "Portfolio") {
-          term.writeln("\x1b[1;38;2;255;120;92mRajat Srivastav\x1b[0m  ·  Terminal portfolio");
-          term.writeln("Type help for commands, projects for work or share to pair devices.\r\n");
         }
         if (!disposed) await run(name, term, "jsh", []);
       }
@@ -187,9 +204,9 @@ export default function TerminalFolio() {
         let term = terminals.get(name);
         if (!term) {
           term = new Terminal({
-            cursorBlink: true, lineHeight: 1.12, fontFamily: getComputedStyle(host).fontFamily,
+            cursorBlink: true, lineHeight: 1.18, fontFamily: getComputedStyle(host).fontFamily,
             theme: { background: colors.backgroundColor, foreground: "#ece9e2", cursor: "#ff765d",
-              selectionBackground: "#754333", green: "#8ace9c", blue: "#97bfff" },
+              selectionBackground: "#754333", green: "#8ace9c", blue: "#95c8ff", magenta: "#ff9673", brightBlack: "#afa9a3" },
           });
           const fit = new FitAddon();
           term.loadAddon(fit);
@@ -220,7 +237,6 @@ export default function TerminalFolio() {
             if (!failed && current === name) show(name === "Portfolio" ? "Shell" : "Portfolio");
           });
         }
-        resize();
         if (host.clientHeight) {
           resize();
           term.focus();
@@ -255,22 +271,45 @@ export default function TerminalFolio() {
       <header className={styles.header}>
         {/* A document navigation leaves the isolated browser context. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className="brand"><span className="mark">RS</span>Rajat Srivastav</a>
-        <span className={styles.status} role="status">{inTransfer ? "WebRTC" : error ? "Disconnected" : status}</span>
-        {canExpand && <button className="cmd" onClick={() => {
-          if (document.fullscreenElement) void document.exitFullscreen();
-          else void root.current?.requestFullscreen?.().catch(() => {});
-        }}>{fullscreen ? "Exit fullscreen" : "Fullscreen"}</button>}
+        <a href="/" className={styles.brand} aria-label="Back to Rajat Srivastav’s homepage">
+          <span className={styles.monogram}>RS</span><ArrowLeft size={15} /> Website
+        </a>
+        <nav className={styles.tabs} aria-label="Terminal sessions">
+          {sessions.map(name => {
+            const Icon = sessionIcons[name];
+            return <button key={name} aria-pressed={active === name}
+              onClick={() => {
+                if (name === origin && inTransfer) return backToMenu();
+                select.current(name);
+              }}>
+              <Icon size={16} aria-hidden="true" />{name}
+            </button>;
+          })}
+        </nav>
+        <div className={styles.tools}>
+          <span className={styles.status} role="status" data-ready={inTransfer || (!error && status === "Node.js ready")}>
+            {inTransfer ? "WebRTC" : error ? "Disconnected" : status}
+          </span>
+          {canExpand && <button title={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            aria-label={fullscreen ? "Exit fullscreen" : "Fullscreen"} onClick={() => {
+              if (document.fullscreenElement) void document.exitFullscreen();
+              else void root.current?.requestFullscreen?.().catch(() => {});
+            }}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
+        </div>
       </header>
-      <nav className={styles.tabs} aria-label="Terminal sessions">
-        {sessions.map(name => <button key={name} aria-pressed={active === name}
-          onClick={() => {
-            // Reveal the viewport before fitting and focusing the terminal.
-            if (name === origin && inTransfer) return backToMenu();
-            select.current(name);
-          }}>{name}</button>)}
-      </nav>
-      {!inTransfer && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Preparing your browser sandbox…</div>}
+      <div className={styles.console}>
+        {active === "Portfolio" && !inTransfer && welcome && <section className={styles.intro}>
+          <h1>Rajat <em>Srivastav</em></h1>
+          <p>AI engineer &amp; full-stack developer</p>
+          <div className={styles.commands} aria-label="Quick commands">
+            {shortcuts.map(([command, Icon]) => (
+              <button key={command} disabled={!promptReady} onClick={() => runShortcut.current(command)}>
+                <Icon size={14} aria-hidden="true" />{command}
+              </button>
+            ))}
+          </div>
+        </section>}
+      {!inTransfer && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Starting the browser shell…</div>}
       <div hidden={inTransfer} className={styles.screen}>
         <div className={styles.viewport} ref={panels} aria-label={active + " terminal"} />
       </div>
@@ -281,10 +320,17 @@ export default function TerminalFolio() {
         <button className="cmd" onClick={() => location.reload()}>Restart</button>
       </div>}
       <footer className={styles.footer}>
-        <span>{inTransfer ? "Esc · Menu    Tab · Move    Enter · Select" : active === "Portfolio" ? "help · projects · skills · share · termrent" :
-          active === "Shell" ? "Try node -v or npm start" : "↑ ↓ Choose · Enter Select · 1 Send · 3 Pair · q Quit"}</span>
-        <span>{inTransfer ? "Device to device · WebRTC" : "Browser sandbox · WebContainers"}</span>
+        <div className={styles.keys}>
+          {inTransfer ? <><kbd>Esc</kbd> Menu <kbd>Tab</kbd> Move</> : active === "Termrent" ?
+            <><kbd>↑ ↓</kbd> Choose <kbd>Enter</kbd> Select <kbd>q</kbd> Quit</> :
+            <><kbd><ChevronsUpDown size={13} /></kbd> History <kbd>Tab</kbd> Complete <kbd><CornerDownLeft size={12} /></kbd> Run</>}
+        </div>
+        {inTransfer ? <span>WebRTC</span> : active === "Portfolio" &&
+          <button onClick={() => setWelcome(value => !value)} aria-expanded={welcome} title={welcome ? "Hide shortcuts" : "Show shortcuts"}>
+            {welcome ? "Hide shortcuts" : "Shortcuts"} <ArrowUpRight size={14} />
+          </button>}
       </footer>
+      </div>
     </main>
   );
 }
