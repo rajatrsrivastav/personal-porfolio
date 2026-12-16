@@ -1,0 +1,31 @@
+{
+  "name": "personal-porfolio-cdn",
+  "account_id": "aa4775e6a9edb85b3f94e11673c42669",
+  "main": "live.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../out",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "rajatsrivastav.dev/*",
+      "zone_name": "rajatsrivastav.dev"
+    },
+    {
+      "pattern": "www.rajatsrivastav.dev/*",
+      "zone_name": "rajatsrivastav.dev"
+    }
+  ],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "vars": {
+    "SITE_URL": "https://rajatsrivastav.dev",
+    "VERCEL": "1"
+  }
+}

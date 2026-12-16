@@ -1,0 +1,5 @@
+import Feed from "./Feed";
+export const metadata = { title: "Writing · Rajat Srivastav" };
+export default function Blog(){
+  return <main id="main-content" className="document"><h1>Writing</h1><Feed/></main>;
+}

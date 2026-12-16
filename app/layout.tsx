@@ -1,3 +1,4 @@
+import PageViews from "./PageViews";
 import { MotionProvider } from "../components/motion/Reveal";
 import ScrollRail from "../components/motion/ScrollRail";
 import Link from "next/link";
@@ -31,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="gutters">
+      <body className="gutters"><PageViews/>
         <MotionProvider>
           <ScrollRail />
           <a className="skip-link" href="#main-content">

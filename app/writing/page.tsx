@@ -1,3 +1,4 @@
+import Feed from "../blog/Feed";
 import ExtLink from "../../components/ExtLink";
 import { writing } from "../../content/writing";
 import RuleDraw from "../../components/motion/RuleDraw";
@@ -9,6 +10,7 @@ export default function Writing() {
         <h1 className="serif">Writing</h1>
         <p>Notes on things I built, broke and fixed.</p>
       </header>
+      <Feed omit={writing.map(post=>post.archive)} />
       {writing.map((post) => (
         <article className="band writing-row" key={post.url}>
           <RuleDraw />
