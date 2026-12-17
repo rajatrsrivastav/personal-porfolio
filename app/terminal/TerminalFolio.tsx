@@ -70,6 +70,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
   const [error, setError] = useState("");
   const [canExpand, setCanExpand] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const menuInput = useRef<(key: string) => void>(() => {});
   const select = useRef<(name: Session) => void>(() => {});
 
   useEffect(() => {
@@ -228,7 +229,8 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         }
         if (host.clientHeight) {
           resize();
-          term.focus();
+          if (name === "Termrent") menuInput.current = key => term?.input(key, true);
+          if (name !== "Termrent" || !matchMedia("(pointer: coarse)").matches) term.focus();
         }
       }
       select.current = show;
@@ -311,7 +313,10 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         </div>
         {inTransfer ? <span>WebRTC</span> : active === "Termrent" ?
           <div className={styles.actions}>
-            <button onClick={() => { setOrigin("Termrent"); controls.current?.choose("send"); }}>Send a file</button>
+            <button onClick={() => menuInput.current("\x1b")}>Esc · Back</button>
+            <button aria-label="Move up" onClick={() => menuInput.current("\x1b[A")}>↑</button>
+            <button aria-label="Move down" onClick={() => menuInput.current("\x1b[B")}>↓</button>
+            <button onClick={() => menuInput.current("\r")}>Select</button>
             <button onClick={() => { setOrigin("Termrent"); controls.current?.choose("pair"); }}>Pair phone</button>
           </div> : active === "Portfolio" &&
           <button onClick={() => setWelcome(value => !value)} aria-expanded={welcome} title={welcome ? "Hide shortcuts" : "Show shortcuts"}>

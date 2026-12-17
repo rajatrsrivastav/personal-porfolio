@@ -1,46 +1,65 @@
 import type { Terminal } from "@xterm/xterm";
+import styles from "./menu.module.css";
 
 export type MenuAction = "send" | "receive" | "pair";
+const labels = ["Send a file", "Receive files", "Connect a phone", "Nearby devices", "Settings"];
+const shortcuts: Record<string, MenuAction> = { "1": "send", "2": "receive", "3": "pair", f: "send", l: "pair" };
 
-// Read the pinned Termrent menu from xterm's screen buffer. Using the visible
-// selection keeps the native picker in the initiating key or pointer event.
+// The CLI paints the menu. Mirror each row's bounds to a native button so a
+// tap anywhere in the row retains user activation for the local file picker.
 export function browserMenu(term: Terminal, choose: (action: MenuAction) => void) {
-  const shortcuts: Record<string, MenuAction> = { "1": "send", "2": "receive", "3": "pair", f: "send", l: "pair" };
   const screen = term.element!.querySelector<HTMLElement>(".xterm-screen")!;
-  const bufferLine = (row: number) =>
-    term.buffer.active.getLine(term.buffer.active.viewportY + row)?.translateToString(true) ?? "";
-
-  function homeScreen() {
-    if (term.buffer.active.type !== "alternate") return;
-    const lines = Array.from({ length: term.rows }, (_, index) => bufferLine(index));
-    return lines.some(line => line.includes("What would you like to do?")) ? lines : undefined;
+  const buttons = labels.map((label, index) => {
+    const button = document.createElement("button");
+    button.className = styles.target;
+    button.type = "button";
+    button.hidden = true;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("mousedown", event => event.stopPropagation());
+    button.addEventListener("click", () => {
+      if (!matchMedia("(pointer: coarse)").matches) term.focus();
+      const key = String(index + 1);
+      if (shortcuts[key]) choose(shortcuts[key]);
+      else term.input(key, true);
+    });
+    screen.append(button);
+    return button;
+  });
+  let selected = "";
+  function sync() {
+    selected = "";
+    const buffer = term.buffer.active;
+    const lines = buffer.type === "alternate" ? Array.from({ length: term.rows }, (_, index) =>
+      buffer.getLine(buffer.viewportY + index)?.translateToString(true) ?? "") : [];
+    const styled = lines[0]?.includes("↗ termrent");
+    const home = styled || lines.some(line => line.includes("What would you like to do?"));
+    buttons.forEach((button, index) => {
+      const row = home ? lines.findIndex(line => line.includes((index + 1) + ". " + labels[index])) : -1;
+      button.hidden = row < 0;
+      if (row < 0) return;
+      if (/^[>❯]/.test(lines[row])) selected = String(index + 1);
+      let start = row, end = row + 1;
+      if (styled) {
+        while (start > 0 && !lines[start - 1].startsWith("─")) start--;
+        while (end < term.rows && !lines[end].startsWith("─")) end++;
+        if (end < term.rows) end++;
+      }
+      button.style.top = (100 * start / term.rows) + "%";
+      button.style.height = (100 * (end - start) / term.rows) + "%";
+    });
   }
-
-  function actionFor(line?: string): MenuAction | undefined {
-    if (line?.includes("1. Send a file")) return "send";
-    if (line?.includes("2. Receive files")) return "receive";
-    if (line?.includes("3. Connect a phone")) return "pair";
-  }
-
-  function click(event: MouseEvent) {
-    const bounds = screen.getBoundingClientRect();
-    const row = Math.floor((event.clientY - bounds.top) * term.rows / bounds.height);
-    const action = actionFor(homeScreen()?.[row]);
-    if (action && !term.hasSelection()) choose(action);
-  }
-  screen.addEventListener("click", click);
+  const parsed = term.onWriteParsed(sync);
   return {
     handle(data: string) {
-      if (!["\r", "1", "2", "3", "f", "l"].includes(data)) return false;
-      const lines = homeScreen();
-      if (!lines) return false;
-      const action = data === "\r"
-        ? actionFor(lines.find(line => line.startsWith(">")))
-        : shortcuts[data];
+      if (!selected) return false;
+      const action = shortcuts[data === "\r" ? selected : data];
       if (!action) return false;
       choose(action);
       return true;
     },
-    dispose() { screen.removeEventListener("click", click); },
+    dispose() {
+      parsed.dispose();
+      buttons.forEach(button => button.remove());
+    },
   };
 }

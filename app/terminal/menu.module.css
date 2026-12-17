@@ -1,0 +1,19 @@
+button.target {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button.target:focus-visible, button.target:active {
+  outline: 1px solid #ff795d;
+  outline-offset: -1px;
+  background: #ff795d12;
+}
+@media (hover: hover) {
+  button.target:hover { background: #ff795d0e; }
+}

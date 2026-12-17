@@ -13,6 +13,7 @@ export default function InlineTermrent() {
   const card = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const controls = useRef<TransferControls>(null);
+  const back = useRef<() => void>(() => {});
   const focus = useRef<() => void>(() => {});
   const [sharing, setSharing] = useState(false);
   const [run, setRun] = useState(0);
@@ -65,8 +66,10 @@ export default function InlineTermrent() {
         if (element?.clientWidth) { fit.fit(); proc.resize(size()); }
       });
       observer.observe(screen);
-      focus.current = () => term.focus();
+      back.current = () => term.input("\x1b", true);
+      focus.current = () => { if (!matchMedia("(pointer: coarse)").matches) term.focus(); };
       cleanup.push(() => {
+        back.current = () => {};
         focus.current = () => {};
         observer.disconnect();
         listener.dispose();
@@ -75,7 +78,7 @@ export default function InlineTermrent() {
       });
       window.clearTimeout(timeout);
       setStatus("Running");
-      if (element?.clientWidth && document.activeElement === element) term.focus();
+      if (element?.clientWidth && document.activeElement === element) focus.current();
       await proc.output.pipeTo(new WritableStream({
         write(data) { if (!disposed) term.write(data); },
       }));
@@ -117,7 +120,8 @@ export default function InlineTermrent() {
           }}>{status === "Ready" ? "Run Termrent" : "Restart Termrent"} <span>↵</span></button>
         </div>}
         <div className={styles.actions}>
-          <button onClick={() => controls.current?.choose("send")}><ArrowUpFromLine size={15} /> Send a file</button>
+          {active ? <button onClick={() => back.current()}>Esc · Back</button> :
+            <button onClick={() => controls.current?.choose("send")}><ArrowUpFromLine size={15} /> Send a file</button>}
           <button onClick={() => controls.current?.choose("pair")}><QrCode size={15} /> Pair phone</button>
         </div>
         <div className={styles.hint}>{active ? "↑ ↓ Choose · Enter Select · q Quit" : "Same Wi-Fi · Up to 100 MiB per file"}</div>
