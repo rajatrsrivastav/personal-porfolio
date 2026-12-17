@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, ChevronsUpDown, CornerDownLeft, FolderGit2, HelpCircle, Maximize2, Minimize2, Send, SquareTerminal, UserRound, Wrench, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronsUpDown, CornerDownLeft, FolderGit2, HelpCircle, Maximize2, Minimize2, Send, SquareTerminal, UserRound, Wrench, Mail } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { education, email, experience, github, linkedin, resumeUrl, skills } from "../../content/site";
@@ -8,6 +8,7 @@ import { education, email, experience, github, linkedin, resumeUrl, skills } fro
 import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
 import type { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
+import { compactMenu } from "./compactMenu";
 import { browserMenu } from "./browserMenu";
 import TransferPanel, { type TransferControls } from "./sharing/TransferPanel";
 import styles from "./terminal.module.css";
@@ -88,7 +89,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
     document.addEventListener("fullscreenchange", updateFullscreen);
     const viewport = window.visualViewport;
     const sizeWorkspace = () => {
-      if (viewport && root.current) root.current.style.height = viewport.height + "px";
+      if (viewport && root.current) root.current.style.setProperty("--view", viewport.height + "px");
     };
     sizeWorkspace();
     viewport?.addEventListener("resize", sizeWorkspace);
@@ -176,6 +177,8 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
           term.writeln("Installing Termrent 1.1.0 in this browser…");
           const code = await run(name, term, "npm", ["install", "--no-audit", "--no-fund"]);
           if (disposed) return;
+          if (code === 0) await compactMenu(vm);
+          if (disposed) return;
           if (code === 0) await run(name, term, "npm", ["run", "termrent"]);
           else term.writeln("Install failed. Retry with npm install && npm run termrent");
         }
@@ -191,7 +194,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         if (!term) {
           term = new Terminal({
             cursorBlink: true, lineHeight: 1.18, fontFamily: "Menlo, Consolas, Liberation Mono, monospace",
-            theme: { background: colors.backgroundColor, foreground: "#ece9e2", cursor: "#ff765d",
+            theme: { background: colors.backgroundColor, cyan: "#ff795d", brightCyan: "#ff795d", foreground: "#ece9e2", cursor: "#ff765d",
               selectionBackground: "#754333", green: "#8ace9c", blue: "#95c8ff", magenta: "#ff9673", brightBlack: "#afa9a3" },
           });
           const fit = new FitAddon();
@@ -255,11 +258,6 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
   return (
     <main id="main-content" className={styles.workspace} ref={root}>
       <header className={styles.header}>
-        {/* A document navigation leaves the isolated browser context. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/" className={styles.brand} aria-label="Back to Rajat Srivastav’s homepage">
-          <span className={styles.monogram}>RS</span><ArrowLeft size={15} /> Website
-        </a>
         <nav className={styles.tabs} aria-label="Terminal sessions">
           {sessions.map(name => {
             const Icon = sessionIcons[name];
@@ -311,7 +309,11 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
             <><kbd>↑ ↓</kbd> Choose <kbd>Enter</kbd> Select <kbd>q</kbd> Quit</> :
             <><kbd><ChevronsUpDown size={13} /></kbd> History <kbd>Tab</kbd> Complete <kbd><CornerDownLeft size={12} /></kbd> Run</>}
         </div>
-        {inTransfer ? <span>WebRTC</span> : active === "Portfolio" &&
+        {inTransfer ? <span>WebRTC</span> : active === "Termrent" ?
+          <div className={styles.actions}>
+            <button onClick={() => { setOrigin("Termrent"); controls.current?.choose("send"); }}>Send a file</button>
+            <button onClick={() => { setOrigin("Termrent"); controls.current?.choose("pair"); }}>Pair phone</button>
+          </div> : active === "Portfolio" &&
           <button onClick={() => setWelcome(value => !value)} aria-expanded={welcome} title={welcome ? "Hide shortcuts" : "Show shortcuts"}>
             {welcome ? "Hide shortcuts" : "Shortcuts"} <ArrowUpRight size={14} />
           </button>}

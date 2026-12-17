@@ -10,7 +10,7 @@ export default function VisibleDemo({
   kind,
   children,
 }: {
-  kind: "Terminal" | "Pipeline";
+  kind: "Pipeline";
   children: ReactNode;
 }) {
   const container = useRef<HTMLDivElement>(null);

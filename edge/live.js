@@ -21,7 +21,7 @@ export default {
     }
     const path=url.pathname.replace(/\/$/,'');
     if (path === "/share") return Response.redirect(url.origin + "/terminal/?session=termrent", 302);
-    if (path === "/terminal" || path === "/terminal/index.html") {
+    if (path === "" || path === "/index.html" || path === "/terminal" || path === "/terminal/index.html") {
       const asset = await env.ASSETS.fetch(request);
       const response = new Response(asset.body, asset);
       response.headers.set("Cross-Origin-Opener-Policy", "same-origin");

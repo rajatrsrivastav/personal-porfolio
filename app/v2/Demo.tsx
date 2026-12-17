@@ -1,24 +1,9 @@
 import VisibleDemo from "./VisibleDemo";
 import StageLabel from "./StageLabel";
 import { stages } from "../../content/tripeta-stages";
-import { termrentCommands } from "../../content/termrent-replay";
+import InlineTermrent from "./InlineTermrent";
 export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
-  const terminal = (
-    <div className="term">
-      <div className="term-bar">Interactive CLI preview</div>
-      <div className="cmds">
-        {termrentCommands.map(({ command, label }) => (
-          <span className="cmd" key={command}>
-            {label}
-          </span>
-        ))}
-      </div>
-      <pre>{"$ npx termrent\n\n" + termrentCommands[0].output.join("\n")}</pre>
-      <p className="terminal-caption">
-        Scripted from the README · local relay walkthrough
-      </p>
-    </div>
-  );
+  if (kind === "Terminal") return <InlineTermrent />;
   const pipeline = (
     <div className="pipe">
       <div className="pipe-head">
@@ -42,7 +27,7 @@ export function Demo({ kind }: { kind: "Terminal" | "Pipeline" }) {
   );
   return (
     <VisibleDemo kind={kind}>
-      {kind === "Terminal" ? terminal : pipeline}
+      {pipeline}
     </VisibleDemo>
   );
 }

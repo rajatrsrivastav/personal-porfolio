@@ -22,11 +22,12 @@ export type TransferControls = { choose: (action: MenuAction) => void };
 type Props = {
   ref: Ref<TransferControls>;
   visible: boolean;
+  embedded?: boolean;
   reveal: () => void;
   back: () => void;
 };
 
-export default function TransferPanel({ ref, visible, reveal, back }: Props) {
+export default function TransferPanel({ ref, visible, reveal, back, embedded = false }: Props) {
   const picker = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<File | null>(null);
   const [warning, setWarning] = useState("");
@@ -39,9 +40,9 @@ export default function TransferPanel({ ref, visible, reveal, back }: Props) {
   const [transfer, setTransfer] = useState<Transfer>({ stage: "idle" });
   const [copied, setCopied] = useState(false);
   useEffect(() => {
-    setInvite(location.hash.slice(1));
+    setInvite(embedded ? "" : location.hash.slice(1));
     return () => controller.current?.abort();
-  }, []);
+  }, [embedded]);
 
   useEffect(() => {
     if (!visible) return;
@@ -95,7 +96,7 @@ export default function TransferPanel({ ref, visible, reveal, back }: Props) {
     const fail = (reason: string) => { if (!abort.signal.aborted) stop(reason); };
     setPhase("starting");
     setMessage("");
-    history.replaceState(history.state, "", location.pathname + location.search);
+    if (!embedded) history.replaceState(history.state, "", location.pathname + location.search);
     void connect(invite, abort.signal, url => {
       setLink(url);
       setPhase("pairing");
