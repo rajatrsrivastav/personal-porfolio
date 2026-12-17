@@ -44,10 +44,8 @@
 .commands button:disabled { opacity:.6; cursor:progress; }
 .workspace button:enabled:hover { color:var(--coral); }
 .screen, .transfer, .loading, .error {
-  --term-bg:#0c0c0d;
-  --coral:#ff795d;
-  --muted:#ada89f;
-  --edge:#383530;
+  --term-bg:var(--paper);
+  --term-fg:var(--ink);
   background:var(--term-bg); color:var(--term-fg);
 }
 .screen, .transfer { flex:1; min-height:0; overflow:auto; }

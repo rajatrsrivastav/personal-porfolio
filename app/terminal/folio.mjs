@@ -6,12 +6,12 @@ const { education, email, experience, github, linkedin, resumeUrl, skills, pages
 const [command, page] = process.argv.slice(2);
 const tty = process.stdout.isTTY && !process.env.NO_COLOR;
 const width = Math.min(process.stdout.columns || 40, 86) - 1;
-const ink = rgb => text => tty ? "\x1b[38;2;" + rgb + "m" + text + "\x1b[0m" : text;
-const peach = ink("255;144;108");
-const sky = ink("149;200;255");
-const mint = ink("131;223;179");
-const soft = ink("177;179;195");
-const dusk = ink("92;100;128");
+const ink = code => text => tty ? "\x1b[" + code + "m" + text + "\x1b[0m" : text;
+const peach = ink(31);
+const sky = ink(34);
+const mint = ink(32);
+const soft = ink(90);
+const dusk = ink("38;5;16");
 const print = console.log;
 
 function heading(label) {
@@ -101,7 +101,7 @@ switch (command) {
     heading("Selected projects");
     const wide = projects.every(([, detail]) => detail.length + 20 <= width);
     projects.forEach(([name, detail], i) => {
-      const label = "  " + dusk("0" + (i + 1)) + "  " + mint(wide ? name.padEnd(14) : name);
+      const label = "  " + soft("0" + (i + 1)) + "  " + mint(wide ? name.padEnd(14) : name);
       if (wide) print(label + detail);
       else { print(label); paragraph(detail, "      "); }
     });

@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import TerminalFolio from "./TerminalFolio";
 
 export const metadata: Metadata = {
-  title: "Terminal Portfolio",
-  description: "Explore Rajat Srivastav’s portfolio from a browser terminal.",
+  title: "Terminal",
+  description: "Explore Rajat’s work, run shell commands and try Termrent in your browser.",
 };
 
 export default function TerminalPage() {

@@ -8,6 +8,7 @@ import { education, email, experience, github, linkedin, resumeUrl, skills } fro
 import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
 import type { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
+import { followTheme } from "./theme";
 import { compactMenu } from "./compactMenu";
 import { browserMenu } from "./browserMenu";
 import TransferPanel, { type TransferControls } from "./sharing/TransferPanel";
@@ -46,8 +47,8 @@ for (const name of ${JSON.stringify(commandNames)}) {
 }
 `;
 
-const sessions = ["Portfolio", "Shell", "Termrent"] as const;
-const sessionIcons = { Portfolio: UserRound, Shell: SquareTerminal, Termrent: Send };
+const sessions = ["Explore", "Shell", "Termrent"] as const;
+const sessionIcons = { Explore: UserRound, Shell: SquareTerminal, Termrent: Send };
 const shortcuts = [
   ["about", UserRound], ["projects", FolderGit2], ["skills", Wrench],
   ["contact", Mail], ["help", HelpCircle],
@@ -61,7 +62,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
   const [promptReady, setPromptReady] = useState(false);
   const root = useRef<HTMLElement>(null);
   const panels = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<Session>("Portfolio");
+  const [active, setActive] = useState<Session>("Explore");
   const [sharing, setSharing] = useState(false);
   const controls = useRef<TransferControls>(null);
   const [origin, setOrigin] = useState<Session>("Termrent");
@@ -81,7 +82,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
     const initial = new URLSearchParams(location.search).get("session");
     setSharing(initial === "share" || !!location.hash);
     let current: Session = initial === "termrent" || initial === "share" || !!location.hash
-      ? "Termrent" : "Portfolio";
+      ? "Termrent" : "Explore";
     setActive(current);
     const terminals = new Map<Session, Terminal>();
     const observer = new ResizeObserver(() => resize());
@@ -121,7 +122,6 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
       setError("");
       const fits = new Map<Session, InstanceType<typeof FitAddon>>();
       const processes = new Map<Session, WebContainerProcess>();
-      const colors = getComputedStyle(host);
       const dimensions = (term: Terminal) => ({ cols: term.cols, rows: term.rows });
       resize = () => {
         const term = terminals.get(current);
@@ -146,7 +146,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
               controls.current?.choose(action);
             })
           : undefined;
-        if (name === "Portfolio" && program === "jsh") {
+        if (name === "Explore" && program === "jsh") {
           runShortcut.current = command => {
             term.focus();
             if (term.buffer.active.type === "alternate") return;
@@ -155,7 +155,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
           setPromptReady(true);
         }
         const listener = term.onData(data => {
-          if (name === "Portfolio" && data.includes("\r")) setWelcome(false);
+          if (name === "Explore" && data.includes("\r")) setWelcome(false);
           if (!menu?.handle(data)) void input.write(data).catch(() => {});
         });
         const output = proc.output.pipeTo(new WritableStream({
@@ -166,7 +166,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
           return code;
         } finally {
           processes.delete(name);
-          if (name === "Portfolio" && !disposed) setPromptReady(false);
+          if (name === "Explore" && !disposed) setPromptReady(false);
           menu?.dispose();
           listener.dispose();
           input.releaseLock();
@@ -195,8 +195,6 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         if (!term) {
           term = new Terminal({
             cursorBlink: true, lineHeight: 1.18, fontFamily: "Menlo, Consolas, Liberation Mono, monospace",
-            theme: { background: colors.backgroundColor, cyan: "#ff795d", brightCyan: "#ff795d", foreground: "#ece9e2", cursor: "#ff765d",
-              selectionBackground: "#754333", green: "#8ace9c", blue: "#95c8ff", magenta: "#ff9673", brightBlack: "#afa9a3" },
           });
           const fit = new FitAddon();
           term.loadAddon(fit);
@@ -215,16 +213,18 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
           fits.set(name, fit);
           resize();
           const session = term;
+          const stopTheme = followTheme(session);
           let failed = false;
           void start(name, session).catch(() => {
             failed = true;
             if (!disposed) setError("Session interrupted. Restart the terminal to reconnect.");
           }).finally(() => {
+            stopTheme();
             if (disposed) return;
             session.dispose();
             terminals.delete(name);
             fits.delete(name);
-            if (!failed && current === name) show(name === "Portfolio" ? "Shell" : "Portfolio");
+            if (!failed && current === name) show(name === "Explore" ? "Shell" : "Explore");
           });
         }
         if (host.clientHeight) {
@@ -284,7 +284,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         </div>
       </header>
       <div className={styles.console}>
-        {active === "Portfolio" && !inTransfer && welcome && <section className={styles.intro}>
+        {active === "Explore" && !inTransfer && welcome && <section className={styles.intro}>
           <h1>Rajat <em>Srivastav</em></h1>
           <p>AI engineer &amp; full-stack developer</p>
           <div className={styles.commands} aria-label="Quick commands">
@@ -318,7 +318,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
             <button aria-label="Move down" onClick={() => menuInput.current("\x1b[B")}>↓</button>
             <button onClick={() => menuInput.current("\r")}>Select</button>
             <button onClick={() => { setOrigin("Termrent"); controls.current?.choose("pair"); }}>Pair phone</button>
-          </div> : active === "Portfolio" &&
+          </div> : active === "Explore" &&
           <button onClick={() => setWelcome(value => !value)} aria-expanded={welcome} title={welcome ? "Hide shortcuts" : "Show shortcuts"}>
             {welcome ? "Hide shortcuts" : "Shortcuts"} <ArrowUpRight size={14} />
           </button>}

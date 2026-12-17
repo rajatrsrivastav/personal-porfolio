@@ -3,6 +3,7 @@
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpFromLine, QrCode, SquareTerminal } from "lucide-react";
+import { followTheme } from "../terminal/theme";
 import { compactMenu } from "../terminal/compactMenu";
 import { browserMenu } from "../terminal/browserMenu";
 import TransferPanel, { type TransferControls } from "../terminal/sharing/TransferPanel";
@@ -37,12 +38,12 @@ export default function InlineTermrent() {
       if (disposed) return;
       const term = new Terminal({
         fontFamily: "Menlo, Consolas, Liberation Mono, monospace", fontSize: 12,
-        lineHeight: 1.16, cursorBlink: true, theme: { background: "#0c0c0d", cyan: "#ff795d", brightCyan: "#ff795d", foreground: "#eeeae3" },
+        lineHeight: 1.16, cursorBlink: true,
       });
       const fit = new FitAddon();
       term.loadAddon(fit);
       term.open(screen);
-      cleanup.push(() => term.dispose());
+      cleanup.push(() => term.dispose(), followTheme(term));
       fit.fit();
       term.writeln("$ npx termrent");
       term.writeln("Starting Node.js in this tab…");

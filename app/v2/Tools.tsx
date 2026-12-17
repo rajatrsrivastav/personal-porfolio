@@ -119,6 +119,7 @@ export function Tools() {
   }, [router]);
   const links = [
     ["Selected work", "/#work"],
+    ["Explore in terminal", "/terminal/"],
     ["Open source", "/open-source"],
     ["Writing", "/writing"],
     ["Resume", resumeUrl],
@@ -180,7 +181,8 @@ export function Tools() {
                   value={name}
                   onSelect={() => {
                     dialog.current?.close();
-                    if (url.startsWith("/")) router.push(url);
+                    if (url === "/terminal/") window.location.assign(url);
+                    else if (url.startsWith("/")) router.push(url);
                     else window.open(url, "_blank", "noopener,noreferrer");
                   }}
                 >

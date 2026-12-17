@@ -1,3 +1,4 @@
+import { SquareTerminal } from "lucide-react";
 import ExtLink from "../components/ExtLink";
 import {
   EducationRows,
@@ -44,7 +45,9 @@ export default async function Page() {
               Resume <span className="kbd">R</span>
             </ExtLink>
             <CopyEmail />
-            <a className="btn" href="/terminal/">Open terminal portfolio</a>
+            <a className="btn" href="/terminal/">
+              <SquareTerminal size={16} aria-hidden="true" /> Explore in terminal
+            </a>
             <ExtLink className="hero-social" href={github}>
               GitHub ↗
             </ExtLink>
@@ -383,7 +386,6 @@ export default async function Page() {
                   {email}
                 </a>
                 <CopyEmail />
-            <a className="btn" href="/terminal/">Open terminal portfolio</a>
               </div>
             </div>
             <div className="meta">

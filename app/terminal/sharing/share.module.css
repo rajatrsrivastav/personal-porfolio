@@ -18,9 +18,9 @@
 .share button, .primary {
   font: 500 14px var(--sans);
   padding: 11px 18px;
-  border: 1px solid #ffffff30;
+  border: 1px solid var(--edge);
   border-radius: 9px;
-  background: #ffffff07;
+  background: var(--paper-2);
   color: inherit;
 }
 .top button { margin-left: auto; padding: 8px 12px; color: var(--term-fg); font-size: 12px; }
@@ -33,13 +33,13 @@
   padding-block: clamp(20px, 4vh, 44px);
 }
 .panel h2 { font: 500 clamp(22px, 4vw, 32px)/1.2 var(--sans); letter-spacing: -.04em; overflow-wrap: anywhere; max-width: 100%; }
-.share p { color: #c5c5d0; max-width: 50ch; }
+.share p { color: var(--ink-2); max-width: 50ch; }
 .share > p { border-top: 1px solid var(--edge); padding-top: 18px; font-size: 13px; color: var(--muted); max-width: none; }
-.panel .primary { background: var(--coral); color: #180d09; text-decoration: none; border-color: transparent; }
+.panel .primary { background: var(--coral); color: var(--paper); text-decoration: none; border-color: transparent; }
 .share button:hover, .primary:hover { border-color: var(--coral); filter: brightness(1.1); }
 .panel svg { max-width: 100%; height: auto; border-radius: 10px; margin-block: 8px; box-shadow: 0 0 50px #ff906c18; }
 .panel progress { width: min(100%, 480px); accent-color: var(--coral); }
-.connected { font: 13px var(--mono); color: #8ace9c; }
+.connected { font: 13px var(--mono); color: var(--ok); }
 @media(max-width: 420px) {
   .top { font-size: 12px; gap: 6px; }
   .top button { padding-inline: 8px; }

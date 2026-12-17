@@ -7,10 +7,10 @@ const home = String.raw`
         height >= 18 && width >= 26) {
       const menu = menuItems();
       const rows = [];
-      const ink = (rgb, text) => color ? '\x1b[38;2;' + rgb + 'm' + text + '\x1b[0m' : text;
-      const coral = text => ink('255;121;93', text);
-      const muted = text => ink('174;168;158', text);
-      const line = ink('65;61;55', '─'.repeat(width));
+      const ink = (code, text) => color ? '\x1b[' + code + 'm' + text + '\x1b[0m' : text;
+      const coral = text => ink('31', text);
+      const muted = text => ink('90', text);
+      const line = ink('38;5;16', '─'.repeat(width));
       const hints = ['Pick a local file', 'Accept a file', 'Show a QR code',
         'Find local rooms', 'Session preferences'];
       const stride = Math.min(6, Math.floor((height - 3) / menu.length));
@@ -30,8 +30,8 @@ const home = String.raw`
           const text = (shade || !body ? ' ' : lead) + body.padEnd(width - 1);
           if (!color) return text;
           if (!active) return shade ? muted(text) : text;
-          return '\x1b[48;2;47;31;26m\x1b[38;2;255;121;93m' + text[0] +
-            (shade ? '\x1b[38;2;224;188;171m' : '\x1b[1m') + text.slice(1) + '\x1b[0m';
+          return '\x1b[48;5;17m\x1b[31m' + text[0] +
+            (shade ? '\x1b[38;5;18m' : '\x1b[1m') + text.slice(1) + '\x1b[0m';
         };
         if (pad) rows.push(band('', false));
         rows.push(band(' ' + name.padEnd(width - 4) + '› ', false));

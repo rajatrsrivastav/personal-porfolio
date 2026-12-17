@@ -1636,3 +1636,6 @@ details[open] .lr {
   .resume-page .document p{margin:3px 0}
   .resume-page .resume-contact{gap:6px}
 }
+
+/* Match the terminal fallback while xterm initializes its scroll layer. */
+.frame .xterm .xterm-viewport { background-color: var(--paper); }
