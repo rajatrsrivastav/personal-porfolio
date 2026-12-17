@@ -1,8 +1,11 @@
 "use client";
 
-import { ArrowUpRight, ChevronsUpDown, CornerDownLeft, FolderGit2, HelpCircle, Maximize2, Minimize2, Send, SquareTerminal, UserRound, Wrench, Mail } from "lucide-react";
+import { GitPullRequest, ChartNoAxesColumn, CalendarDays, BookOpen, ArrowUpRight, ChevronsUpDown, CornerDownLeft, FolderGit2, HelpCircle, Maximize2, Minimize2, Send, SquareTerminal, UserRound, Wrench, Mail } from "lucide-react";
 import { flushSync } from "react-dom";
 import { useEffect, useRef, useState } from "react";
+import contributions from "../../content/terminal-github.json";
+import featured from "../../content/kuadrant-prs.json";
+import { writing } from "../../content/writing";
 import { education, email, experience, github, linkedin, resumeUrl, skills } from "../../content/site";
 
 import type { WebContainer, WebContainerProcess } from "@webcontainer/api";
@@ -21,13 +24,22 @@ const routes = {
 };
 
 const commandNames = [
+  "oss", "prs", "pr", "kuadrant", "stats", "heatmap", "streak", "repos", "repo",
+  "languages", "writing", "now", "github", "timeline", "shuffle",
   "about", "work", "projects", "skills", "education", "contact", "resume",
   "help", "open", "xdg-open", "pages", "share", "termrent",
 ];
+const sitePages = Object.fromEntries(Object.entries(routes).map(([name, path]) =>
+  [name, new URL(path, "https://rajatsrivastav.dev").href]));
+const destinations = new Set([github, linkedin, resumeUrl, "mailto:" + email, ...Object.values(sitePages),
+  ...writing.map(post => post.url),
+  ...contributions.repos.map(repo => github + "/" + repo.name),
+  ...contributions.prs.flatMap(pr => ["https://github.com/" + pr.repo, "https://github.com/" + pr.repo + "/pull/" + pr.number]),
+  ...featured.map(([, id]) => "https://github.com/Kuadrant/mcp-gateway/pull/" + id),
+]);
 const profile = JSON.stringify({
-  education, email, experience, github, linkedin, resumeUrl, skills,
-  pages: Object.fromEntries(Object.entries(routes).map(([name, path]) =>
-    [name, new URL(path, "https://rajatsrivastav.dev").href])),
+  education, email, experience, github, linkedin, resumeUrl, skills, contributions, featured, writing,
+  pages: sitePages,
 });
 
 const folioPackage = JSON.stringify({
@@ -50,13 +62,14 @@ for (const name of ${JSON.stringify(commandNames)}) {
 const sessions = ["Explore", "Shell", "Termrent"] as const;
 const sessionIcons = { Explore: UserRound, Shell: SquareTerminal, Termrent: Send };
 const shortcuts = [
-  ["about", UserRound], ["projects", FolderGit2], ["skills", Wrench],
+  ["about", UserRound], ["projects", FolderGit2], ["oss", GitPullRequest], ["prs", BookOpen], ["stats", ChartNoAxesColumn],
+  ["heatmap", CalendarDays], ["writing", BookOpen], ["skills", Wrench],
   ["contact", Mail], ["help", HelpCircle],
 ] as const;
 
 type Session = typeof sessions[number];
 
-export default function TerminalFolio({ folioScript }: { folioScript: string }) {
+export default function TerminalFolio({ folioScript, activity }: { folioScript: string; activity: string }) {
   const [welcome, setWelcome] = useState(true);
   const runShortcut = useRef<(command: string) => void>(() => {});
   const [promptReady, setPromptReady] = useState(false);
@@ -111,6 +124,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
       runtime = vm;
       await vm.mount({
         "package.json": { file: { contents: folioPackage } },
+        ".activity.json": { file: { contents: activity } },
         ".profile.json": { file: { contents: profile } },
         "folio.mjs": { file: { contents: folioScript } },
       });
@@ -148,7 +162,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
           : undefined;
         if (name === "Explore" && program === "jsh") {
           runShortcut.current = command => {
-            term.focus();
+            if (!matchMedia("(pointer: coarse)").matches) term.focus();
             if (term.buffer.active.type === "alternate") return;
             term.input("\x15" + command + "\r", true);
           };
@@ -194,6 +208,24 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         let term = terminals.get(name);
         if (!term) {
           term = new Terminal({
+            linkHandler: {
+              allowNonHttpProtocols: true,
+              activate(_, url) {
+                if (destinations.has(url)) {
+                  if (url.startsWith("mailto:")) window.location.href = url;
+                  else window.open(url, "_blank", "noopener,noreferrer");
+                } else if (url.startsWith("folio:") && name === "Explore") {
+                  const command = url.slice(6);
+                  // Only explicit portfolio commands and simple arguments can run.
+                  const base = command.split(" ")[0];
+                  if (commandNames.includes(base) && base !== "xdg-open" &&
+                      /^[a-z]+( [a-z0-9.-]+){0,4}$/.test(command) &&
+                      (base !== "open" || Object.hasOwn(sitePages, command.slice(5)))) {
+                    runShortcut.current(command);
+                  }
+                }
+              },
+            },
             cursorBlink: true, lineHeight: 1.18, fontFamily: "Menlo, Consolas, Liberation Mono, monospace",
           });
           const fit = new FitAddon();
@@ -230,7 +262,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
         if (host.clientHeight) {
           resize();
           if (name === "Termrent") menuInput.current = key => term?.input(key, true);
-          if (name !== "Termrent" || !matchMedia("(pointer: coarse)").matches) term.focus();
+          if (name === "Shell" || !matchMedia("(pointer: coarse)").matches) term.focus();
         }
       }
       select.current = show;
@@ -250,7 +282,7 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
       terminals.forEach(term => term.dispose());
       runtime?.teardown();
     };
-  }, [folioScript]);
+  }, [folioScript, activity]);
 
   function backToMenu() {
     flushSync(() => setSharing(false));
@@ -295,6 +327,11 @@ export default function TerminalFolio({ folioScript }: { folioScript: string }) 
             ))}
           </div>
         </section>}
+      {active === "Explore" && !welcome && !inTransfer && promptReady &&
+        <nav className={styles.trail} aria-label="Explore GitHub">
+          {["oss", "prs", "prs merged", "prs open", "kuadrant", "stats", "heatmap", "repos", "languages", "shuffle", "help"].map(command =>
+            <button key={command} aria-label={command} onClick={() => runShortcut.current(command)}>{command}</button>)}
+        </nav>}
       {!inTransfer && status.startsWith("Starting") && !error && <div className={styles.loading} role="status">Starting the browser shell…</div>}
       <div hidden={inTransfer} className={styles.screen}>
         <div className={styles.viewport} ref={panels} aria-label={active + " terminal"} />

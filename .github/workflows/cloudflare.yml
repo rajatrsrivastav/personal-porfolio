@@ -20,6 +20,10 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm ci --prefix edge
+      - name: Refresh public GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/terminal-github.mjs
       - run: npm run build:cloudflare
       - name: Stage Worker without changing live routes
         working-directory: edge

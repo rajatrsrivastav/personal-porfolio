@@ -81,3 +81,13 @@
   .intro, .footer:not(:has(.actions)) { display:none; }
   .screen { padding-block:6px; }
 }
+.commands { max-width: 55%; }
+.trail { flex:none; display:flex; gap:6px; padding:5px var(--inset); overflow-x:auto; border-bottom:1px solid var(--edge); background:var(--paper-2); }
+.trail button { flex:none; font:12px var(--mono); color:var(--ink-2); padding:0 7px; min-height:36px; border:0; }
+.trail button::before { content:"› "; color:var(--coral); }
+@media(max-width:720px) {
+  .commands { max-width:none; }
+  .commands button, .trail button { min-height:40px; }
+  .trail { padding-block:0; }
+}
+@media(max-height:480px) { .trail { display:none; } }

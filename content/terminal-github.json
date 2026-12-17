@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-17",
+  "totalPRs": 40,
+  "totalRepos": 36,
+  "prs": [
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1481,
+      "state": "closed",
+      "title": "feat(controller): preserve user-applied metadata on broker HTTPRoute",
+      "created": "2026-09-05",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1510,
+      "state": "closed",
+      "title": "refactor(routing): consolidate JSON-RPC error response builders",
+      "created": "2026-09-15",
+      "merged": null
+    },
+    {
+      "repo": "anand24mishra/cn-private-network-platform",
+      "number": 6,
+      "state": "merged",
+      "title": "Clarify Phase 2 evidence and index Rajat’s contributions",
+      "created": "2026-11-23",
+      "merged": "2026-11-23"
+    },
+    {
+      "repo": "anand24mishra/cn-private-network-platform",
+      "number": 4,
+      "state": "merged",
+      "title": "Complete Computer Networks Phase 2 — Six Extensions, Testing and Evidence",
+      "created": "2026-11-22",
+      "merged": "2026-11-22"
+    },
+    {
+      "repo": "Gravyie/Clutch",
+      "number": 7,
+      "state": "open",
+      "title": "Validate World ID RP configuration and document deployed setup failures",
+      "created": "2026-11-07",
+      "merged": null
+    },
+    {
+      "repo": "Gravyie/Clutch",
+      "number": 6,
+      "state": "open",
+      "title": "Restrict engine browser origins to the Vercel app",
+      "created": "2026-11-07",
+      "merged": null
+    },
+    {
+      "repo": "Gravyie/Clutch",
+      "number": 4,
+      "state": "merged",
+      "title": "Deploy verified Clutch backend and preserve market evidence safeguards",
+      "created": "2026-11-06",
+      "merged": "2026-11-06"
+    },
+    {
+      "repo": "Gravyie/Clutch",
+      "number": 2,
+      "state": "closed",
+      "title": "Prepare engine for EC2 with Docker Compose and Caddy",
+      "created": "2026-11-06",
+      "merged": null
+    },
+    {
+      "repo": "Gravyie/Clutch",
+      "number": 1,
+      "state": "merged",
+      "title": "Design/UI redesign",
+      "created": "2026-11-06",
+      "merged": "2026-11-06"
+    },
+    {
+      "repo": "UserAkku/buyoncue",
+      "number": 2,
+      "state": "merged",
+      "title": "feat(engine): add guarded PactPilot commerce engine",
+      "created": "2026-11-04",
+      "merged": "2026-11-04"
+    },
+    {
+      "repo": "UserAkku/buyoncue",
+      "number": 3,
+      "state": "merged",
+      "title": "Integrate and verify PactPilot baseline with safe end-to-end tests",
+      "created": "2026-11-04",
+      "merged": "2026-11-04"
+    },
+    {
+      "repo": "UserAkku/buyoncue",
+      "number": 6,
+      "state": "merged",
+      "title": "Handoff: preserve Bedrock integration and release blockers",
+      "created": "2026-11-04",
+      "merged": "2026-11-04"
+    },
+    {
+      "repo": "UserAkku/buyoncue",
+      "number": 5,
+      "state": "merged",
+      "title": "feat(engine): add AI contribution reviews and guarded bounty payments",
+      "created": "2026-11-04",
+      "merged": "2026-11-04"
+    },
+    {
+      "repo": "juspay/hyperswitch",
+      "number": 9369,
+      "state": "closed",
+      "title": "fix(config): Add missing payment_link config to docker_compose.toml for local SDK loading #9324",
+      "created": "2025-09-13",
+      "merged": null
+    },
+    {
+      "repo": "nst-sdc/Open-Source-Tracker-NST",
+      "number": 84,
+      "state": "merged",
+      "title": "feat: add OSS Grid to community project showcase",
+      "created": "2026-10-22",
+      "merged": "2026-10-25"
+    },
+    {
+      "repo": "rajdeep-2004/fashion-image-classification-benchmark",
+      "number": 1,
+      "state": "merged",
+      "title": "Phase v1/03 — Dummy, Logistic Regression & kNN",
+      "created": "2026-10-24",
+      "merged": "2026-10-24"
+    },
+    {
+      "repo": "Kuadrant/kuadrant-operator",
+      "number": 2295,
+      "state": "open",
+      "title": "test: automate OLM upgrade and OLMv1 install coverage",
+      "created": "2026-09-20",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1495,
+      "state": "closed",
+      "title": "chore(deps): track go-sdk v1.8.0 via pre-release",
+      "created": "2026-09-10",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1478,
+      "state": "merged",
+      "title": "fix(controller): decouple config sync from extension readiness",
+      "created": "2026-09-03",
+      "merged": "2026-09-07"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1480,
+      "state": "closed",
+      "title": "refactor(routing): consolidate JSON-RPC error response builders",
+      "created": "2026-09-04",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1433,
+      "state": "merged",
+      "title": "feat(observability): add protocol.version span attribute to router an…",
+      "created": "2026-08-26",
+      "merged": "2026-09-04"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1471,
+      "state": "closed",
+      "title": "feat(scaling): validate 2026 stateless horizontal scaling without Redis",
+      "created": "2026-09-02",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1420,
+      "state": "merged",
+      "title": "docs: add rate limiting guide for MCP traffic",
+      "created": "2026-08-22",
+      "merged": "2026-08-31"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1415,
+      "state": "merged",
+      "title": "feat: report build version in MCP serverInfo instead of hardcoded value",
+      "created": "2026-08-21",
+      "merged": "2026-08-25"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1405,
+      "state": "merged",
+      "title": "chore: harden final Alpine Dockerfile stages to run as non-root",
+      "created": "2026-08-18",
+      "merged": "2026-08-24"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1421,
+      "state": "closed",
+      "title": "refactor: inject context into diffTools and log changes for added, mo…",
+      "created": "2026-08-23",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1381,
+      "state": "merged",
+      "title": "chore: stop serving v1alpha1 APIs",
+      "created": "2026-08-16",
+      "merged": "2026-08-20"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1404,
+      "state": "closed",
+      "title": "chore: harden Dockerfiles to run as non-root (DS-0002)",
+      "created": "2026-08-18",
+      "merged": null
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 1380,
+      "state": "merged",
+      "title": "chore: bump Go toolchain from 1.26.0 to 1.26.5",
+      "created": "2026-08-16",
+      "merged": "2026-08-18"
+    },
+    {
+      "repo": "Kuadrant/mcp-gateway",
+      "number": 938,
+      "state": "merged",
+      "title": "fix(charts): support advanced MCPGatewayExtension configuration",
+      "created": "2026-05-12",
+      "merged": "2026-06-24"
+    },
+    {
+      "repo": "mahir-m01/RHoMIS-Analytics",
+      "number": 3,
+      "state": "merged",
+      "title": "Clean and validate RHoMIS processed dataset",
+      "created": "2026-04-21",
+      "merged": "2026-04-22"
+    },
+    {
+      "repo": "mahir-m01/RHoMIS-Analytics",
+      "number": 1,
+      "state": "merged",
+      "title": "Add initial RHoMIS data extraction notebook",
+      "created": "2026-04-20",
+      "merged": "2026-04-20"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3280,
+      "state": "merged",
+      "title": "added glare hover animation",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3278,
+      "state": "merged",
+      "title": "added  Pixel Transition Animation",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3276,
+      "state": "merged",
+      "title": "added Electric-Border-Animation",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3275,
+      "state": "merged",
+      "title": "added animation Fade Content",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3271,
+      "state": "merged",
+      "title": "added Animated Content",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "zero-to-mastery/Animation-Nation",
+      "number": 3269,
+      "state": "merged",
+      "title": "added loop-logo animation",
+      "created": "2025-10-31",
+      "merged": "2025-10-31"
+    },
+    {
+      "repo": "khuswant18/LendMate",
+      "number": 2,
+      "state": "merged",
+      "title": "connect fe to be auth",
+      "created": "2025-09-17",
+      "merged": "2025-09-17"
+    },
+    {
+      "repo": "juspay/hyperswitch",
+      "number": 9368,
+      "state": "closed",
+      "title": "Fix: Add missing payment_method_collect config in docker_compose.toml (#9324)",
+      "created": "2025-09-13",
+      "merged": null
+    }
+  ],
+  "repos": [
+    {
+      "name": "ossgrid",
+      "stars": 1,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "Peer_Bot",
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "TripETA",
+      "stars": 0,
+      "forks": 0,
+      "language": "Python"
+    },
+    {
+      "name": "polyops",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "tapfolio",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "ChainPulse",
+      "stars": 0,
+      "forks": 0,
+      "language": null
+    },
+    {
+      "name": "MilestoneVault",
+      "stars": 0,
+      "forks": 0,
+      "language": null
+    },
+    {
+      "name": "compass",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "leetsync",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "fathom-ai-rebuild",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "apna-hostel",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "termrent",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "dva_protfolio",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML"
+    },
+    {
+      "name": "Nexorithm",
+      "stars": 0,
+      "forks": 1,
+      "language": "TypeScript"
+    },
+    {
+      "name": "genai-mini-project",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "smart-parking-system",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "PG-Manager",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "knowledge-base-search",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "threaded-comments",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "captioning-video",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "captioning-video-frontend",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "personal-porfolio",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "LendMate-Backend",
+      "stars": 0,
+      "forks": 1,
+      "language": "JavaScript"
+    },
+    {
+      "name": "thinkify-client",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "reactquery_tanstack",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "react_curd_axios",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "personal-portfolio-v2",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "Drone-Site",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "TravelStory",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "Counseling-companion",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "Portfolio",
+      "stars": 0,
+      "forks": 0,
+      "language": "SCSS"
+    },
+    {
+      "name": "rajatrsrivastav",
+      "stars": 0,
+      "forks": 0,
+      "language": null
+    },
+    {
+      "name": "Cretive-Studio-page",
+      "stars": 0,
+      "forks": 0,
+      "language": "SCSS"
+    },
+    {
+      "name": "FASHIONWERK-Project",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML"
+    },
+    {
+      "name": "Calculator-App",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
+    {
+      "name": "To-do-App",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    }
+  ]
+}
